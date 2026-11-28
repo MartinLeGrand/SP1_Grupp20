@@ -71,7 +71,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 1de7a48ecdc9f474aba3b31a2c0d13e7, type: 3}
+  - {fileID: 2100000, guid: de2a4178fc761464082b1a29f08a0a52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a1292e4f8e7344882c75946b61536a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiceBehaviour
-  diePrefab: {fileID: 0}
+  DiePrefab: {fileID: 9109593926838942391}
   diceMaterial: {fileID: 13400000, guid: b436dbcb6f889722c94aa58ac1728468, type: 2}
   tableMaterial: {fileID: 13400000, guid: c665fb87d49200e4cac34218a919198e, type: 2}
   faces:
@@ -171,6 +171,9 @@ MonoBehaviour:
     localNormal: {x: 0, y: 0, z: 1}
   - value: 4
     localNormal: {x: 0, y: 0, z: -1}
+  maxTiltDegrees: 5
+  _interactOutlineColor: {r: 0, g: 0.7490196, b: 1, a: 1}
+  _errorOutlineColor: {r: 0.5450981, g: 0, b: 0, a: 1}
   collisionAudioDieOnDie:
   - {fileID: 8300000, guid: b9f4dfdaf8e1eac4ca3a3fe426b2ef89, type: 3}
   - {fileID: 8300000, guid: ea06fda3cfc921249aae30164bf15ddc, type: 3}
@@ -309,7 +312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 0
-  outlineColor: {r: 0, g: 0.9346218, b: 1, a: 1}
+  outlineColor: {r: 1, g: 0, b: 0.9682617, a: 1}
   outlineWidth: 2
   precomputeOutline: 0
   bakeKeys: []

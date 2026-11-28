@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -38,9 +37,16 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         Locked
     }
 
+    public enum OutlineSetting
+    {
+        None,
+        Interact,
+        Cocked
+    }
+
     [Header("THIS DIE")] 
     [Tooltip("This is the die that gets put in the bag when this die is dropped on top of it.")]
-    [SerializeField] private GameObject diePrefab;
+    public DieDefinition Definition;
     
     [Header("References")]
     [SerializeField] private PhysicsMaterial diceMaterial;
@@ -61,6 +67,9 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     [Header("Dice Behaviour")] 
     [Tooltip("The tolerance for when a die counts as cocked. Measured in degrees that the top face is away from facing straight up.")]
     [SerializeField] private float maxTiltDegrees = 5f;
+
+    [SerializeField] private Color _interactOutlineColor = Color.deepSkyBlue;
+    [SerializeField] private Color _errorOutlineColor = Color.darkRed;
 
     [Header("Audio")]
     [SerializeField] private AudioClip[] collisionAudioDieOnDie;
@@ -110,9 +119,13 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private float _lastDieSoundTime = -10f;
     private int _defaultLayer;
     private int _heldLayer;
+    
+    
 
     private DieState _dieState = DieState.Rolling;
-    
+
+    // ReadOnly DieState for reading outside of this script
+    public DieState State => _dieState;
     
     // We mark certain die as "fresh" so that we can stop the player from mixing them with normal die.
     // The point of this is to avoid wacky interactions where the player picks up a die from the table,
@@ -195,7 +208,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     {
         if (_diceManager == null) return;
         _diceManager.RemoveDice(gameObject);
-        _diceManager.RemoveSettledDieValue(gameObject);
+        _diceManager.RemoveRolledDie(gameObject);
     }
     
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -216,14 +229,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         if (context.performed && _pickupScript.IsHolding)
         {
             _pickupScript.Pickup(gameObject);
-
         }
     }
 
     void IInteractable.OnBecomeCurrentInteractable(bool isNewInteractable)
     {
-        if (_outline != null)
-            _outline.enabled = isNewInteractable;
+        SetOutline(isNewInteractable ? OutlineSetting.Interact : OutlineSetting.None);
     }
 
     void IHoldTarget.OnPickup()
@@ -234,41 +245,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     void IHoldTarget.OnDrop()
     {
         //PlayRandomClip(throwAudioClips, 1);
+        if (TryDropOnReceiver())
+            return;
         _rb.rotation = UnityEngine.Random.rotation;
         SetDieState(DieState.Rolling);
     }
 
-    public void SetDieState(DieState state)
-    {
-        if (_dieState == state) return;
-        
-        DieState previousState = state;
-        _dieState = state;
-        
-        switch (state)
-        {
-            case DieState.Held:
-                SetLayerRecursive(gameObject, _heldLayer);
-                _diceManager.RemoveSettledDieValue(gameObject);
-                break;
-            case DieState.Locked:
-                
-                break;
-            case DieState.NeedsReroll:
-                
-                break;
-            case DieState.Rolling:
-                _diceManager.RemoveSettledDieValue(gameObject);
-                _rb.WakeUp();
-                SetLayerRecursive(gameObject, _defaultLayer);
-                
-                break;
-            case DieState.Settled:
-                IsFresh = false;
-                _diceManager.AddSettledDieValue(gameObject, _topFaceValue);
-                break;
-        }
-    }
     
     public DieResult ReadTopFace()
     {
@@ -287,19 +269,74 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
         return new DieResult(currentTopFaceValue, maxDot);
     }
-    
-    //Debug function that tosses the dice up to randomize the value somewhat
-    public void TossDice(float forceMagnitude, float torqueMagnitude)
-    {
-        _rb.AddForce(Vector3.up * forceMagnitude, ForceMode.Impulse);
-        _rb.AddTorque(UnityEngine.Random.onUnitSphere * torqueMagnitude, ForceMode.Impulse);
-    }
 
     public void SetDieFresh(bool fresh)
     {
         IsFresh = fresh;
     }
 
+    public void SetOutline(OutlineSetting outline)
+    {
+        if (_outline == null)
+            return;
+        
+        switch (outline)
+        {
+            case OutlineSetting.None:
+                if (_dieState == DieState.NeedsReroll)
+                {
+                    SetOutline(OutlineSetting.Cocked);
+                    break;
+                }
+                _outline.enabled = false;
+                break;
+            case OutlineSetting.Interact:
+                _outline.OutlineColor = _interactOutlineColor;
+                _outline.enabled = true;
+                break;
+            case OutlineSetting.Cocked:
+                _outline.OutlineColor = _errorOutlineColor;
+                _outline.enabled = true;
+                break;
+        }
+    }
+
+    private void SetDieState(DieState state)
+    {
+        if (_dieState == state) return;
+        
+        DieState previousState = _dieState;
+        _dieState = state;
+        
+        switch (state)
+        {
+            case DieState.Held:
+                SetLayerRecursive(gameObject, _heldLayer);
+                _diceManager.RemoveRolledDie(gameObject);
+                break;
+            case DieState.Locked:
+                
+                break;
+            case DieState.NeedsReroll:
+                _diceManager.AddRolledDie(gameObject, true, _topFaceValue);
+                
+                // If a cocked dice is knocked into it should be rolling
+                if (!_rb.IsSleeping()) SetDieState(DieState.Rolling);
+                break;
+            case DieState.Rolling:
+                _diceManager.RemoveRolledDie(gameObject);
+                SetOutline(OutlineSetting.None);
+                _rb.WakeUp();
+                SetLayerRecursive(gameObject, _defaultLayer);
+                
+                break;
+            case DieState.Settled:
+                IsFresh = false;
+                _diceManager.AddRolledDie(gameObject, false, _topFaceValue);
+                break;
+        }
+    }
+    
     // Helper function to get random audio clip from an array
     private void PlayRandomClip(AudioClip[] clips, float volume)
     {
@@ -333,6 +370,19 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
             _rb.angularVelocity = _rb.angularVelocity.normalized * maxAngularSpeed;
         }
     }
+    
+    private bool TryDropOnReceiver()
+    {
+        Vector3 origin = _mouseInteractor.transform.position + Vector3.up * 10f;
+
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, Mathf.Infinity, LayerMask.GetMask("DropReceiver"), QueryTriggerInteraction.Collide))
+        {
+            var receiver = hit.collider.GetComponentInParent<IDropReceiver>();
+            return receiver != null && receiver.OnDropReceived(this);
+        }
+
+        return false;
+    }
 
     private void CheckIfLanded()
     {
@@ -345,9 +395,13 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                     EvaluateLanding();
                 break;
             
-            // While the dice is settled, if the rigidbody wakes up, set the state to rolling.
-            // We probably got knocked into.
+            // While the dice is settled or cocked, if the rigidbody wakes up,
+            // set the state to rolling. We probably got knocked into.
             case DieState.Settled:
+                if (!_rb.IsSleeping())
+                    SetDieState(DieState.Rolling);
+                break;
+            case DieState.NeedsReroll:
                 if (!_rb.IsSleeping())
                     SetDieState(DieState.Rolling);
                 break;
@@ -369,7 +423,6 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
         if (CheckIfCocked(result.dot))
         {
-            Debug.Log("Die landed cocked!");
             SetDieState(DieState.NeedsReroll);
             return false;
         }

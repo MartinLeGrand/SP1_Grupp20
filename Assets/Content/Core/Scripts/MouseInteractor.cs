@@ -16,7 +16,6 @@ public class MouseInteractor : MonoBehaviour
     private PickupScript _pickupScript;
     private IInteractable _activeLeftInteractable;
     private IInteractable _activeRightInteractable;
-    
     private IInteractable _currentInteractableComponent;
     
     private Vector3 _mouseWorldPosition;
