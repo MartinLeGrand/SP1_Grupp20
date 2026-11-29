@@ -10,8 +10,8 @@ public class MouseInteractor : MonoBehaviour
     [SerializeField] private LayerMask mouseBlockLayer;
     [SerializeField] private List<GameObject> interactionCandidates;
     [SerializeField] private GameObject currentInteractable;
+    [SerializeField] private Camera _camera;
     
-    private Camera _camera;
     private Rigidbody _rigidbody;
     private PickupScript _pickupScript;
     private IInteractable _activeLeftInteractable;
@@ -22,7 +22,6 @@ public class MouseInteractor : MonoBehaviour
 
     void Awake()
     {
-        _camera = Camera.main;
         _rigidbody = GetComponent<Rigidbody>();
         _pickupScript = GetComponent<PickupScript>();
     }
