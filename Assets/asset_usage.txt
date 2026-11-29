@@ -15,3 +15,6 @@ I used a combination of Gemini and Claude purely as a way to help with specific 
 
 Took a List sorting method from this comment on the Unity forums, it also inspired me to separate my interfaces into separate scripts. 
 https://discussions.unity.com/t/clever-way-to-shuffle-a-list-t-in-one-line-of-c-code/535113/2
+
+Cinemachine documentation
+https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/get-started.html
