@@ -35,7 +35,7 @@ public class RoundManager : MonoBehaviour
     // allows other scripts to set the state of the round
     public void SetPhase(RoundPhase phase)
     {      
-        // this stops the state changing when the GameManager is not in this phase
+        // this stops the state changing when the GameManager is not in this phase (so state will end in Correct right now
         if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
         {
             Debug.LogWarning($"Only when in the gamephase game can you set the round phase to anything");
@@ -47,7 +47,6 @@ public class RoundManager : MonoBehaviour
     private void SetRoundPhase(RoundPhase roundPhase)
     {
         if (roundPhase == _roundPhase) return;
-        Debug.Log($"Setting round phase to {roundPhase}");
         RoundPhase prevRoundPhase = _roundPhase;
         _roundPhase = roundPhase;
         switch (roundPhase)
