@@ -50,7 +50,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         if (die.IsFresh || die.Definition == null)
             return false;
 
-        dice.Add(die.Definition);
+        AddDie(die.Definition);
         Destroy(die.gameObject);
         return true;
     }

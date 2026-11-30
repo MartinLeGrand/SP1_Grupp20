@@ -5,6 +5,8 @@ using UnityEngine.Events;
 using Random = UnityEngine.Random;
 public class RevolverSystem : MonoBehaviour
 {
+    
+    private GameStateManager  _gameStateManager;
     private int totalBullets;
     private AudioSource _audioSource;
 
@@ -16,7 +18,8 @@ public class RevolverSystem : MonoBehaviour
 
     private void Awake()
     {
-        _audioSource = GetComponent<AudioSource>();
+        _audioSource = FindFirstObjectByType<AudioSource>();
+        _gameStateManager =  FindFirstObjectByType<GameStateManager>();
     }
 
     public void LoadRevolver() // loads the revolver with a shot
@@ -39,7 +42,7 @@ public class RevolverSystem : MonoBehaviour
         Debug.Log("total bullets: " + totalBullets);
     }
 
-    public void Shoot()
+    public bool Shoot()
     {
         int shooting = 0;
         if (totalBullets != 0) // if total bullet count is not 0 it randomly rolls
@@ -53,12 +56,14 @@ public class RevolverSystem : MonoBehaviour
             OnShot.Invoke();
             _audioSource.PlayOneShot(shotClip);
             Debug.Log("You got shot");
+            return true;
         }
         else // if miss invokes the OnBlank Event
         {
             OnBlank.Invoke();
             _audioSource.PlayOneShot(blankClip);
             Debug.Log("It was a blank");
+            return false;
         }
        
     }

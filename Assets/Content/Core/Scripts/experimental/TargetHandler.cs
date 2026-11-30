@@ -11,7 +11,7 @@ public class TargetHandler : MonoBehaviour
 
     public void AddToDiceTotal(int total)
     {
-        _targetManager.AddToDiceTotal(total);
+        _targetManager.SubmitDiceTotal(total);
     }
 
     public void GenerateTarget(int difficulty)

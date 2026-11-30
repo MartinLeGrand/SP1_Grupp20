@@ -68,8 +68,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     [Tooltip("The tolerance for when a die counts as cocked. Measured in degrees that the top face is away from facing straight up.")]
     [SerializeField] private float maxTiltDegrees = 5f;
 
-    [SerializeField] private Color _interactOutlineColor = Color.deepSkyBlue;
-    [SerializeField] private Color _errorOutlineColor = Color.darkRed;
+    [SerializeField] private Color interactOutlineColor = Color.deepSkyBlue;
+    [SerializeField] private Color errorOutlineColor = Color.darkRed;
 
     [Header("Audio")]
     [SerializeField] private AudioClip[] collisionAudioDieOnDie;
@@ -270,6 +270,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         return new DieResult(currentTopFaceValue, maxDot);
     }
 
+    // Om tärningen är fresh när den landar så är det inte heller fusk
     public void SetDieFresh(bool fresh)
     {
         IsFresh = fresh;
@@ -291,16 +292,17 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 _outline.enabled = false;
                 break;
             case OutlineSetting.Interact:
-                _outline.OutlineColor = _interactOutlineColor;
+                _outline.OutlineColor = interactOutlineColor;
                 _outline.enabled = true;
                 break;
             case OutlineSetting.Cocked:
-                _outline.OutlineColor = _errorOutlineColor;
+                _outline.OutlineColor = errorOutlineColor;
                 _outline.enabled = true;
                 break;
         }
     }
 
+    // sätt alltid _dieState igenom den här funktionen, aldrig direkt
     private void SetDieState(DieState state)
     {
         if (_dieState == state) return;

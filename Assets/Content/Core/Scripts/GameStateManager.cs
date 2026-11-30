@@ -7,7 +7,9 @@ public class GameStateManager : MonoBehaviour
         Game,
         Shop,
         Dialogue,
-        Menu
+        Menu,
+        Win,
+        Lose
     }
     
     private GamePhase _gamePhase;
@@ -35,6 +37,12 @@ public class GameStateManager : MonoBehaviour
                 
                 break;
             case GamePhase.Menu:
+                
+                break;
+            case GamePhase.Win:
+                
+                break;
+            case GamePhase.Lose:
                 
                 break;
         }

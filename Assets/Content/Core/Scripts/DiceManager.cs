@@ -21,18 +21,17 @@ public class DiceManager : MonoBehaviour
     {
         Rolling,
         Finished,
-        ContainsCockedDice
+        ContainsCockedDice,
+        Locked
     }
 
     private List<DieState> _rolledDice = new List<DieState>();
-    
-    private Dictionary<GameObject, int> SettledDice = new Dictionary<GameObject, int>();
     
     List<GameObject> _allDice = new List<GameObject>();
     List<GameObject> _cockedDice = new List<GameObject>();
     
     private DiceBehaviour _diceBehaviour;
-    private TargetManager _targetScore;
+    private TargetManager _targetManager;
     
     
     private RollState _rollState;
@@ -42,7 +41,7 @@ public class DiceManager : MonoBehaviour
 
     void Awake()
     {
-        _targetScore = FindFirstObjectByType<TargetManager>();
+        _targetManager = FindFirstObjectByType<TargetManager>();
     }
 
     public void CountTotal()
@@ -53,7 +52,7 @@ public class DiceManager : MonoBehaviour
             _diceBehaviour = die.GetComponent<DiceBehaviour>();
             total += _diceBehaviour.ReadTopFace().value;
         }
-        _targetScore.AddToDiceTotal(total);
+        _targetManager.SubmitDiceTotal(total);
     }
     
     public void AddDice(GameObject die)
@@ -88,6 +87,7 @@ public class DiceManager : MonoBehaviour
     private void RefreshRollState()
     {
         _cockedDice.Clear();
+        
         foreach (DieState state in _rolledDice)
             if (state.cocked) _cockedDice.Add(state.die);
 
