@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 1066259041312937546}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -99,7 +99,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1066259041312937546}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 0dec389e721ec3046a671c0ff76d3ea0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -156,7 +156,7 @@ Transform:
   m_GameObject: {fileID: 1089417743817689292}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.45, z: 0}
+  m_LocalPosition: {x: 0, y: 0.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -224,6 +224,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
   - {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
   - {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
+  - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
+  - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
   _outline: {fileID: 5530993270802108348}
 --- !u!135 &8506349675478628969
 SphereCollider:
