@@ -22,12 +22,9 @@ public class TargetManager : MonoBehaviour
     private int _diceTotal = 0;
     private int _targetType = 0;
     
-    
-
-    // calls on setCounter when created
     public void Awake()
     {
-        
+        _roundManager = FindFirstObjectByType<RoundManager>();
     }
 
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
@@ -35,53 +32,54 @@ public class TargetManager : MonoBehaviour
         _diceTotal = total;
         diceTotalText.text = "have: " + _diceTotal.ToString();
     }
+
+    public void GetToSubmitState()
+    {
+        _roundManager.SetPhase(RoundManager.RoundPhase.Submit);
+    }
     
     // Generate a random target type of, below, above, get, between
     public void GenerateTarget(int round)
-    {
+    {   
         _target.Clear();
+        round = Math.Min(10, round);
         int rollGot = Random.Range(1, 4);
         // rolls a random number between 1 and 10 and if its 10, sets the target type for on value
         if (Random.Range(round, 11) == 10)
         {
-            GetOnValue();
+            GetOnValue(round);
         }
         // rolls a random number between 1 and 2 and if its 2 sets target type to above value
         else if (rollGot == 2)
         {
-            GetAboveValue();
+            GetAboveValue(round);
         }
         else if (rollGot == 3)
         {
-            GetBetweenTargets();
+            GetBetweenTargets(round);
         }
         // sets target type for below value
         else
         {
-            GetBellowValue();
+            GetBellowValue(round);
         }
-        // makes the chance for on value higher
-        /*
-        _difficulty++;
-        _difficulty = Math.Min(5, _difficulty);
-        */
     }
 
-    private void GetOnValue() // writes out the value needed
+    private void GetOnValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get: " + _target[0].ToString();
         _targetType = 0;
     }
 
-    private void GetAboveValue() // writes out the value needed
+    private void GetAboveValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get above: " + _target[0].ToString();
         _targetType = 2;
     }
 
-    private void GetBetweenTargets() // writes out the value needed
+    private void GetBetweenTargets(int round) // writes out the value needed
     {   
         int firstTarget = Random.Range(10, 21);
         _target.Add(firstTarget);
@@ -90,7 +88,7 @@ public class TargetManager : MonoBehaviour
         _targetType = 3;
     }
     
-    private void GetBellowValue() // writes out the value needed
+    private void GetBellowValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get below: " + _target[0].ToString();
@@ -162,14 +160,14 @@ public class TargetManager : MonoBehaviour
             }
         }
         
-        // invokes the unity event if the target got hit
+        
         if (hit)
         {
-            
+            _roundManager.SetPhase(RoundManager.RoundPhase.Correct);
         }
-        else // invoke if its false
+        else
         {
-            
+            _roundManager.SetPhase(RoundManager.RoundPhase.Incorrect);
         }
     }
 }
