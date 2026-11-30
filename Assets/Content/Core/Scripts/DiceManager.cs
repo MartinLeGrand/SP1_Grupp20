@@ -25,6 +25,7 @@ public class DiceManager : MonoBehaviour
         Locked
     }
 
+    
     private List<DieState> _rolledDice = new List<DieState>();
     
     List<GameObject> _allDice = new List<GameObject>();
@@ -34,8 +35,13 @@ public class DiceManager : MonoBehaviour
     private TargetManager _targetManager;
     
     
-    private RollState _rollState;
+    [SerializeField] private int diceLimit = 5;
+    public int DiceLimit => diceLimit;
+    public int DiceInPlay => _allDice.Count;
+    public bool HasRoomForDie => _allDice.Count < diceLimit;
     
+    
+    private RollState _rollState;
     // ReadOnly RollState for reading outside of this script
     public RollState State => _rollState;
 
@@ -82,6 +88,11 @@ public class DiceManager : MonoBehaviour
         
         if (removed > 0)
             RefreshRollState();
+    }
+
+    public int GetDiceAmount()
+    {
+        return _allDice.Count;
     }
     
     private void RefreshRollState()
