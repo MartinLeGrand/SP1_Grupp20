@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f5bd7142c109e73408a5c2a486638f46
+guid: 3562800657bfe1645b109987c5090ec8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -13,7 +13,7 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: T_Dice_High
-    second: {fileID: 2800000, guid: 8ac9b69796bab9c459a897996c975c42, type: 3}
+    second: {fileID: 2800000, guid: 9acdfaa76d1872f4cacfdaaf4702af27, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
