@@ -297,8 +297,8 @@ MonoBehaviour:
 
     XYZ'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
+  m_sharedMaterial: {fileID: -6247783093654176598, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -572,8 +572,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: (x, y, z, a, b)
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
+  m_sharedMaterial: {fileID: -6247783093654176598, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1158,8 +1158,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Target:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
+  m_sharedMaterial: {fileID: -6247783093654176598, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1826,8 +1826,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Total: XY'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
+  m_sharedMaterial: {fileID: -6247783093654176598, guid: f2026d929df917f4eb9b92a7e1c6e7e0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2456,7 +2456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
+    Enabled: 1
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
@@ -2648,7 +2648,7 @@ MonoBehaviour:
     DefaultMode: 2
   DefaultBlend:
     Style: 1
-    Time: 2
+    Time: 0.5
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
@@ -3057,8 +3057,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 10
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -3168,21 +3168,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 355319826}
     m_Modifications:
-    - target: {fileID: 2083831755044325740, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 13400000, guid: 0dec389e721ec3046a671c0ff76d3ea0, type: 2}
     - target: {fileID: 5207035089365905444, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: m_Name
       value: Bag
-      objectReference: {fileID: 0}
-    - target: {fileID: 6671171655462434503, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 8565941133769785428, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9023489978842541616, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3237,26 +3225,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1226402966}
     m_Modifications:
-    - target: {fileID: 3934801111181387871, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
-      propertyPath: m_Radius
-      value: 0.025
-      objectReference: {fileID: 0}
+    - target: {fileID: 3463685147919278183, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1462761228}
     - target: {fileID: 5475728027909534395, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
       propertyPath: _camera
       value: 
       objectReference: {fileID: 1462761228}
-    - target: {fileID: 5981868341371878281, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.0625
-      objectReference: {fileID: 0}
-    - target: {fileID: 5981868341371878281, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.0625
-      objectReference: {fileID: 0}
-    - target: {fileID: 5981868341371878281, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.0625
-      objectReference: {fileID: 0}
     - target: {fileID: 6264822493319544909, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
       propertyPath: m_Name
       value: MouseInteractor
@@ -3443,6 +3419,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1226402966}
     m_Modifications:
+    - target: {fileID: 653223379292486098, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1462761228}
     - target: {fileID: 1354017333610191347, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3483,6 +3463,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4335970225690317606, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
+      propertyPath: _cameraTable
+      value: 
+      objectReference: {fileID: 1971122015}
+    - target: {fileID: 4335970225690317606, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
+      propertyPath: _cameraDealer
+      value: 
+      objectReference: {fileID: 1336652308}
+    - target: {fileID: 4335970225690317606, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
+      propertyPath: cinemachineBrain
+      value: 
+      objectReference: {fileID: 1462761231}
     - target: {fileID: 7882291135617796803, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
       propertyPath: m_Name
       value: CameraManager

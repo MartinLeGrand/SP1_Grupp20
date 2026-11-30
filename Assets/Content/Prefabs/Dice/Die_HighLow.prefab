@@ -31,7 +31,7 @@ PrefabInstance:
     - target: {fileID: 3888179596211678977, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 989f905a57a899a4faefd5309feb6f15, type: 2}
+      objectReference: {fileID: 2100000, guid: a429e843b3fe3164c8e312dbea2a2695, type: 2}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -72,6 +72,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8240684708312746026, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -5495902117074765545, guid: a38325608ba67ff45b5168c933239cb1, type: 3}
     - target: {fileID: 9109593926838942391, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_Name
       value: Die_HighLow

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fda2257d8f794c46bbf87d5ef41cc84, type: 3}
   m_Name: Die_HighLow
   m_EditorClassIdentifier: Assembly-CSharp::DieDefinition
-  displayName: Low
+  displayName: HighLow
   prefab: {fileID: 5941493795683437952, guid: 95a2be200d11a964cb8602439969c6df, type: 3}
   price: 0
