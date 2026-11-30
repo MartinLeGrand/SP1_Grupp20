@@ -21,7 +21,8 @@ public class DiceManager : MonoBehaviour
     {
         Rolling,
         Finished,
-        ContainsCockedDice
+        ContainsCockedDice,
+        Locked
     }
 
     private List<DieState> _rolledDice = new List<DieState>();
