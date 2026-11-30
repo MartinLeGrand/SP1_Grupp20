@@ -103,6 +103,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     
     [Header("Layers")]
     [SerializeField] private string heldLayerName = "HeldDice";
+    [SerializeField] private string lockedLayerName = "LockedDice";
 
     // Other GameObjects in the scene
     private MouseInteractor _mouseInteractor;
@@ -119,6 +120,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private float _lastDieSoundTime = -10f;
     private int _defaultLayer;
     private int _heldLayer;
+    private int _lockedLayer;
     
     
 
@@ -133,6 +135,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     
     // IsFresh can be gotten by everyone, but set only by this script
     public bool IsFresh { get; private set; }
+    // True from the moment the die lands cocked until it lands settled or starts a new roll
+    public bool IsCocked { get; private set; }
 
     
     
@@ -155,6 +159,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         // Collision layers saved
         _defaultLayer = gameObject.layer;
         _heldLayer = LayerMask.NameToLayer(heldLayerName);
+        _lockedLayer = LayerMask.NameToLayer(lockedLayerName);
     }
 
     private void FixedUpdate()
@@ -237,6 +242,24 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         SetOutline(isNewInteractable ? OutlineSetting.Interact : OutlineSetting.None);
     }
 
+    bool IInteractable.CanInteract()
+    {
+        switch (_dieState)
+        {
+            case DieState.Held:
+                return false;
+            case DieState.Locked:
+                return false;
+            case DieState.NeedsReroll:
+                return true;
+            case DieState.Rolling:
+                return false;
+            case DieState.Settled:
+                return true;
+        }
+        return false;
+    }
+
     void IHoldTarget.OnPickup()
     {
         SetDieState(DieState.Held);
@@ -274,6 +297,14 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     public void SetDieFresh(bool fresh)
     {
         IsFresh = fresh;
+    }
+
+    public void SetLocked(bool locked)
+    {
+        if (locked && _dieState == DieState.Settled)
+            SetDieState(DieState.Locked);
+        else if (!locked && _dieState == DieState.Locked)
+            SetDieState(DieState.Settled);
     }
 
     public void SetOutline(OutlineSetting outline)
@@ -317,15 +348,18 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 _diceManager.RemoveRolledDie(gameObject);
                 break;
             case DieState.Locked:
+                SetOutline(OutlineSetting.None);
+                SetLayerRecursive(gameObject, _lockedLayer);
                 
                 break;
             case DieState.NeedsReroll:
+                IsCocked = true;
                 _diceManager.AddRolledDie(gameObject, true, _topFaceValue);
+                SetOutline(OutlineSetting.Cocked);
                 
-                // If a cocked dice is knocked into it should be rolling
-                if (!_rb.IsSleeping()) SetDieState(DieState.Rolling);
                 break;
             case DieState.Rolling:
+                IsCocked = false;
                 _diceManager.RemoveRolledDie(gameObject);
                 SetOutline(OutlineSetting.None);
                 _rb.WakeUp();
@@ -333,8 +367,17 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 
                 break;
             case DieState.Settled:
+                IsCocked = false;
                 IsFresh = false;
+                
+                if (previousState == DieState.Locked)    // unlock: value unchanged, don't re-report
+                {
+                    SetLayerRecursive(gameObject, _defaultLayer);
+                    break;
+                }
+                
                 _diceManager.AddRolledDie(gameObject, false, _topFaceValue);
+                
                 break;
         }
     }
@@ -404,6 +447,10 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                     SetDieState(DieState.Rolling);
                 break;
             case DieState.NeedsReroll:
+                if (!_rb.IsSleeping())
+                    SetDieState(DieState.Rolling);
+                break;
+            case DieState.Locked:
                 if (!_rb.IsSleeping())
                     SetDieState(DieState.Rolling);
                 break;

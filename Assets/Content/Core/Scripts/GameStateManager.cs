@@ -1,22 +1,34 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameStateManager : MonoBehaviour
 {
     public enum GamePhase
     {
-        Game,
         Shop,
+        Game,
         Dialogue,
         Menu,
         Win,
         Lose
     }
     
+    private RoundManager _roundManager;
     private GamePhase _gamePhase;
     
     // ReadOnly GamePhase for reading outside of this script
     public GamePhase Phase => _gamePhase;
 
+    void Awake()
+    {
+        _roundManager = FindFirstObjectByType<RoundManager>();
+        SetGamePhase(GamePhase.Game);
+    }
+
+    public void SetPhase(GamePhase gamePhase)
+    {
+        SetGamePhase(gamePhase);
+    }
 
     private void SetGamePhase(GamePhase gamePhase)
     {
@@ -28,10 +40,10 @@ public class GameStateManager : MonoBehaviour
         switch (gamePhase)
         {
             case GamePhase.Game:
-                
+                _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 break;
             case GamePhase.Shop:
-                
+                SetGamePhase(GamePhase.Game); //its send back to phase game as there is no shop right now
                 break;
             case GamePhase.Dialogue:
                 

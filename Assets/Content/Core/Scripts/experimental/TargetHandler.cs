@@ -19,6 +19,11 @@ public class TargetHandler : MonoBehaviour
         _targetManager.GenerateTarget(difficulty);
     }
 
+    public void GetToSubmitState()
+    {
+        _targetManager.GetToSubmitState();
+    }
+
     public void CompareDiceTotalToTarget()
     {
         _targetManager.CompareDiceTotalToTarget();

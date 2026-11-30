@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 9023489978842541616}
   - component: {fileID: 1689379306318713949}
   - component: {fileID: 8506349675478628969}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: Bag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
