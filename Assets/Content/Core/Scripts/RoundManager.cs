@@ -1,36 +1,40 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class RoundManager : MonoBehaviour
 {
-    private int RoundType;
+    public enum RoundState
+    {
+        Start,
+        Game,
+        Submit,
+        Incorrect,
+        Correct
+    }
     
-    public UnityEvent StartShop;
-    public UnityEvent StartDialogue;
-    public UnityEvent StartBattle;
+    private int _round;
+    private TargetManager _targetManager;
+    private RevolverSystem  _revolverSystem;
+    private DiceManager _diceManager;
 
-    public void SetRoundType(int round)
+    public void Awake()
     {
-        RoundType = round;
+        _targetManager = FindFirstObjectByType<TargetManager>();
+        _revolverSystem = FindFirstObjectByType<RevolverSystem>();
+        _diceManager = FindFirstObjectByType<DiceManager>();
+    }
+
+    private void SetRound()
+    {
+        _targetManager.GenerateTarget(_round);
+    }
+
+    public void Cheated()
+    {
+        _revolverSystem.Cheating();
     }
     
-    void FixedUpdate()
-    {
-        if (RoundType == 1)
-        {
-            StartBattle.Invoke();
-            RoundType = 0;
-            Debug.Log("Started Battle round");
-        }
-        else if (RoundType == 2)
-        {
-            StartShop.Invoke();
-            RoundType = 0;
-        }
-        else if (RoundType == 3)
-        {
-            StartDialogue.Invoke();
-            RoundType = 0;
-        }
-    }
+    
+    
 }

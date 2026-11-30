@@ -15,35 +15,34 @@ public class TargetManager : MonoBehaviour
     [SerializeField] private TMPro.TMP_Text targetText;
     [Tooltip("The Text component where the dice total value should be shown")]
     [SerializeField] private TMPro.TMP_Text diceTotalText;
-
+    
+    private RoundManager  _roundManager;
+    
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
-    private int _difficulty = 1;
     private int _targetType = 0;
-
-    public UnityEvent onComparedAndTrue;
-    public UnityEvent onComparedAndFalse;
+    
+    
 
     // calls on setCounter when created
     public void Awake()
     {
-        GenerateTarget(0);
-        diceTotalText.text = "have: " + _diceTotal.ToString();
+        
     }
 
-    public void AddToDiceTotal(int total) // adds the dice total to the counter
+    public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
         _diceTotal = total;
         diceTotalText.text = "have: " + _diceTotal.ToString();
     }
     
     // Generate a random target type of, below, above, get, between
-    public void GenerateTarget(int difficulty)
+    public void GenerateTarget(int round)
     {
         _target.Clear();
         int rollGot = Random.Range(1, 4);
         // rolls a random number between 1 and 10 and if its 10, sets the target type for on value
-        if (Random.Range(_difficulty, 11) == 10)
+        if (Random.Range(round, 11) == 10)
         {
             GetOnValue();
         }
@@ -166,11 +165,11 @@ public class TargetManager : MonoBehaviour
         // invokes the unity event if the target got hit
         if (hit)
         {
-            onComparedAndTrue.Invoke();
+            
         }
         else // invoke if its false
         {
-            onComparedAndFalse.Invoke();
+            
         }
     }
 }

@@ -52,7 +52,7 @@ public class DiceManager : MonoBehaviour
             _diceBehaviour = die.GetComponent<DiceBehaviour>();
             total += _diceBehaviour.ReadTopFace().value;
         }
-        _targetManager.AddToDiceTotal(total);
+        _targetManager.SubmitDiceTotal(total);
     }
     
     public void AddDice(GameObject die)
