@@ -14,8 +14,8 @@ TagManager:
   - MouseBlocker
   - Dice
   - HeldDice
+  - LockedDice
   - DropReceiver
-  - 
   - 
   - 
   - 

@@ -147,6 +147,11 @@ public class MouseInteractor : MonoBehaviour
         
         foreach (var candidate in interactionCandidates)
         {
+            // filter for a couple reasons for which an interactable might be unfit
+            if (candidate == null) continue;
+            if (!candidate.TryGetComponent<IInteractable>(out var interactable)) continue;
+            if (!interactable.CanInteract()) continue;
+            
             float testDistance = Vector3.Distance(transform.position, candidate.transform.position);
             if (testDistance < closestDistance)
             {
