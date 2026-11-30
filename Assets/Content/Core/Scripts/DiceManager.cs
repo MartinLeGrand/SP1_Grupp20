@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,25 +26,22 @@ public class DiceManager : MonoBehaviour
         Locked
     }
 
-    
-    private List<DieState> _rolledDice = new List<DieState>();
-    
-    List<GameObject> _allDice = new List<GameObject>();
-    List<GameObject> _cockedDice = new List<GameObject>();
+    [SerializeField] private int diceLimit = 5;
+    public bool InteractionLocked => _rerolling || _allLocked;
+    public int DiceLimit => diceLimit;
+    public int DiceInPlay => _allDice.Count;
+    public bool HasRoomForDie => _allDice.Count < diceLimit;
+    public RollState State => _rollState;
     
     private DiceBehaviour _diceBehaviour;
     private TargetManager _targetManager;
     
-    
-    [SerializeField] private int diceLimit = 5;
-    public int DiceLimit => diceLimit;
-    public int DiceInPlay => _allDice.Count;
-    public bool HasRoomForDie => _allDice.Count < diceLimit;
-    
-    
+    private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
+    private bool _allLocked;   // dealer check, etc.
     private RollState _rollState;
-    // ReadOnly RollState for reading outside of this script
-    public RollState State => _rollState;
+    private List<DieState> _rolledDice = new List<DieState>();
+    List<GameObject> _allDice = new List<GameObject>();
+    List<GameObject> _cockedDice = new List<GameObject>();
 
     void Awake()
     {
@@ -75,6 +73,7 @@ public class DiceManager : MonoBehaviour
 
     public void AddRolledDie(GameObject die, bool cocked, int value)
     {
+        _rolledDice.RemoveAll(s => s.die == die);   // at most one entry per die
         _rolledDice.Add(new DieState(die, cocked, value));
         RefreshRollState();
     }
@@ -95,6 +94,24 @@ public class DiceManager : MonoBehaviour
         return _allDice.Count;
     }
     
+    public void SetAllLocked(bool locked)
+    {
+        _allLocked = locked;
+        ApplyLocks();
+    }
+    
+    private void ApplyLocks()
+    {
+        foreach (GameObject die in _allDice)
+        {
+            if (die == null || !die.TryGetComponent(out DiceBehaviour d)) continue;
+            
+            bool settledOrLocked = d.State == DiceBehaviour.DieState.Settled
+                                   || d.State == DiceBehaviour.DieState.Locked;
+            d.SetLocked(_allLocked || (_rerolling && settledOrLocked));
+        }
+    }
+    
     private void RefreshRollState()
     {
         _cockedDice.Clear();
@@ -109,11 +126,12 @@ public class DiceManager : MonoBehaviour
             next = _cockedDice.Count > 0 ? RollState.ContainsCockedDice : RollState.Finished;
 
         SetRollState(next);
+        ApplyLocks();
     }
     
     private void SetRollState(RollState state)
     {
-
+        
         if (_rollState == state) return;
         
         // Debug.Log("Roll validity: " +  state);
@@ -121,19 +139,27 @@ public class DiceManager : MonoBehaviour
         RollState previousState = _rollState;
         _rollState = state;
 
+        Debug.Log(_rollState.ToString());
         switch (state)
         {
-            case  RollState.Rolling:
+            case RollState.Rolling:
                 
                 break;
             case RollState.Finished:
+                _rerolling = false;
                 
                 break;
             case RollState.ContainsCockedDice:
-                foreach (GameObject cockedDie in _cockedDice)
+                _rerolling = true;
+                foreach (GameObject die in _cockedDice)
+                    if (die.TryGetComponent(out DiceBehaviour b))
+                        b.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
+                
+                break;
+            case RollState.Locked:
+                foreach (GameObject die in _allDice)
                 {
-                    cockedDie.TryGetComponent(out DiceBehaviour behaviour);
-                    behaviour.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
+                    
                 }
                 break;
         }

@@ -34,7 +34,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _diceManager = FindFirstObjectByType<DiceManager>();
     }
 
-    public void OnInteract(InputAction.CallbackContext context)
+    void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
             HandleDrawResult(DrawDieFromBag());
@@ -42,22 +42,29 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             _pickupScript.DropAll();
     }
 
-    public void OnSecondaryInteract(InputAction.CallbackContext context)
+    void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
         if (context.performed && _pickupScript.IsHolding)
             HandleDrawResult(DrawDieFromBag());
     }
 
 
-    public void OnBecomeCurrentInteractable(bool isInteractable)
+    void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
     {
         if (_outline != null)
             _outline.enabled = isInteractable;
     }
 
+    bool IInteractable.CanInteract()
+    {
+        return !_diceManager.InteractionLocked;
+    }
+    
     public bool OnDropReceived(DiceBehaviour die)
     {
         if (die.IsFresh || die.Definition == null)
+            return false;
+        if (die.IsCocked)
             return false;
 
         AddDie(die.Definition);
@@ -76,6 +83,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     {
         if (dice.Count == 0)
             return BagDrawReturn.BagEmpty;
+        
+        if (_diceManager.InteractionLocked)
+            return BagDrawReturn.AtLimit;
         
         if (!_diceManager.HasRoomForDie)
             return BagDrawReturn.AtLimit;
