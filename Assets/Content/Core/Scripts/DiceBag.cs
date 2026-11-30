@@ -4,8 +4,14 @@ using UnityEngine.InputSystem;
 
 public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
+    public enum BagDrawReturn
+    {
+        Drawn,
+        BagEmpty,
+        AtLimit,
+        Error
+    }
+    
     [SerializeField] private List<DieDefinition> dice;
     
     [Header("References")]
@@ -13,9 +19,11 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     // Other GameObjects in the scene
     private PickupScript _pickupScript;
+    private DiceManager _diceManager;
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
+    
     void Awake()
     {
         _diceSpawnPoint = GameObject.Find("DiceSpawnPoint");
@@ -23,12 +31,13 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
         _pickupScript = FindFirstObjectByType<PickupScript>();
+        _diceManager = FindFirstObjectByType<DiceManager>();
     }
 
     public void OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
-            DrawDieFromBag();
+            HandleDrawResult(DrawDieFromBag());
         else if (context.canceled)
             _pickupScript.DropAll();
     }
@@ -36,8 +45,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     public void OnSecondaryInteract(InputAction.CallbackContext context)
     {
         if (context.performed && _pickupScript.IsHolding)
-            DrawDieFromBag();
+            HandleDrawResult(DrawDieFromBag());
     }
+
 
     public void OnBecomeCurrentInteractable(bool isInteractable)
     {
@@ -62,13 +72,22 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             dice.Add(definition);
     }
 
-    public void DrawDieFromBag()
+    public BagDrawReturn DrawDieFromBag()
     {
         if (dice.Count == 0)
-            return;
+            return BagDrawReturn.BagEmpty;
         
-        DieDefinition definition = dice[0];
-        dice.RemoveAt(0);
+        if (!_diceManager.HasRoomForDie)
+            return BagDrawReturn.AtLimit;
+        
+        int diceToDraw = Random.Range(0, dice.Count);
+        
+        DieDefinition definition = dice[diceToDraw];
+
+        if (definition == null)
+            return BagDrawReturn.Error;
+        
+        dice.RemoveAt(diceToDraw);
         
         GameObject die = Instantiate(definition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
 
@@ -80,12 +99,31 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
         _pickupScript.Pickup(die);
         
-        ShuffleBag();
+        // ShuffleBag();
+
+        return BagDrawReturn.Drawn;
     }
 
     public void ShuffleBag()
     {
         // This method was stolen from a comment on the Unity forums, it's stored in Assets/Content/Core/Tools/ListFunctions.cs
         dice.Shuffle();
+    }
+    private void HandleDrawResult(BagDrawReturn result)
+    {
+        switch (result)
+        {
+            case BagDrawReturn.AtLimit:  /* reject sound, shake, UI hint */ 
+                
+                break;
+            case BagDrawReturn.BagEmpty: /* empty-bag feedback */ 
+                
+                break;
+            case BagDrawReturn.Error: /* only happens if die prefab is set up wrong */    
+                dice.RemoveAll(d => d == null || d.prefab == null);
+                Debug.LogWarning("Bag contained invalid die. All invalid dice removed from bag, check DieDefinitions!", this); 
+                
+                break;
+        }
     }
 }
