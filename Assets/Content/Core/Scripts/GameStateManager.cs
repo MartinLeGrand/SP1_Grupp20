@@ -22,6 +22,11 @@ public class GameStateManager : MonoBehaviour
     void Awake()
     {
         _roundManager = FindFirstObjectByType<RoundManager>();
+        
+    }
+
+    void Start()
+    {
         SetGamePhase(GamePhase.Game);
     }
 
