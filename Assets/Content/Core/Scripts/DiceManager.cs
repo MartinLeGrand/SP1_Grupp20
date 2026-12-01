@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DiceManager : MonoBehaviour
 {   
-    private struct DieState
+    public struct DieState
     {
         public GameObject die;
         public int value;
@@ -15,6 +15,20 @@ public class DiceManager : MonoBehaviour
             this.die = die;
             this.cocked = cocked;
             this.value = value;
+        }
+    }
+
+    public struct RollResult
+    {
+        public bool validRoll;
+        public int value;
+        public List<DieState> diceResults;
+
+        public RollResult(bool validRoll, int value, List<DieState>  diceResults)
+        {
+            this.validRoll = validRoll;
+            this.value = value;
+            this.diceResults = diceResults;
         }
     }
 
@@ -47,8 +61,10 @@ public class DiceManager : MonoBehaviour
     {
         _targetManager = FindFirstObjectByType<TargetManager>();
     }
+    
+    // CountTotal should include dice value, plus if the dice state is valid
 
-    public void CountTotal()
+    public RollResult CountTotal()
     {
         int total = 0;
         foreach (GameObject die in _allDice)
@@ -56,7 +72,8 @@ public class DiceManager : MonoBehaviour
             _diceBehaviour = die.GetComponent<DiceBehaviour>();
             total += _diceBehaviour.ReadTopFace().value;
         }
-        _targetManager.SubmitDiceTotal(total);
+
+        return new RollResult(IsRollValid(),  total, _rolledDice);
     }
     
     public void AddDice(GameObject die)
@@ -98,6 +115,18 @@ public class DiceManager : MonoBehaviour
     {
         _allLocked = locked;
         ApplyLocks();
+    }
+
+    private bool IsRollValid()
+    {
+        if (_cockedDice.Count > 0)
+            return false;
+        
+        // Needs more dice
+        if(_rolledDice.Count < diceLimit)
+            return false;
+        
+        return true;
     }
     
     private void ApplyLocks()
