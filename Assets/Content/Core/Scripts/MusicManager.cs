@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class MusicManager : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioClip[] layers;        // same length, same sample count
     [SerializeField] private MusicPreset[] presets;
     [SerializeField] private MusicState startState = MusicState.None;
+    [SerializeField] private AudioMixerGroup mixerGroup;
     [SerializeField] private float globalPitch = 1f;
 
     private AudioSource[] _sources;
@@ -36,6 +38,7 @@ public class MusicManager : MonoBehaviour
         for (int i = 0; i < layers.Length; i++)
         {
             var src = gameObject.AddComponent<AudioSource>();
+            src.outputAudioMixerGroup = mixerGroup;
             src.clip = layers[i];
             src.loop = true;
             src.playOnAwake = false;
