@@ -68,7 +68,7 @@ public class RoundManager : MonoBehaviour
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
                 _diceManager.SetAllLocked(true); 
                 _result = _diceManager.CountTotal();
-                if (_result.validRoll && _diceManager.State == DiceManager.RollState.Finished)
+                if (_result.validRoll)
                 {
                     _targetManager.SubmitDiceTotal(_result.value);
                     _targetManager.CompareDiceTotalToTarget();

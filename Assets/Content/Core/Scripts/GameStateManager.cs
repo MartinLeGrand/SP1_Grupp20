@@ -30,6 +30,11 @@ public class GameStateManager : MonoBehaviour
         SetGamePhase(gamePhase);
     }
 
+    public void DebugSetGamePhase(GamePhase gamePhase)
+    {
+        SetPhase(GamePhase.Game);
+    }
+
     private void SetGamePhase(GamePhase gamePhase)
     {
         if (gamePhase == _gamePhase) return;
@@ -43,7 +48,6 @@ public class GameStateManager : MonoBehaviour
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 break;
             case GamePhase.Shop:
-                SetGamePhase(GamePhase.Game); //its send back to phase game as there is no shop right now
                 break;
             case GamePhase.Dialogue:
                 
