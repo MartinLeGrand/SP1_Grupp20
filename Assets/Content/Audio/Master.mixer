@@ -36,6 +36,28 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-7370139724401281954
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 80b8d5ae1e044f5498bdfadbed9d1e94
+  m_EffectName: Flange
+  m_MixLevel: 267cb371c1648ce44a78a0f854ad5eba
+  m_Parameters:
+  - m_ParameterName: Drymix
+    m_GUID: 91b79e8078411f14a80b64a0db901a29
+  - m_ParameterName: Wetmix
+    m_GUID: db9af661718f4874ab01cf18a8812c4d
+  - m_ParameterName: Depth
+    m_GUID: 7743b0e186cd01644b91e7901a0487f6
+  - m_ParameterName: Rate
+    m_GUID: 0d89890169963a640990acc310fc607c
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &-7344368614547401142
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

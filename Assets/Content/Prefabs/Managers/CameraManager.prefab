@@ -87,7 +87,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4335970225690317606}
         m_TargetAssemblyTypeName: CameraManager, Assembly-CSharp
-        m_MethodName: OnLookUp
+        m_MethodName: OnLookDown
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -103,7 +103,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4335970225690317606}
         m_TargetAssemblyTypeName: CameraManager, Assembly-CSharp
-        m_MethodName: OnLookDown
+        m_MethodName: OnLookUp
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
