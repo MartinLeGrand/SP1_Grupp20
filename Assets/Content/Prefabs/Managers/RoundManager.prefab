@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5650783541066624070}
-  - component: {fileID: 3420126947415876059}
+  - component: {fileID: 4077145171110157425}
   m_Layer: 0
   m_Name: RoundManager
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3420126947415876059
+--- !u!114 &4077145171110157425
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,12 +44,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15021902c943a7146b66e45c640fc673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
-  StartShop:
-    m_PersistentCalls:
-      m_Calls: []
-  StartDialogue:
-    m_PersistentCalls:
-      m_Calls: []
-  StartBattle:
-    m_PersistentCalls:
-      m_Calls: []
