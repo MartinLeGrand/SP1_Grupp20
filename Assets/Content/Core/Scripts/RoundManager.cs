@@ -63,20 +63,24 @@ public class RoundManager : MonoBehaviour
                 // show submit button?
                 break;
             case RoundPhase.Submit: // compares dice total
+                // disable interaction with dice and dice bag?
                 _diceManager.CountTotal();
                 _targetManager.CompareDiceTotalToTarget();
                 break;
             case RoundPhase.Incorrect: // shoots and sets back the phase to game
+                // disable interaction with dice and dice bag?
                 _revolverSystem.Shoot();
                 SetRoundPhase(RoundPhase.Game);
                 break;
             case RoundPhase.Correct: // sends you to gamephase shop
                 Unload(); // disable uneeded elements?
+                // disable dice interactions here as well
                 _gameStateManager.SetPhase(GameStateManager.GamePhase.Shop);
                 break;
             case RoundPhase.Cheated: // calls on function if cheating happens then goes back to game state
                 // disable interactions?
                 // small dialogue?
+                // disable interaction with dice and dice bag?
                 _revolverSystem.Cheating();
                 SetRoundPhase(RoundPhase.Game);
                 break;
