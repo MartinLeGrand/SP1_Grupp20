@@ -4,14 +4,19 @@ using UnityEngine;
 public class EatDiceZone : MonoBehaviour, IDropReceiver
 {
     private DiceManager _diceManager;
+    private GameStateManager _gameStateManager;
 
     private void Awake()
     {
         _diceManager = FindFirstObjectByType<DiceManager>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
     }
 
     public bool OnDropReceived(DiceBehaviour die)
     {
+        if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
+            return false;
+            
         if (die.IsFresh)
             return false;
         

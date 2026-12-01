@@ -49,16 +49,20 @@ public class DiceManager : MonoBehaviour
     private DiceBehaviour _diceBehaviour;
     private DiceBag _diceBag;
     private TargetManager _targetManager;
+    private GameStateManager _gameStateManager;
+    private ShopManager _shopManager;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
-    private RollState _rollState;
+    private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
     List<GameObject> _allDice = new List<GameObject>();
     List<GameObject> _cockedDice = new List<GameObject>();
 
     void Awake()
     {
+        _shopManager = FindFirstObjectByType<ShopManager>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
         _diceBag = FindFirstObjectByType<DiceBag>();
     }
@@ -118,6 +122,24 @@ public class DiceManager : MonoBehaviour
         _allLocked = locked;
         ApplyLocks();
     }
+    
+    public void ReturnAllDiceToBag()
+    {
+        foreach (GameObject die in new List<GameObject>(_allDice))
+        {
+            if (die == null) continue;
+            if (die.TryGetComponent(out DiceBehaviour b) && b.Definition != null)
+                _diceBag.AddDie(b.Definition);
+            Destroy(die);
+        }
+
+        // Destroy is deferred to end of frame, so clear state now
+        _allDice.Clear();
+        _rolledDice.Clear();
+        _cockedDice.Clear();
+        _rerolling = false;
+        RefreshRollState();
+    }
 
     private bool IsRollValid()
     {
@@ -174,7 +196,11 @@ public class DiceManager : MonoBehaviour
                 break;
             case RollState.Finished:
                 _rerolling = false;
-                
+                if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
+                {
+                    SetAllLocked(true);
+                    _shopManager.SetStartingMoney(CountTotal().value);
+                }
                 break;
             case RollState.ContainsCockedDice:
                 _rerolling = true;

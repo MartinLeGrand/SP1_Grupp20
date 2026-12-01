@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -151,7 +152,6 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
-        
         
         // Add itself to the dice manager list of dice
         _diceManager.AddDice(gameObject);
