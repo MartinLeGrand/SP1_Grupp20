@@ -20,6 +20,7 @@ public class RoundManager : MonoBehaviour
     private RevolverSystem  _revolverSystem;
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
+    private DiceManager.RollResult _result;
 
     // ReadOnly GamePhase for reading outside of this script
     public RoundPhase Phase => _roundPhase;
@@ -51,49 +52,55 @@ public class RoundManager : MonoBehaviour
         _roundPhase = roundPhase;
         switch (roundPhase)
         {
-            case RoundPhase.Start: // ups round counter, generates the target, sets phase to game
+            case RoundPhase.Start: // disables interaction with dice and bag, ups round counter, generates the target, sets phase to game
+                _diceManager.SetAllLocked(true);
+                _targetManager.SubmitDiceTotal(0);
                 Load();// enable needed elements?
                 _round++;
                 _targetManager.GenerateTarget(_round);
-                // disable interaction with dice and dice bag?
-                SetRoundPhase(RoundPhase.Game);
+                SetPhase(RoundPhase.Game);
                 break;
-            case RoundPhase.Game:
-                // enable interaction with dice and dice bag?
+            case RoundPhase.Game: // enables interaction with dice and bag
+                _diceManager.SetAllLocked(false);
                 // show submit button?
                 break;
-            case RoundPhase.Submit: // compares dice total
-                // disable interaction with dice and dice bag?
-                _diceManager.CountTotal();
-                _targetManager.CompareDiceTotalToTarget();
+            case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
+                _diceManager.SetAllLocked(true); 
+                _result = _diceManager.CountTotal();
+                if (_result.validRoll)
+                {
+                    _targetManager.SubmitDiceTotal(_result.value);
+                    _targetManager.CompareDiceTotalToTarget();
+                }
+                // can make an else statement that send you back to the game phase or counts it as cheat?
                 break;
-            case RoundPhase.Incorrect: // shoots and sets back the phase to game
-                // disable interaction with dice and dice bag?
+            case RoundPhase.Incorrect: // disables interaction with dice and bag, shoots and sets back the phase to game
+                _diceManager.SetAllLocked(true); 
                 _revolverSystem.Shoot();
-                SetRoundPhase(RoundPhase.Game);
+                SetPhase(RoundPhase.Game);
                 break;
-            case RoundPhase.Correct: // sends you to gamephase shop
+            case RoundPhase.Correct: // disables interaction with dice and bag, sends you to gamephase shop
+                _diceManager.SetAllLocked(true); 
                 Unload(); // disable uneeded elements?
-                // disable dice interactions here as well
                 _gameStateManager.SetPhase(GameStateManager.GamePhase.Shop);
                 break;
-            case RoundPhase.Cheated: // calls on function if cheating happens then goes back to game state
-                // disable interactions?
+            case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
+                _diceManager.SetAllLocked(true); 
+                // disable other interactions?
                 // small dialogue?
-                // disable interaction with dice and dice bag?
                 _revolverSystem.Cheating();
-                SetRoundPhase(RoundPhase.Game);
+                SetPhase(RoundPhase.Game);
                 break;
         }
     }
 
     private void Unload()
     {
-        
+        Debug.LogWarning("Unload Not Implemented");
     }
 
     private void Load()
     {
-        
+        Debug.LogWarning("Load Not Implemented");
     }
 }
