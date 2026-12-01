@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
@@ -17,9 +18,16 @@ public class CameraManager : MonoBehaviour
     [Header("Priorities")]
     [SerializeField] private int activePriority = 10;
     [SerializeField] private int inactivePriority = 0;
+    
+    private DiceManager _diceManager;
 
     private ELookDirection _lookDirection = ELookDirection.Down;
     public ELookDirection LookDirection => _lookDirection;
+
+    private void Awake()
+    {
+        _diceManager = FindFirstObjectByType<DiceManager>();
+    }
 
     private void Start()
     {
@@ -51,6 +59,9 @@ public class CameraManager : MonoBehaviour
         if (_lookDirection == direction)
             return;
 
+        if (_diceManager.State != DiceManager.RollState.Finished)
+            return;
+        
         _lookDirection = direction;
         ApplyLookDirection(direction);
     }
