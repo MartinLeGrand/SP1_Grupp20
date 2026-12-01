@@ -74,4 +74,5 @@ MonoBehaviour:
     - 1
     fadeSeconds: 0.5
   startState: 0
+  mixerGroup: {fileID: 6314117379536542735, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
   globalPitch: 0.7
