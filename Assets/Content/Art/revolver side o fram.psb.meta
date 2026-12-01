@@ -1,0 +1,560 @@
+fileFormatVersion: 2
+guid: 7d0e0fff44e20464d8b9873af8443615
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 789eca7af4763224280a83b8a9b579bb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: bullet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4732
+      y: 1268
+      width: 183
+      height: 480
+    spriteID: 12cb0c7704ad9894dbcb3c44f5772d86
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4732, y: 1268}
+    spritePosition: {x: 3166, y: 293}
+  - name: triger
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4732
+      y: 4
+      width: 304
+      height: 1256
+    spriteID: fb8a7b3cc0e6f2c4db8a90e179305cad
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: -3, y: 4}
+    spritePosition: {x: 4795, y: 231}
+  - name: revolver
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4388
+      y: 4
+      width: 336
+      height: 1729
+    spriteID: 0b03c646b1e43ec4191801b703b60cee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4388, y: 4}
+    spritePosition: {x: 4792, y: 220}
+  - name: 44.png Merged
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 5044
+      y: 4
+      width: 602
+      height: 599
+    spriteID: 64be143bdb23c59489357ae82a862139
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 5044, y: 4}
+    spritePosition: {x: 4661, y: 1177}
+  - name: death notch
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4960
+      y: 1756
+      width: 32
+      height: 204
+    spriteID: 8184a6979505ad442bb4b8fffab0552c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4960, y: 1756}
+    spritePosition: {x: 2532, y: 1624}
+  - name: notches
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 6594
+      y: 222
+      width: 452
+      height: 216
+    spriteID: d19f1f9fdea4ee54798f4f37e4b7c46e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 6594, y: 222}
+    spritePosition: {x: 2576, y: 1620}
+  - name: chaimer 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 5654
+      y: 4
+      width: 462
+      height: 426
+    spriteID: ee2288e169cf5c14a9c50f77f833e3dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 5654, y: 4}
+    spritePosition: {x: 1295, y: 1342}
+  - name: chaimber 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 6124
+      y: 4
+      width: 462
+      height: 426
+    spriteID: ba332f28195fc8c4fbbedd0574bbd491
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 6124, y: 4}
+    spritePosition: {x: 1295, y: 1342}
+  - name: revilver main
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 4376
+      height: 1777
+    spriteID: 0ef16b0d8a6bc264ea6892eab18e47f2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 90, y: 165}
+  - name: hammer up
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 7102
+      y: 4
+      width: 349
+      height: 194
+    spriteID: bbd14d995245a6f4b8cc854022fa733d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 7102, y: 4}
+    spritePosition: {x: 838, y: 1620}
+  - name: 'hammer down '
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 6594
+      y: 4
+      width: 500
+      height: 210
+    spriteID: 464a920d81c598c4d9852085ddaa3a65
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 6594, y: 4}
+    spritePosition: {x: 707, y: 1509}
+  - name: holster belt loop 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4732
+      y: 1756
+      width: 220
+      height: 100
+    spriteID: 376fa12a6a3340a47915f1f7e3c2b37e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4732, y: 1756}
+    spritePosition: {x: 353, y: 95}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: bullet
+    spriteName: bullet
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 12cb0c7704ad9894dbcb3c44f5772d86
+    layerID: 17
+    mosaicPosition: {x: 4732, y: 1268}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Grupp 4
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 70660d85a15efab49b09f7c4880501af
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: triger
+    spriteName: triger
+    isGroup: 0
+    parentIndex: 1
+    spriteID: fb8a7b3cc0e6f2c4db8a90e179305cad
+    layerID: 15
+    mosaicPosition: {x: 4732, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: revolver
+    spriteName: revolver
+    isGroup: 0
+    parentIndex: 1
+    spriteID: 0b03c646b1e43ec4191801b703b60cee
+    layerID: 14
+    mosaicPosition: {x: 4388, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: 44.png Merged
+    spriteName: 44.png Merged
+    isGroup: 0
+    parentIndex: 1
+    spriteID: 64be143bdb23c59489357ae82a862139
+    layerID: 13
+    mosaicPosition: {x: 5044, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Grupp 3
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 925c5faf0acd5984a9ef2a493d8d365e
+    layerID: 11
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: death notch
+    spriteName: death notch
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 8184a6979505ad442bb4b8fffab0552c
+    layerID: 10
+    mosaicPosition: {x: 4960, y: 1756}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: notches
+    spriteName: notches
+    isGroup: 0
+    parentIndex: 5
+    spriteID: d19f1f9fdea4ee54798f4f37e4b7c46e
+    layerID: 9
+    mosaicPosition: {x: 6594, y: 222}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: chaimer 2
+    spriteName: chaimer 2
+    isGroup: 0
+    parentIndex: 5
+    spriteID: ee2288e169cf5c14a9c50f77f833e3dc
+    layerID: 8
+    mosaicPosition: {x: 5654, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: chaimber 1
+    spriteName: chaimber 1
+    isGroup: 0
+    parentIndex: 5
+    spriteID: ba332f28195fc8c4fbbedd0574bbd491
+    layerID: 7
+    mosaicPosition: {x: 6124, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: revilver main
+    spriteName: revilver main
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 0ef16b0d8a6bc264ea6892eab18e47f2
+    layerID: 6
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: hammer up
+    spriteName: hammer up
+    isGroup: 0
+    parentIndex: 5
+    spriteID: bbd14d995245a6f4b8cc854022fa733d
+    layerID: 5
+    mosaicPosition: {x: 7102, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: 'hammer down '
+    spriteName: 'hammer down '
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 464a920d81c598c4d9852085ddaa3a65
+    layerID: 4
+    mosaicPosition: {x: 6594, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: holster belt loop 2
+    spriteName: holster belt loop 2
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 376fa12a6a3340a47915f1f7e3c2b37e
+    layerID: 3
+    mosaicPosition: {x: 4732, y: 1756}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
