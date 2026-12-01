@@ -39,6 +39,13 @@ public class AudioSlider : MonoBehaviour
 
     public void SetLevel(float sliderValue)
     {
+        if (valueScaleType == ScaleType.Decimals)
+        {
+            // Snap to the nearest 0.1 and update the slider handle position
+            sliderValue = Mathf.Round(sliderValue * 10f) / 10f;
+            slider.value = sliderValue;
+        }
+        
         SetText(sliderValue);
 
         // Make sure code doesn't break by setting very low values to the minimum db manually instead of doing the math
@@ -61,7 +68,7 @@ public class AudioSlider : MonoBehaviour
                 sliderValueText.SetText($"{(int)valuePercent}");
                 break;
             case ScaleType.Decimals: 
-                sliderValueText.SetText($"{value:N2}");
+                sliderValueText.SetText($"{value:N1}");
                 break;
         }
     }

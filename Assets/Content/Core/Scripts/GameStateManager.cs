@@ -22,6 +22,11 @@ public class GameStateManager : MonoBehaviour
     void Awake()
     {
         _roundManager = FindFirstObjectByType<RoundManager>();
+        
+    }
+
+    void Start()
+    {
         SetGamePhase(GamePhase.Game);
     }
 
@@ -30,10 +35,24 @@ public class GameStateManager : MonoBehaviour
         SetGamePhase(gamePhase);
     }
 
+    public void DebugSetGamePhase(int state)
+    {
+        switch (state)
+        {
+            case 0:
+                SetPhase(GamePhase.Game);
+                break;
+            case 1:
+                SetPhase(GamePhase.Shop);
+                break;
+        }
+        
+    }
+
     private void SetGamePhase(GamePhase gamePhase)
     {
         if (gamePhase == _gamePhase) return;
-        
+        Debug.Log($"SetGamePhase {gamePhase}");
         GamePhase prevGamePhase = _gamePhase;
         _gamePhase = gamePhase;
 
@@ -43,7 +62,6 @@ public class GameStateManager : MonoBehaviour
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 break;
             case GamePhase.Shop:
-                SetGamePhase(GamePhase.Game); //its send back to phase game as there is no shop right now
                 break;
             case GamePhase.Dialogue:
                 

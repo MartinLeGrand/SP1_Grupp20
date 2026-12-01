@@ -48,6 +48,7 @@ public class RoundManager : MonoBehaviour
     private void SetRoundPhase(RoundPhase roundPhase)
     {
         if (roundPhase == _roundPhase) return;
+        Debug.Log($"SetRoundPhase {roundPhase}");
         RoundPhase prevRoundPhase = _roundPhase;
         _roundPhase = roundPhase;
         switch (roundPhase)
@@ -71,6 +72,10 @@ public class RoundManager : MonoBehaviour
                 {
                     _targetManager.SubmitDiceTotal(_result.value);
                     _targetManager.CompareDiceTotalToTarget();
+                }
+                else
+                {
+                    SetPhase(RoundPhase.Game);
                 }
                 // can make an else statement that send you back to the game phase or counts it as cheat?
                 break;

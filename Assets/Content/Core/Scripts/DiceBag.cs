@@ -9,7 +9,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         Drawn,
         BagEmpty,
         AtLimit,
-        Error
+        Error,
+        Locked
     }
     
     [SerializeField] private List<DieDefinition> dice;
@@ -23,6 +24,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
+    
+    public int DiceInBag => dice.Count;
     
     void Awake()
     {
@@ -85,7 +88,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             return BagDrawReturn.BagEmpty;
         
         if (_diceManager.InteractionLocked)
-            return BagDrawReturn.AtLimit;
+            return BagDrawReturn.Locked;
         
         if (!_diceManager.HasRoomForDie)
             return BagDrawReturn.AtLimit;

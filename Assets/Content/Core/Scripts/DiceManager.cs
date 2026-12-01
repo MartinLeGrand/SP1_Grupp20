@@ -36,8 +36,7 @@ public class DiceManager : MonoBehaviour
     {
         Rolling,
         Finished,
-        ContainsCockedDice,
-        Locked
+        ContainsCockedDice
     }
 
     [SerializeField] private int diceLimit = 5;
@@ -48,6 +47,7 @@ public class DiceManager : MonoBehaviour
     public RollState State => _rollState;
     
     private DiceBehaviour _diceBehaviour;
+    private DiceBag _diceBag;
     private TargetManager _targetManager;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
@@ -60,6 +60,7 @@ public class DiceManager : MonoBehaviour
     void Awake()
     {
         _targetManager = FindFirstObjectByType<TargetManager>();
+        _diceBag = FindFirstObjectByType<DiceBag>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
@@ -67,13 +68,14 @@ public class DiceManager : MonoBehaviour
     public RollResult CountTotal()
     {
         int total = 0;
-        foreach (GameObject die in _allDice)
+        
+        foreach (DieState die in _rolledDice)
         {
-            _diceBehaviour = die.GetComponent<DiceBehaviour>();
-            total += _diceBehaviour.ReadTopFace().value;
+            total += die.value;
         }
-
-        return new RollResult(IsRollValid(),  total, _rolledDice);
+        
+        // Return roll as a new list for safety
+        return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
     }
     
     public void AddDice(GameObject die)
@@ -119,14 +121,10 @@ public class DiceManager : MonoBehaviour
 
     private bool IsRollValid()
     {
-        if (_cockedDice.Count > 0)
+        if (_rollState != RollState.Finished || _allDice.Count == 0)
             return false;
-        
-        // Needs more dice
-        if(_rolledDice.Count < diceLimit)
-            return false;
-        
-        return true;
+
+        return _allDice.Count >= diceLimit || _diceBag.DiceInBag == 0;
     }
     
     private void ApplyLocks()
@@ -184,12 +182,6 @@ public class DiceManager : MonoBehaviour
                     if (die.TryGetComponent(out DiceBehaviour b))
                         b.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
                 
-                break;
-            case RollState.Locked:
-                foreach (GameObject die in _allDice)
-                {
-                    
-                }
                 break;
         }
     }

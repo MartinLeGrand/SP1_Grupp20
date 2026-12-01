@@ -61,7 +61,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.0625, y: 0.0625, z: 0.0625}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6615739203867394606}
@@ -305,7 +305,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.025
+  m_Radius: 0.125
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &9170525115897387488
 Rigidbody:
@@ -391,6 +391,18 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 796cf8be-d059-483f-8fdf-c0a37814c237
     m_ActionName: 'Player/Secondary Interact[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b2034416-f986-4327-b0bd-68a6ebc0af2c
+    m_ActionName: 'Player/LookUp[/Keyboard/upArrow,/Keyboard/w]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 116ee2aa-641d-43a3-8d6a-83faa0c3c421
+    m_ActionName: 'Player/LookDown[/Keyboard/downArrow,/Keyboard/s]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 46481b0e-9c1d-4a15-bb11-9dbe6b6b2af4
+    m_ActionName: 'Player/LookToggle[/Keyboard/space,/Keyboard/tab]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
