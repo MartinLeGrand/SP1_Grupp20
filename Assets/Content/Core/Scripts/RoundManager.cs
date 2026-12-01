@@ -47,6 +47,7 @@ public class RoundManager : MonoBehaviour
     
     private void SetRoundPhase(RoundPhase roundPhase)
     {
+        Debug.Log($"SetRoundPhase {roundPhase}");
         if (roundPhase == _roundPhase) return;
         RoundPhase prevRoundPhase = _roundPhase;
         _roundPhase = roundPhase;
@@ -67,10 +68,14 @@ public class RoundManager : MonoBehaviour
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
                 _diceManager.SetAllLocked(true); 
                 _result = _diceManager.CountTotal();
-                if (_result.validRoll)
+                if (_result.validRoll && _diceManager.State == DiceManager.RollState.Finished)
                 {
                     _targetManager.SubmitDiceTotal(_result.value);
                     _targetManager.CompareDiceTotalToTarget();
+                }
+                else
+                {
+                    SetPhase(RoundPhase.Game);
                 }
                 // can make an else statement that send you back to the game phase or counts it as cheat?
                 break;
