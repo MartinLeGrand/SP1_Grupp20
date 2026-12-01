@@ -973,6 +973,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &377304186 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5356635943518781900, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+  m_PrefabInstance: {fileID: 2842697867462778369}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &412253767
 GameObject:
   m_ObjectHideFlags: 0
@@ -3643,6 +3648,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3133658584219972837, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3133658584219972837, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1086271597}
+    - target: {fileID: 3133658584219972837, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 3133658584219972837, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3133658584219972837, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3646945659423217377, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3663,6 +3688,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2040469350}
+    - target: {fileID: 4619392925942238697, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 377304186}
     - target: {fileID: 5377580297785839462, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -3674,6 +3703,22 @@ PrefabInstance:
     - target: {fileID: 5377580297785839462, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameStateManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5441996394466519419, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5441996394466519419, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1086271597}
+    - target: {fileID: 5441996394466519419, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 5441996394466519419, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5513247755517420344, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3699,6 +3744,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2040469350}
+    - target: {fileID: 7313589983241041482, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 377304186}
     - target: {fileID: 7500623480977759631, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
