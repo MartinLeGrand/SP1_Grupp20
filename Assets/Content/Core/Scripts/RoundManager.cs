@@ -47,8 +47,8 @@ public class RoundManager : MonoBehaviour
     
     private void SetRoundPhase(RoundPhase roundPhase)
     {
-        Debug.Log($"SetRoundPhase {roundPhase}");
         if (roundPhase == _roundPhase) return;
+        Debug.Log($"SetRoundPhase {roundPhase}");
         RoundPhase prevRoundPhase = _roundPhase;
         _roundPhase = roundPhase;
         switch (roundPhase)

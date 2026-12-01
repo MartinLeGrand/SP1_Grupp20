@@ -30,15 +30,24 @@ public class GameStateManager : MonoBehaviour
         SetGamePhase(gamePhase);
     }
 
-    public void DebugSetGamePhase(GamePhase gamePhase)
+    public void DebugSetGamePhase(int state)
     {
-        SetPhase(GamePhase.Game);
+        switch (state)
+        {
+            case 0:
+                SetPhase(GamePhase.Game);
+                break;
+            case 1:
+                SetPhase(GamePhase.Shop);
+                break;
+        }
+        
     }
 
     private void SetGamePhase(GamePhase gamePhase)
     {
         if (gamePhase == _gamePhase) return;
-        
+        Debug.Log($"SetGamePhase {gamePhase}");
         GamePhase prevGamePhase = _gamePhase;
         _gamePhase = gamePhase;
 
