@@ -21,6 +21,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     // Other GameObjects in the scene
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
+    private GameStateManager _gameStateManager;
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
@@ -35,12 +36,27 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
-            HandleDrawResult(DrawDieFromBag());
+            switch (_gameStateManager.Phase)
+            {
+                case GameStateManager.GamePhase.Game:
+                    HandleDrawResult(DrawDieFromBag(false));
+                    break;
+                case GameStateManager.GamePhase.Shop:
+                    while (DiceInBag > 0)
+                    {
+                        if (DrawDieFromBag(true) != BagDrawReturn.Drawn)
+                        {
+                            break;
+                        }
+                    }
+                    break;
+            }
         else if (context.canceled)
             _pickupScript.DropAll();
     }
@@ -48,7 +64,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
         if (context.performed && _pickupScript.IsHolding)
-            HandleDrawResult(DrawDieFromBag());
+            HandleDrawResult(DrawDieFromBag(false));
     }
 
 
@@ -82,7 +98,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             dice.Add(definition);
     }
 
-    public BagDrawReturn DrawDieFromBag()
+    public BagDrawReturn DrawDieFromBag(bool overRideDiceLimit)
     {
         if (dice.Count == 0)
             return BagDrawReturn.BagEmpty;
@@ -90,7 +106,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         if (_diceManager.InteractionLocked)
             return BagDrawReturn.Locked;
         
-        if (!_diceManager.HasRoomForDie)
+        if (!_diceManager.HasRoomForDie && !overRideDiceLimit)
             return BagDrawReturn.AtLimit;
         
         int diceToDraw = Random.Range(0, dice.Count);

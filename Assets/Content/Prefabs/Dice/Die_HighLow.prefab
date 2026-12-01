@@ -14,19 +14,27 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
     - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: faces.Array.data[0].value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: faces.Array.data[1].value
-      value: 6
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: faces.Array.data[2].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: faces.Array.data[3].value
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: faces.Array.data[4].value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: faces.Array.data[5].value
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3888179596211678977, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

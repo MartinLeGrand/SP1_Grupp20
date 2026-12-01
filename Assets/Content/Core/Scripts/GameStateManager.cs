@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -5,6 +6,7 @@ public class GameStateManager : MonoBehaviour
 {
     public enum GamePhase
     {
+        None,
         Shop,
         Game,
         Dialogue,
@@ -14,7 +16,10 @@ public class GameStateManager : MonoBehaviour
     }
     
     private RoundManager _roundManager;
-    private GamePhase _gamePhase;
+    private ShopManager _shopManager;
+    private MusicManager _musicManager;
+    
+    private GamePhase _gamePhase = GamePhase.None;
     
     // ReadOnly GamePhase for reading outside of this script
     public GamePhase Phase => _gamePhase;
@@ -22,12 +27,13 @@ public class GameStateManager : MonoBehaviour
     void Awake()
     {
         _roundManager = FindFirstObjectByType<RoundManager>();
-        
+        _shopManager = FindFirstObjectByType<ShopManager>();
+        _musicManager = FindFirstObjectByType<MusicManager>();
     }
 
-    void Start()
+    private void Start()
     {
-        SetGamePhase(GamePhase.Game);
+        SetPhase(GamePhase.Menu);
     }
 
     public void SetPhase(GamePhase gamePhase)
@@ -60,20 +66,23 @@ public class GameStateManager : MonoBehaviour
         {
             case GamePhase.Game:
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
+                _musicManager.SetState(MusicManager.MusicState.Game);
                 break;
             case GamePhase.Shop:
+                _musicManager.SetState(MusicManager.MusicState.Shop);
+                _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
                 
                 break;
             case GamePhase.Menu:
-                
+                _musicManager.SetState(MusicManager.MusicState.Menu);
                 break;
             case GamePhase.Win:
-                
+                _musicManager.SetState(MusicManager.MusicState.None);
                 break;
             case GamePhase.Lose:
-                
+                _musicManager.SetState(MusicManager.MusicState.None);
                 break;
         }
     }
