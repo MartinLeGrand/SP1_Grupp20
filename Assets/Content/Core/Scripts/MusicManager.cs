@@ -24,9 +24,11 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private MusicPreset[] presets;
     [SerializeField] private MusicState startState = MusicState.None;
     [SerializeField] private AudioMixerGroup mixerGroup;
+    [SerializeField] private float globalVolumeMultiplier = 0.3f;
     [SerializeField] private float globalPitch = 1f;
 
     private AudioSource[] _sources;
+    private float[] _levels;
     private float[] _targets;
     private float _fadeSpeed = 1f;
 
@@ -34,6 +36,7 @@ public class MusicManager : MonoBehaviour
     {
         _sources = new AudioSource[layers.Length];
         _targets = new float[layers.Length];
+        _levels = new float[layers.Length];
 
         for (int i = 0; i < layers.Length; i++)
         {
@@ -83,8 +86,8 @@ public class MusicManager : MonoBehaviour
     {
         for (int i = 0; i < _sources.Length; i++)
         {
-            _sources[i].volume = Mathf.MoveTowards(
-                _sources[i].volume, _targets[i], _fadeSpeed * Time.unscaledDeltaTime);
+            _levels[i] = Mathf.MoveTowards(_levels[i], _targets[i], _fadeSpeed * Time.unscaledDeltaTime);
+            _sources[i].volume = _levels[i] * globalVolumeMultiplier;
             _sources[i].pitch = globalPitch;
         }
     }
