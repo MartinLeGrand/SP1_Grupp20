@@ -10,6 +10,14 @@ using Random = UnityEngine.Random;
 // It contains methods that can be called from UnityEvents to change the value of the counter.
 public class TargetManager : MonoBehaviour
 {
+    private enum TargetType
+    {
+        High,
+        Low,
+        Between,
+        On
+    }
+    
     [FormerlySerializedAs("_targetText")]
     [Tooltip("The Text component where the target value should be shown")]
     [SerializeField] private TMPro.TMP_Text targetText;
@@ -20,7 +28,8 @@ public class TargetManager : MonoBehaviour
     
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
-    private int _targetType = 0;
+    private TargetType _targetType;
+    private int targetType;
     
     public void Awake()
     {
@@ -39,10 +48,10 @@ public class TargetManager : MonoBehaviour
     }
     
     // Generate a random target type of, below, above, get, between
-    public void GenerateTarget(int round)
+    public void GenerateTarget(int round) // only thing rounds does right now is up the chance to get on value target
     {   
         _target.Clear();
-        round = Math.Min(10, round);
+        round = Math.Min(5, round);
         int rollGot = Random.Range(1, 4);
         // rolls a random number between 1 and 10 and if its 10, sets the target type for on value
         if (Random.Range(round, 11) == 10)
@@ -69,14 +78,14 @@ public class TargetManager : MonoBehaviour
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get: " + _target[0].ToString();
-        _targetType = 0;
+        _targetType = TargetType.On;
     }
 
     private void GetAboveValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get above: " + _target[0].ToString();
-        _targetType = 2;
+        _targetType = TargetType.High;
     }
 
     private void GetBetweenTargets(int round) // writes out the value needed
@@ -85,89 +94,30 @@ public class TargetManager : MonoBehaviour
         _target.Add(firstTarget);
         _target.Add(Random.Range(firstTarget + 2, firstTarget + 7));
         targetText.text = "get between: " + _target[0].ToString() + " and " + _target[1].ToString();
-        _targetType = 3;
+        _targetType = TargetType.Between;
     }
     
     private void GetBellowValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
         targetText.text = "get below: " + _target[0].ToString();
-        _targetType = 1;
+        _targetType = TargetType.Low;
     }
 
-    // Compares the total added by the dice, if they are the target - invoke the onComparedAndTrue Unity Event
+    // Compares the total added by the dice, if they are the target sets round phase to
     public void CompareDiceTotalToTarget()
     {
-        bool hit = false;
-        // looks for the target type
-        if (_targetType == 0) // on value
+        switch (_targetType)
         {
-            if (_diceTotal == _target[0])
-            {
-                Debug.Log("got the dice total");
-                hit = true; // hit is true when you get the target value
-
-            }
-            else if (_diceTotal < _target[0])
-            {
-                Debug.Log("dice total is less than target");
-            }
-            else
-            {
-                Debug.Log("dice total is more than target");
-            }
-        }
-        else if (_targetType == 1) // below value
-        {
-            if (_diceTotal < _target[0])
-            {
-                Debug.Log("got the dice total below target");
-                hit = true;
-
-            }
-            else
-            {
-                Debug.Log("dice total is more than target");
-            }
-        }
-        else if (_targetType == 2) // above value
-        {
-            if (_diceTotal > _target[0])
-            {
-                Debug.Log("got the dice total above target");
-                hit = true;
-            }
-            else
-            {
-                Debug.Log("dice total is less than target");
-            }
-                
-        }
-        else // between values
-        {
-            if (_diceTotal > _target[0] && _diceTotal < _target[1])
-            {
-                Debug.Log("got the dice total inbetween targets");
-                hit = true;
-            }
-            else if (_diceTotal >= _target[0])
-            {
-                Debug.Log("dice total is less than target");
-            }
-            else
-            {
-                Debug.Log("dice total is more than target");
-            }
-        }
-        
-        
-        if (hit)
-        {
-            _roundManager.SetPhase(RoundManager.RoundPhase.Correct);
-        }
-        else
-        {
-            _roundManager.SetPhase(RoundManager.RoundPhase.Incorrect);
+            case TargetType.On when _diceTotal == _target[0]: // on target
+            case TargetType.Between when _diceTotal > _target[0] &&  _diceTotal < _target[1]: // between targets
+            case TargetType.High when _diceTotal > _target[0]: // above target
+            case TargetType.Low when _diceTotal < _target[0]: // below target
+                _roundManager.SetPhase(RoundManager.RoundPhase.Correct);
+                break;
+            default: // if none happes it goes here
+                _roundManager.SetPhase(RoundManager.RoundPhase.Incorrect);
+                break;
         }
     }
 }

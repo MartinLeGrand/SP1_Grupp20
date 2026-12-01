@@ -7,12 +7,15 @@ public class RevolverSystem : MonoBehaviour
 {
     
     private GameStateManager  _gameStateManager;
-    private int totalBullets;
+    [Header("ONLY PUBLIC FOR, WILL BECOME PRIVATE")]
+    public int totalBullets;
+    
     private AudioSource _audioSource;
-
+    [Header("Audio")]
     public AudioClip blankClip;
     public AudioClip shotClip;
     
+    [Header("Events")]
     public UnityEvent OnBlank;
     public UnityEvent OnShot;
 
@@ -67,6 +70,4 @@ public class RevolverSystem : MonoBehaviour
         }
        
     }
-    
-    
 }
