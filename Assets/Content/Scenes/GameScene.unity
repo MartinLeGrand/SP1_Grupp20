@@ -3105,17 +3105,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7359252319612583041, guid: 137350b2056f8d849b546215d181e52e, type: 3}
   m_PrefabInstance: {fileID: 1251432092}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1251432094 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8271482751654917994, guid: 137350b2056f8d849b546215d181e52e, type: 3}
-  m_PrefabInstance: {fileID: 1251432092}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec4afd71c3b8e4a4db432f26f0e96cb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DiceManager
 --- !u!114 &1294562997 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
@@ -3541,13 +3530,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 969600647}
     m_Modifications:
     - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1251432094}
+      objectReference: {fileID: 1294562997}
     - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1294562997}
+    - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GetToSubmitState
+      objectReference: {fileID: 0}
+    - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TargetManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 532325187050981235, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 723881687092594254, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
       propertyPath: m_fontColor.b
       value: 1
