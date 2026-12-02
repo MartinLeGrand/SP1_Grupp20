@@ -201,6 +201,10 @@ public class DiceManager : MonoBehaviour
                     SetAllLocked(true);
                     _shopManager.SetStartingMoney(CountTotal().value);
                 }
+                else if (_gameStateManager.Phase == GameStateManager.GamePhase.Game) // when finished rolling sets the total here
+                {
+                    _targetManager.SubmitDiceTotal(CountTotal().value);
+                }
                 break;
             case RollState.ContainsCockedDice:
                 _rerolling = true;

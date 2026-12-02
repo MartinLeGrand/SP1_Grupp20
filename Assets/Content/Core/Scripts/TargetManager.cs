@@ -35,7 +35,6 @@ public class TargetManager : MonoBehaviour
     {
         _roundManager = FindFirstObjectByType<RoundManager>();
     }
-
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
         _diceTotal = total;
