@@ -104,7 +104,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     private void AttemptBuyDie()
     {
         if (!_shopManager.CanBuy) return;                        // phase == Shop && money decided
-        if (!_shopManager.TrySpend(Definition.price)) return;     // reject feedback here
+        if (!_shopManager.TrySpend(Definition.price, true)) return;     // reject feedback here
         _diceBag.AddDie(Definition);
     }
 

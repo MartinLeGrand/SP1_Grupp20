@@ -16,11 +16,14 @@ public class PaperUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI targetText;
     [SerializeField] private TextMeshProUGUI rollResultText;
     [SerializeField] private TextMeshProUGUI individualRolledText;
+    [SerializeField] private TextMeshProUGUI moneyText;
 
     [SerializeField] private GameObject gameUI;
     [SerializeField] private GameObject shopUI;
     
     private PaperState _state = PaperState.Empty;
+
+    [SerializeField] private ShopDieUI[] _shopDieUis;
 
 
     public void SetPaperState(PaperState state)
@@ -36,6 +39,7 @@ public class PaperUI : MonoBehaviour
             case PaperState.Empty:
                 gameUI.SetActive(false);
                 shopUI.SetActive(false);
+                targetText.text = "";
                 break;
             case PaperState.Shop:
                 gameUI.SetActive(false);
@@ -47,7 +51,6 @@ public class PaperUI : MonoBehaviour
                 
                 rollResultText.text = "";
                 individualRolledText.text = "";
-                targetText.text = "";
                 break;
         }
     }
@@ -56,20 +59,54 @@ public class PaperUI : MonoBehaviour
         revolverUI.SetRevolverSprite(bulletsInRevolver);
     }
 
+    #region Shop UI
+
+    public void SetMoney(int money)
+    {
+        moneyText.text = money.ToString();
+    }
+
+    public void OnDieBought(int die)
+    {
+        _shopDieUis[die - 1].BuyDie(true);
+    }
+
+    public void UncheckAllDiceBought()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            _shopDieUis[i].BuyDie(false);
+        }
+    }
+    #endregion
+    
+    #region Game UI
     public void SetTarget(string target)
     {
-        
+        targetText.text = target;
     }
     
     public void SetDiceScore(DiceManager.RollResult result)
     {
         rollResultText.text = result.value.ToString();
-        individualRolledText.text = "(";
+        string madeText = null;
+        
+        madeText += "(";
+
+        int index = 0;
         foreach (DiceManager.DieState i in result.diceResults)
         {
-            individualRolledText.text += i.value + " ";
+            if (index > 0)
+                madeText += " ";
+            index++;
+            madeText += i.value + ",";
         }
-        individualRolledText.text += ")";
+
+        madeText.Remove(madeText.Length - 1);
+        madeText += ")";
+        
+        individualRolledText.text = madeText;
     }
+    #endregion
 
 }

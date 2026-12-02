@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9a1292e4f8e7344882c75946b61536a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiceBehaviour
-  DiePrefab: {fileID: 9109593926838942391}
+  Definition: {fileID: 0}
   diceMaterial: {fileID: 13400000, guid: b436dbcb6f889722c94aa58ac1728468, type: 2}
   tableMaterial: {fileID: 13400000, guid: c665fb87d49200e4cac34218a919198e, type: 2}
   faces:
@@ -172,8 +172,9 @@ MonoBehaviour:
   - value: 4
     localNormal: {x: 0, y: 0, z: -1}
   maxTiltDegrees: 5
-  _interactOutlineColor: {r: 0, g: 0.7490196, b: 1, a: 1}
-  _errorOutlineColor: {r: 0.5450981, g: 0, b: 0, a: 1}
+  heightSettleLimit: 0.07
+  interactOutlineColor: {r: 0, g: 0.7490196, b: 1, a: 1}
+  errorOutlineColor: {r: 0.5450981, g: 0, b: 0, a: 1}
   collisionAudioDieOnDie:
   - {fileID: 8300000, guid: b9f4dfdaf8e1eac4ca3a3fe426b2ef89, type: 3}
   - {fileID: 8300000, guid: ea06fda3cfc921249aae30164bf15ddc, type: 3}
@@ -202,6 +203,7 @@ MonoBehaviour:
   torqueOnMove: 0.1
   maxAngularSpeed: 6
   heldLayerName: HeldDice
+  lockedLayerName: LockedDice
 --- !u!82 &2535186102520624777
 AudioSource:
   m_ObjectHideFlags: 0

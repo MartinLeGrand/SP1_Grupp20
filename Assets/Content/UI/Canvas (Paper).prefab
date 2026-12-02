@@ -356,8 +356,13 @@ MonoBehaviour:
   targetText: {fileID: 6367097983076586836}
   rollResultText: {fileID: 8328655040626317991}
   individualRolledText: {fileID: 2769080445372117621}
+  moneyText: {fileID: 7238584804061387644}
   gameUI: {fileID: 4831925756676127005}
   shopUI: {fileID: 3576238286662265930}
+  _shopDieUis:
+  - {fileID: 9128564088015493465}
+  - {fileID: 7498221318036337357}
+  - {fileID: 7119001994699786485}
 --- !u!1 &2097813473699204533
 GameObject:
   m_ObjectHideFlags: 0
@@ -2074,6 +2079,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3138302884605783244, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
   m_PrefabInstance: {fileID: 2372568386170470693}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9128564088015493465 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6792029448814090364, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
+  m_PrefabInstance: {fileID: 2372568386170470693}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebb75ee98fb29d408105086074ca43c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopDieUI
 --- !u!1001 &3912830122605898417
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2176,6 +2192,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3138302884605783244, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
   m_PrefabInstance: {fileID: 3912830122605898417}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7498221318036337357 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6792029448814090364, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
+  m_PrefabInstance: {fileID: 3912830122605898417}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebb75ee98fb29d408105086074ca43c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopDieUI
 --- !u!1001 &4362268767035494537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2278,3 +2305,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3138302884605783244, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
   m_PrefabInstance: {fileID: 4362268767035494537}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7119001994699786485 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6792029448814090364, guid: 4c10e4dbca20ce34183a6f2cbb7938eb, type: 3}
+  m_PrefabInstance: {fileID: 4362268767035494537}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebb75ee98fb29d408105086074ca43c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopDieUI

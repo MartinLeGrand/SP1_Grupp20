@@ -79,6 +79,7 @@ public class GameStateManager : MonoBehaviour
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
+                _musicManager.SetState(MusicManager.MusicState.Dialogue);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 break;
             case GamePhase.Menu:

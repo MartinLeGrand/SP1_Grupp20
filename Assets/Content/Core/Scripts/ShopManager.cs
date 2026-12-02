@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ShopManager : MonoBehaviour
@@ -6,28 +7,54 @@ public class ShopManager : MonoBehaviour
     private GameStateManager _gameStateManager;
     private DiceManager _diceManager;
     private PickupScript _pickupScript;
-
+    private PaperUI _paperUI;
+    
+    [SerializeField] private AudioSource audioSource;
+    
+    [SerializeField] private int dieBuyLimit = 3;
+    
+    
+    [SerializeField] private int cheapThreshold = 1;
+    [SerializeField] AudioClip[] cheapBuySounds;
+    [SerializeField] private int normalThreshold = 15;
+    [SerializeField] AudioClip[] normalBuySounds;
+    [SerializeField] private int expensiveThreshold = 30;
+    [SerializeField] AudioClip[] expensiveBuySounds;
+    
+    
+    private int _diceBought = 0;
     
     private bool _startingMoneyDecided = false;
     public bool CanBuy => _startingMoneyDecided;
     
+    private bool diceLimitReached => _diceBought >= dieBuyLimit;
+    
     private int _money = 0;
-    
-    
     
     private void Awake()
     {
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _pickupScript = FindFirstObjectByType<PickupScript>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
-    public bool TrySpend(int cost)
+    public bool TrySpend(int cost, bool isDie)
     {
         if (cost < _money)
         {
+            if (isDie)
+            {
+                if (diceLimitReached) return false;
+
+                _diceBought++;
+                
+                _paperUI.OnDieBought(_diceBought);
+            }
             SetMoney(_money -= cost);
             Debug.Log(_money);
+            
+            SpendSFX(cost);
             return true;
         }
         return false;
@@ -44,16 +71,32 @@ public class ShopManager : MonoBehaviour
         _startingMoneyDecided = true;
     }
 
+    private void SpendSFX(int cost)
+    {
+
+        if (cost >= cheapThreshold)
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(cheapBuySounds, audioSource, 1, 1, 1);
+        
+        if (cost >= normalThreshold)
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(normalBuySounds, audioSource, 1, 1, 1);
+            
+        
+        if (cost >= expensiveThreshold)
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(expensiveBuySounds, audioSource, 1, 1, 1);
+    }
+    
     private void SetMoney(int money)
     {
         _money = money;
         Debug.Log("Current money:" + _money);
+        _paperUI.SetMoney(_money);
     }
 
     public void EnterShop()
     {
         SetMoney(0);
         _startingMoneyDecided = false;
+        _diceBought = 0;
         _diceManager.SetAllLocked(false);
         
         _pickupScript.DropAll();
@@ -66,6 +109,8 @@ public class ShopManager : MonoBehaviour
         _diceManager.ReturnAllDiceToBag();
         _diceManager.SetAllLocked(false);
         _startingMoneyDecided = false;
+        _diceBought = 0;
+        _paperUI.UncheckAllDiceBought();
         _gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
     }
 }

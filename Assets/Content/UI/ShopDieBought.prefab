@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3138302884605783244}
   - component: {fileID: 8065302041784796024}
   - component: {fileID: 3087115900203512270}
+  - component: {fileID: 6792029448814090364}
   m_Layer: 5
   m_Name: ShopDieBought
   m_TagString: Untagged
@@ -76,6 +77,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6792029448814090364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2477932241544022732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ebb75ee98fb29d408105086074ca43c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopDieUI
+  checkMark: {fileID: 6518857112048995950}
 --- !u!1 &6518857112048995950
 GameObject:
   m_ObjectHideFlags: 0
@@ -88,12 +102,12 @@ GameObject:
   - component: {fileID: 2879056598502614412}
   - component: {fileID: 5063914547374789169}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: Check
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1318768935357649088
 RectTransform:
   m_ObjectHideFlags: 0
