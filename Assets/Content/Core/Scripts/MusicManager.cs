@@ -9,7 +9,8 @@ public class MusicManager : MonoBehaviour
         None, 
         Menu,
         Game, 
-        Shop, 
+        Shop,
+        Dialogue
     }
 
     [Serializable]
