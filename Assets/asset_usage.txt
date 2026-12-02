@@ -18,3 +18,10 @@ https://discussions.unity.com/t/clever-way-to-shuffle-a-list-t-in-one-line-of-c-
 
 Cinemachine documentation
 https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/get-started.html
+
+
+// Matthias Alzate
+
+NPC Dialogue system (both videos made by same person)
+https://www.youtube.com/watch?v=eSH9mzcMRqw
+https://www.youtube.com/watch?v=zbYuLu_8spI

@@ -17,6 +17,10 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     [Header("References")]
     [SerializeField] private Outline _outline;
+    
+    [Header("Audio")]
+    [SerializeField] AudioClip[] diceIntoBagSounds;
+    [SerializeField] AudioClip[] diceOutOfBagSounds;
 
     // Other GameObjects in the scene
     private PickupScript _pickupScript;
@@ -25,12 +29,15 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
+    private AudioSource _audioSource;
     
     public int DiceInBag => dice.Count;
     
     void Awake()
     {
         _diceSpawnPoint = GameObject.Find("DiceSpawnPoint");
+        
+        _audioSource = GetComponent<AudioSource>();
         
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -85,7 +92,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             return false;
         if (die.IsCocked)
             return false;
-
+        
         AddDie(die.Definition);
         Destroy(die.gameObject);
         return true;
@@ -94,6 +101,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     // Will be used later in the shop
     public void AddDie(DieDefinition definition)
     {
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceIntoBagSounds, _audioSource, 1, 1, 1);
         if (definition != null)
             dice.Add(definition);
     }
@@ -118,6 +126,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         dice.RemoveAt(diceToDraw);
         
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceOutOfBagSounds, _audioSource, 1, 1, 1);
         GameObject die = Instantiate(definition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
 
         if (die.TryGetComponent<DiceBehaviour>(out var diceBehaviour))

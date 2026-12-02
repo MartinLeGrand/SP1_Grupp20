@@ -25,6 +25,7 @@ public class TargetManager : MonoBehaviour
     [SerializeField] private TMPro.TMP_Text diceTotalText;
     
     private RoundManager  _roundManager;
+    private PaperUI _paperUI;
     
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
@@ -34,8 +35,8 @@ public class TargetManager : MonoBehaviour
     public void Awake()
     {
         _roundManager = FindFirstObjectByType<RoundManager>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
-
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
         _diceTotal = total;
@@ -77,13 +78,15 @@ public class TargetManager : MonoBehaviour
     private void GetOnValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
-        targetText.text = "get: " + _target[0].ToString();
+        _paperUI.SetTarget("Exactly: " + _target[0]);
+        targetText.text = "get: " + _target[0];
         _targetType = TargetType.On;
     }
 
     private void GetAboveValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
+        _paperUI.SetTarget("More than: " + _target[0]);
         targetText.text = "get above: " + _target[0].ToString();
         _targetType = TargetType.High;
     }
@@ -93,6 +96,7 @@ public class TargetManager : MonoBehaviour
         int firstTarget = Random.Range(10, 21);
         _target.Add(firstTarget);
         _target.Add(Random.Range(firstTarget + 2, firstTarget + 7));
+        _paperUI.SetTarget("Between: " + _target[0] + " and " + _target[1]);
         targetText.text = "get between: " + _target[0].ToString() + " and " + _target[1].ToString();
         _targetType = TargetType.Between;
     }
@@ -100,6 +104,7 @@ public class TargetManager : MonoBehaviour
     private void GetBellowValue(int round) // writes out the value needed
     {
         _target.Add(Random.Range(10,21));
+        _paperUI.SetTarget("Less than: " + _target[0]);
         targetText.text = "get below: " + _target[0].ToString();
         _targetType = TargetType.Low;
     }

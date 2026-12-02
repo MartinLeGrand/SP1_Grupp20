@@ -68,6 +68,9 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     [Header("Dice Behaviour")] 
     [Tooltip("The tolerance for when a die counts as cocked. Measured in degrees that the top face is away from facing straight up.")]
     [SerializeField] private float maxTiltDegrees = 5f;
+    
+    [Tooltip("If the die settles above this world height, it will count as cocked. Useful for dice that land on top of each other.")]
+    [SerializeField] private float heightSettleLimit = 0.07f;
 
     [SerializeField] private Color interactOutlineColor = Color.deepSkyBlue;
     [SerializeField] private Color errorOutlineColor = Color.darkRed;
@@ -382,15 +385,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         }
     }
     
+    
+    
     // Helper function to get random audio clip from an array
     private void PlayRandomClip(AudioClip[] clips, float volume)
     {
-        if (clips == null || clips.Length == 0)
-            return;
-        
-        _audioSource.pitch = Random.Range(minPitch, maxPitch);
-        
-        _audioSource.PlayOneShot(clips[Random.Range(0, clips.Length)], Mathf.Clamp01(volume));
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
     }
     
     private void AddSpin()
@@ -460,6 +460,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private bool CheckIfCocked(float chosenFaceDot)
     {
         if (chosenFaceDot < Mathf.Cos(maxTiltDegrees * Mathf.Deg2Rad))
+            return true;
+        if (gameObject.transform.position.y > heightSettleLimit)
             return true;
         
         return false;

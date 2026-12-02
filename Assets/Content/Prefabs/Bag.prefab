@@ -450,6 +450,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
   - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
   _outline: {fileID: 3820048349324396523}
+  diceIntoBagSounds:
+  - {fileID: 8300000, guid: b5a41019fd33ecb4da92ea88919acb45, type: 3}
+  - {fileID: 8300000, guid: 54f5969f42d739a49b1db7589a434b11, type: 3}
+  - {fileID: 8300000, guid: cecdd24dfefa1ed45aa58a3700c36330, type: 3}
+  - {fileID: 8300000, guid: 651a5a4b75e4ef74a83994cfe21a0f5d, type: 3}
+  - {fileID: 8300000, guid: 6f09538342779bc4e8fd0855aabf887f, type: 3}
+  diceOutOfBagSounds:
+  - {fileID: 8300000, guid: e1682e540b4d7624a9971ba572a2afd3, type: 3}
+  - {fileID: 8300000, guid: aa63f79680664494686a90a0ff7314e5, type: 3}
+  - {fileID: 8300000, guid: 60cfb293aa3836b48992572bdc95422a, type: 3}
+  - {fileID: 8300000, guid: 7019dacfe85a28849975812b3b7f621f, type: 3}
+  - {fileID: 8300000, guid: 7476885a0f045584c972313f8f39aa4c, type: 3}
 --- !u!135 &8506349675478628969
 SphereCollider:
   m_ObjectHideFlags: 0
