@@ -194,8 +194,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 250, y: -142.43001}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 250, y: -142.43}
+  m_SizeDelta: {x: 464.3837, y: 284.86002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7347803517859246109
 MonoBehaviour:
@@ -352,10 +352,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b194edeb36164049b93dea7d2855c3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaperUI
-  revolverUI: {fileID: 0}
-  targetText: {fileID: 0}
-  rollResultText: {fileID: 0}
-  individualRolledText: {fileID: 0}
+  revolverUI: {fileID: 2667404962361409210}
+  targetText: {fileID: 6367097983076586836}
+  rollResultText: {fileID: 8328655040626317991}
+  individualRolledText: {fileID: 2769080445372117621}
+  gameUI: {fileID: 4831925756676127005}
+  shopUI: {fileID: 3576238286662265930}
 --- !u!1 &2097813473699204533
 GameObject:
   m_ObjectHideFlags: 0
@@ -544,7 +546,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 100.105, y: 0}
-  m_SizeDelta: {x: 200.21, y: 0}
+  m_SizeDelta: {x: 200.21, y: 76.81}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &683919127408131603
 CanvasRenderer:
@@ -776,7 +778,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 232.19185, y: -30}
-  m_SizeDelta: {x: 311.85, y: 0}
+  m_SizeDelta: {x: 311.85, y: 96.01}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &4210621700261671813
 CanvasRenderer:
@@ -928,8 +930,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 250, y: -289.375}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 250, y: -327.78}
+  m_SizeDelta: {x: 332.01, y: 134.42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4311479229832440356
 MonoBehaviour:
@@ -1051,7 +1053,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &374125170753085712
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1287,7 +1289,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 292.01, y: 0}
-  m_SizeDelta: {x: 80, y: 0}
+  m_SizeDelta: {x: 80, y: 76.81}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &3382739051823057033
 CanvasRenderer:
@@ -1436,9 +1438,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 783809123329583298}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 232.19185, y: -126.01}
   m_SizeDelta: {x: 464.3837, y: 158.85}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &7344299378965050631
@@ -1591,7 +1593,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 166.005, y: -76.81}
-  m_SizeDelta: {x: 298.2, y: 0}
+  m_SizeDelta: {x: 298.2, y: 57.61}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5759842692943712416
 CanvasRenderer:
@@ -1772,9 +1774,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2910154482367001664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 226.11, y: 0}
   m_SizeDelta: {x: 51.8, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8660763649851971049
@@ -1815,7 +1817,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 166.005, y: -38.405}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 332.01, y: 76.81}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &327100190999282429
 MonoBehaviour:
@@ -1954,6 +1956,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f1eae9b47f908ea41a2dc28e2a0b43fe, type: 3}
+--- !u!114 &2667404962361409210 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3110335237247283433, guid: f1eae9b47f908ea41a2dc28e2a0b43fe, type: 3}
+  m_PrefabInstance: {fileID: 1021938630029692499}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a317e0aed3021949b3eadc22520bb65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RevolverUI
 --- !u!224 &8463197267962484721 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8889532639654877602, guid: f1eae9b47f908ea41a2dc28e2a0b43fe, type: 3}

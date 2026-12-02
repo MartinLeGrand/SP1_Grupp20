@@ -19,6 +19,8 @@ public class GameStateManager : MonoBehaviour
     private ShopManager _shopManager;
     private MusicManager _musicManager;
     
+    private PaperUI _paperUI;
+    
     private GamePhase _gamePhase = GamePhase.None;
     
     // ReadOnly GamePhase for reading outside of this script
@@ -29,6 +31,8 @@ public class GameStateManager : MonoBehaviour
         _roundManager = FindFirstObjectByType<RoundManager>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
+        
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
     private void Start()
@@ -67,21 +71,26 @@ public class GameStateManager : MonoBehaviour
             case GamePhase.Game:
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 _musicManager.SetState(MusicManager.MusicState.Game);
+                _paperUI.SetPaperState(PaperUI.PaperState.Game);
                 break;
             case GamePhase.Shop:
                 _musicManager.SetState(MusicManager.MusicState.Shop);
+                _paperUI.SetPaperState(PaperUI.PaperState.Shop);
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
-                
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 break;
             case GamePhase.Menu:
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.Menu);
                 break;
             case GamePhase.Win:
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.None);
                 break;
             case GamePhase.Lose:
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.None);
                 break;
         }

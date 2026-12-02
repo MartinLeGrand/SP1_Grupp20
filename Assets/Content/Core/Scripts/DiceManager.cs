@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class DiceManager : MonoBehaviour
@@ -51,6 +52,7 @@ public class DiceManager : MonoBehaviour
     private TargetManager _targetManager;
     private GameStateManager _gameStateManager;
     private ShopManager _shopManager;
+    private PaperUI _paperUI;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
@@ -65,6 +67,7 @@ public class DiceManager : MonoBehaviour
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
         _diceBag = FindFirstObjectByType<DiceBag>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
@@ -79,6 +82,8 @@ public class DiceManager : MonoBehaviour
         }
         
         // Return roll as a new list for safety
+        _paperUI.SetDiceScore(new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice)));
+        
         return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
     }
     

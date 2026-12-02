@@ -18,17 +18,21 @@ public class RevolverSystem : MonoBehaviour
     [Header("Events")]
     public UnityEvent OnBlank;
     public UnityEvent OnShot;
+    
+    private PaperUI _paperUI;
 
     private void Awake()
     {
         _audioSource = FindFirstObjectByType<AudioSource>();
         _gameStateManager =  FindFirstObjectByType<GameStateManager>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
     public void LoadRevolver() // loads the revolver with a shot
     {
         totalBullets++;
         totalBullets = Math.Min(6, totalBullets);
+        _paperUI.SetRevolverBullets(totalBullets);
         Debug.Log("total bullets: " + totalBullets);
     }
 
@@ -42,6 +46,7 @@ public class RevolverSystem : MonoBehaviour
     {
         totalBullets--;
         totalBullets = Math.Max(0, totalBullets);
+        _paperUI.SetRevolverBullets(totalBullets);
         Debug.Log("total bullets: " + totalBullets);
     }
 
