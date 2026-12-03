@@ -2610,9 +2610,17 @@ PrefabInstance:
       value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 2461067610143986654, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2461067610143986654, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1294562997}
+    - target: {fileID: 2461067610143986654, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TargetGeneration
+      objectReference: {fileID: 0}
     - target: {fileID: 3534279942661939313, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -2713,6 +2721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Score (Canvas)
       objectReference: {fileID: 0}
+    - target: {fileID: 7005611087685386567, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
+      propertyPath: m_text
+      value: Submit
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2728,17 +2740,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 7d0e0fff44e20464d8b9873af8443615, type: 3}
   m_PrefabInstance: {fileID: 1802722232}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1557817983 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3534279942661939313, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
-  m_PrefabInstance: {fileID: 1466917116}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!4 &1673693707 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2568756862267626522, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
@@ -2856,17 +2857,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
---- !u!114 &1702270060 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 723881687092594254, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
-  m_PrefabInstance: {fileID: 1466917116}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1761223236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4156,11 +4146,11 @@ PrefabInstance:
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: targetText
       value: 
-      objectReference: {fileID: 1702270060}
+      objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: diceTotalText
       value: 
-      objectReference: {fileID: 1557817983}
+      objectReference: {fileID: 0}
     - target: {fileID: 8505882226835676509, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: m_Name
       value: TargetManager

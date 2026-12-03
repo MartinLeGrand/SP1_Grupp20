@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
 
 public class RoundManager : MonoBehaviour
 {
@@ -68,6 +69,7 @@ public class RoundManager : MonoBehaviour
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
                 _diceManager.SetAllLocked(true); 
                 _result = _diceManager.CountTotal();
+                Debug.Log(_result.validRoll);
                 if (_result.validRoll) // checks if when you press the button the result is valid.
                 {
                     _targetManager.CompareDiceTotalToTarget();
