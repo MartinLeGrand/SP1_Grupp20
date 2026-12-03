@@ -52,27 +52,18 @@ public class RevolverSystem : MonoBehaviour
 
     public bool Shoot()
     {
-        int shooting = 0;
-        if (totalBullets != 0) // if total bullet count is not 0 it randomly rolls
-        {
-            shooting = Random.Range(totalBullets, 7); // rolls between X and 6, X is amout of bullets
-            Debug.Log("shooting number: " + shooting);
-        }
         
-        if (shooting >= totalBullets) // if you get shooting gets 6,  invokes the onshot event 
+        int roll = Random.Range(0, 6);
+
+        if (roll < totalBullets)
         {
             OnShot.Invoke();
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
-            Debug.Log("You got shot");
             return true;
         }
-        else // if miss invokes the OnBlank Event
-        {
-            OnBlank.Invoke();
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
-            Debug.Log("It was a blank");
-            return false;
-        }
-       
+        
+        OnBlank.Invoke();
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
+        return false;
     }
 }
