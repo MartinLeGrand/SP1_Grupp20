@@ -59,7 +59,7 @@ public class RevolverSystem : MonoBehaviour
             Debug.Log("shooting number: " + shooting);
         }
         
-        if (shooting == 6) // if you get shooting gets 6,  invokes the onshot event 
+        if (shooting >= totalBullets) // if you get shooting gets 6,  invokes the onshot event 
         {
             OnShot.Invoke();
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
