@@ -22,6 +22,7 @@ public class RoundManager : MonoBehaviour
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private DiceManager.RollResult _result;
+    public GameObject ButtonPanel;
 
     // ReadOnly GamePhase for reading outside of this script
     public RoundPhase Phase => _roundPhase;
@@ -102,11 +103,11 @@ public class RoundManager : MonoBehaviour
 
     private void Unload()
     {
-        Debug.LogWarning("Unload Not Implemented");
+        ButtonPanel.SetActive(false);
     }
 
     private void Load()
     {
-        Debug.LogWarning("Load Not Implemented");
+        ButtonPanel.SetActive(true);
     }
 }
