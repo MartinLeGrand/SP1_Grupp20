@@ -37,7 +37,7 @@ public class GameStateManager : MonoBehaviour
 
     private void Start()
     {
-        SetPhase(GamePhase.Menu);
+        SetPhase(GamePhase.Game);
     }
 
     public void SetPhase(GamePhase gamePhase)

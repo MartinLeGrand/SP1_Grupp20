@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
 
 public class RoundManager : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class RoundManager : MonoBehaviour
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private DiceManager.RollResult _result;
+    public GameObject ButtonPanel;
 
     // ReadOnly GamePhase for reading outside of this script
     public RoundPhase Phase => _roundPhase;
@@ -68,6 +70,7 @@ public class RoundManager : MonoBehaviour
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
                 _diceManager.SetAllLocked(true); 
                 _result = _diceManager.CountTotal();
+                Debug.Log(_result.validRoll);
                 if (_result.validRoll) // checks if when you press the button the result is valid.
                 {
                     _targetManager.CompareDiceTotalToTarget();
@@ -92,19 +95,17 @@ public class RoundManager : MonoBehaviour
                 _diceManager.SetAllLocked(true); 
                 // disable other interactions?
                 // small dialogue?
-                _revolverSystem.Cheating();
-                SetPhase(RoundPhase.Game);
                 break;
         }
     }
 
     private void Unload()
     {
-        Debug.LogWarning("Unload Not Implemented");
+        ButtonPanel.SetActive(false);
     }
 
     private void Load()
     {
-        Debug.LogWarning("Load Not Implemented");
+        ButtonPanel.SetActive(true);
     }
 }

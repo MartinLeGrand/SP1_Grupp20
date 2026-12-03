@@ -113,6 +113,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private MouseInteractor _mouseInteractor;
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
+    private CheatingManager _cheatingManager;
     
     // Other components on the dice
     private Outline _outline;
@@ -125,6 +126,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private int _defaultLayer;
     private int _heldLayer;
     private int _lockedLayer;
+    private bool _countsAsReroll;
     
     
 
@@ -155,6 +157,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
+        _cheatingManager = FindFirstObjectByType<CheatingManager>();
         
         // Add itself to the dice manager list of dice
         _diceManager.AddDice(gameObject);
@@ -265,14 +268,19 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     void IHoldTarget.OnPickup()
     {
+        _countsAsReroll = _dieState == DieState.Settled;
         SetDieState(DieState.Held);
     }
 
     void IHoldTarget.OnDrop()
     {
-        //PlayRandomClip(throwAudioClips, 1);
         if (TryDropOnReceiver())
             return;
+
+        if (_countsAsReroll)
+            _cheatingManager.ReportCheat(CheatingManager.CheatType.Reroll);
+        _countsAsReroll = false;
+
         _rb.rotation = UnityEngine.Random.rotation;
         SetDieState(DieState.Rolling);
     }

@@ -17,13 +17,6 @@ public class TargetManager : MonoBehaviour
         Between,
         On
     }
-    
-    [FormerlySerializedAs("_targetText")]
-    [Tooltip("The Text component where the target value should be shown")]
-    [SerializeField] private TMPro.TMP_Text targetText;
-    [Tooltip("The Text component where the dice total value should be shown")]
-    [SerializeField] private TMPro.TMP_Text diceTotalText;
-    
     private RoundManager  _roundManager;
     private PaperUI _paperUI;
     
@@ -31,6 +24,7 @@ public class TargetManager : MonoBehaviour
     private int _diceTotal = 0;
     private TargetType _targetType;
     private int targetType;
+    private int _round;
     
     public void Awake()
     {
@@ -40,9 +34,13 @@ public class TargetManager : MonoBehaviour
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
         _diceTotal = total;
-        diceTotalText.text = "have: " + _diceTotal.ToString();
     }
 
+    public void TargetGeneration()
+    {
+        GenerateTarget(_round);
+    }
+    
     public void GetToSubmitState()
     {
         _roundManager.SetPhase(RoundManager.RoundPhase.Submit);
@@ -51,8 +49,9 @@ public class TargetManager : MonoBehaviour
     // Generate a random target type of, below, above, get, between
     public void GenerateTarget(int round) // only thing rounds does right now is up the chance to get on value target
     {   
+        _round = round;
         _target.Clear();
-        round = Math.Min(5, round);
+        round = Math.Min(7, round);
         int rollGot = Random.Range(1, 4);
         // rolls a random number between 1 and 10 and if its 10, sets the target type for on value
         if (Random.Range(round, 11) == 10)
@@ -79,7 +78,6 @@ public class TargetManager : MonoBehaviour
     {
         _target.Add(Random.Range(10,21));
         _paperUI.SetTarget("Exactly: " + _target[0]);
-        targetText.text = "get: " + _target[0];
         _targetType = TargetType.On;
     }
 
@@ -87,7 +85,6 @@ public class TargetManager : MonoBehaviour
     {
         _target.Add(Random.Range(10,21));
         _paperUI.SetTarget("More than: " + _target[0]);
-        targetText.text = "get above: " + _target[0].ToString();
         _targetType = TargetType.High;
     }
 
@@ -97,7 +94,6 @@ public class TargetManager : MonoBehaviour
         _target.Add(firstTarget);
         _target.Add(Random.Range(firstTarget + 2, firstTarget + 7));
         _paperUI.SetTarget("Between: " + _target[0] + " and " + _target[1]);
-        targetText.text = "get between: " + _target[0].ToString() + " and " + _target[1].ToString();
         _targetType = TargetType.Between;
     }
     
@@ -105,7 +101,6 @@ public class TargetManager : MonoBehaviour
     {
         _target.Add(Random.Range(10,21));
         _paperUI.SetTarget("Less than: " + _target[0]);
-        targetText.text = "get below: " + _target[0].ToString();
         _targetType = TargetType.Low;
     }
 
