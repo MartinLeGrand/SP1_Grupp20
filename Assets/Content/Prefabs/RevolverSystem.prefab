@@ -46,8 +46,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevolverSystem
   totalBullets: 0
-  blankClip: {fileID: 8300000, guid: 9e65480e2da8a8248b40ac410723e45e, type: 3}
-  shotClip: {fileID: 8300000, guid: f8f1a569ad7e9f249952121d11033719, type: 3}
+  blankClip:
+  - {fileID: 8300000, guid: 9e65480e2da8a8248b40ac410723e45e, type: 3}
+  shotClip:
+  - {fileID: 8300000, guid: f8f1a569ad7e9f249952121d11033719, type: 3}
   OnBlank:
     m_PersistentCalls:
       m_Calls: []

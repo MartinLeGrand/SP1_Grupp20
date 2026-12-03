@@ -2807,10 +2807,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1761223237}
     m_Modifications:
-    - target: {fileID: 3740395998064200190, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
-      propertyPath: _paperUI
-      value: 
-      objectReference: {fileID: 1722456680}
     - target: {fileID: 6860465632796743049, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
       propertyPath: m_Name
       value: RevolverSystem
@@ -2871,17 +2867,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &1722456680 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3596119626987499819, guid: 938530c2f1c7ea14cb2b107b765a28f2, type: 3}
-  m_PrefabInstance: {fileID: 1258738052}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b194edeb36164049b93dea7d2855c3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaperUI
 --- !u!1 &1761223236
 GameObject:
   m_ObjectHideFlags: 0

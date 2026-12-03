@@ -12,8 +12,8 @@ public class RevolverSystem : MonoBehaviour
     
     private AudioSource _audioSource;
     [Header("Audio")]
-    public AudioClip blankClip;
-    public AudioClip shotClip;
+    public AudioClip[] blankClip;
+    public AudioClip[] shotClip;
     
     [Header("Events")]
     public UnityEvent OnBlank;
@@ -62,14 +62,15 @@ public class RevolverSystem : MonoBehaviour
         if (shooting == 6) // if you get shooting gets 6,  invokes the onshot event 
         {
             OnShot.Invoke();
-            _audioSource.PlayOneShot(shotClip);
+            IPlayRandomAudioClip.PlayRandomAudioClip(shotClip, _audioSource, 1,1,1);
             Debug.Log("You got shot");
+            Application.Quit();
             return true;
         }
         else // if miss invokes the OnBlank Event
         {
             OnBlank.Invoke();
-            _audioSource.PlayOneShot(blankClip);
+            IPlayRandomAudioClip.PlayRandomAudioClip(blankClip, _audioSource, 1,1,1);
             Debug.Log("It was a blank");
             return false;
         }
