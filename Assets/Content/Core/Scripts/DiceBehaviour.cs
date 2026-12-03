@@ -261,6 +261,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
             case DieState.Rolling:
                 return false;
             case DieState.Settled:
+                if (_diceManager.State == DiceManager.RollState.Rolling)
+                    return false;
                 return true;
         }
         return false;
@@ -269,6 +271,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     void IHoldTarget.OnPickup()
     {
         _countsAsReroll = _dieState == DieState.Settled;
+        _diceManager.AddHeldDie(gameObject);
         SetDieState(DieState.Held);
     }
 
@@ -280,7 +283,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         if (_countsAsReroll)
             _cheatingManager.ReportCheat(CheatingManager.CheatType.Reroll);
         _countsAsReroll = false;
-
+        _diceManager.RemoveHeldDie(gameObject);
         _rb.rotation = UnityEngine.Random.rotation;
         SetDieState(DieState.Rolling);
     }

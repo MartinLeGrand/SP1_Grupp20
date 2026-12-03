@@ -36,6 +36,7 @@ public class DiceManager : MonoBehaviour
     public enum RollState
     {
         Rolling,
+        Holding,
         Finished,
         ContainsCockedDice
     }
@@ -58,8 +59,9 @@ public class DiceManager : MonoBehaviour
     private bool _allLocked;   // dealer check, etc.
     private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
-    List<GameObject> _allDice = new List<GameObject>();
-    List<GameObject> _cockedDice = new List<GameObject>();
+    private List<GameObject> _allDice = new List<GameObject>();
+    private List<GameObject> _cockedDice = new List<GameObject>();
+    private List<GameObject> _heldDice = new List<GameObject>();
 
     void Awake()
     {
@@ -115,6 +117,19 @@ public class DiceManager : MonoBehaviour
         
         if (removed > 0)
             RefreshRollState();
+    }
+
+    public void AddHeldDie(GameObject die)
+    {
+        //if (_heldDice.Contains(die)) return;
+        _heldDice.Add(die);
+        RefreshRollState();
+    }
+
+    public void RemoveHeldDie(GameObject die)
+    {
+        _heldDice.Remove(die);
+        RefreshRollState();
     }
 
     public int GetDiceAmount()
@@ -176,7 +191,9 @@ public class DiceManager : MonoBehaviour
             if (state.cocked) _cockedDice.Add(state.die);
 
         RollState next;
-        if (_rolledDice.Count < _allDice.Count)
+        if (_heldDice.Count > 0)
+            next = RollState.Holding;
+        else if (_rolledDice.Count < _allDice.Count)
             next = RollState.Rolling;
         else
             next = _cockedDice.Count > 0 ? RollState.ContainsCockedDice : RollState.Finished;
@@ -201,6 +218,9 @@ public class DiceManager : MonoBehaviour
             case RollState.Rolling:
                 
                 break;
+            case RollState.Holding:
+                
+                break;
             case RollState.Finished:
                 _rerolling = false;
                 if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
@@ -211,6 +231,10 @@ public class DiceManager : MonoBehaviour
                 else if (_gameStateManager.Phase == GameStateManager.GamePhase.Game) // when finished rolling sets the total here
                 {
                     _targetManager.SubmitDiceTotal(CountTotal().value);
+                }
+                else if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+                {
+                    Debug.Log("Tutorial");
                 }
                 break;
             case RollState.ContainsCockedDice:
