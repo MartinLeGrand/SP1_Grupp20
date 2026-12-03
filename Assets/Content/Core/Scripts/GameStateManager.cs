@@ -7,6 +7,7 @@ public class GameStateManager : MonoBehaviour
     public enum GamePhase
     {
         None,
+        Tutorial,
         Shop,
         Game,
         Dialogue,
@@ -18,6 +19,7 @@ public class GameStateManager : MonoBehaviour
     private RoundManager _roundManager;
     private ShopManager _shopManager;
     private MusicManager _musicManager;
+    private TutorialManager _tutorialManager;
     
     private PaperUI _paperUI;
     
@@ -31,13 +33,14 @@ public class GameStateManager : MonoBehaviour
         _roundManager = FindFirstObjectByType<RoundManager>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
+        _tutorialManager = FindFirstObjectByType<TutorialManager>();
         
         _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
     private void Start()
     {
-        SetPhase(GamePhase.Game);
+        SetPhase(GamePhase.Tutorial);
     }
 
     public void SetPhase(GamePhase gamePhase)
@@ -59,6 +62,7 @@ public class GameStateManager : MonoBehaviour
         
     }
 
+
     private void SetGamePhase(GamePhase gamePhase)
     {
         if (gamePhase == _gamePhase) return;
@@ -72,27 +76,42 @@ public class GameStateManager : MonoBehaviour
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 _musicManager.SetState(MusicManager.MusicState.Game);
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
+                _tutorialManager.ShowBag(true);
+                _tutorialManager.ShowPaper(true);
+                break;
+            case GamePhase.Tutorial:
+                _musicManager.SetState(MusicManager.MusicState.Menu);
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
+                _tutorialManager.ShowBag(false);
+                _tutorialManager.ShowPaper(false);
                 break;
             case GamePhase.Shop:
                 _musicManager.SetState(MusicManager.MusicState.Shop);
                 _paperUI.SetPaperState(PaperUI.PaperState.Shop);
+                _tutorialManager.ShowBag(true);
+                _tutorialManager.ShowPaper(true);
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
                 _musicManager.SetState(MusicManager.MusicState.Dialogue);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
+                _tutorialManager.ShowBag(false);
+                _tutorialManager.ShowPaper(false);
                 break;
             case GamePhase.Menu:
-                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.Menu);
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
+                _tutorialManager.ShowBag(false);
+                _tutorialManager.ShowPaper(false);
+                
                 break;
             case GamePhase.Win:
-                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.None);
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 break;
             case GamePhase.Lose:
-                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _musicManager.SetState(MusicManager.MusicState.None);
+                _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 break;
         }
     }

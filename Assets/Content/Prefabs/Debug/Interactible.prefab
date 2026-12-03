@@ -248,6 +248,7 @@ MonoBehaviour:
   onSecondaryInteract:
     m_PersistentCalls:
       m_Calls: []
+  lookDirectionToInteract: 1
 --- !u!33 &148089919093939877
 MeshFilter:
   m_ObjectHideFlags: 0

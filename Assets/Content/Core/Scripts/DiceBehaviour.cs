@@ -114,6 +114,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
     private CheatingManager _cheatingManager;
+    private CameraManager _cameraManager;
     
     // Other components on the dice
     private Outline _outline;
@@ -158,14 +159,20 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
-        
-        // Add itself to the dice manager list of dice
-        _diceManager.AddDice(gameObject);
+        _cameraManager  = FindFirstObjectByType<CameraManager>();
         
         // Collision layers saved
         _defaultLayer = gameObject.layer;
         _heldLayer = LayerMask.NameToLayer(heldLayerName);
         _lockedLayer = LayerMask.NameToLayer(lockedLayerName);
+    }
+
+    private void Start()
+    {
+        
+        // Add itself to the dice manager list of dice
+        _diceManager.AddDice(gameObject);
+        
     }
 
     private void FixedUpdate()
@@ -251,6 +258,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     bool IInteractable.CanInteract()
     {
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         switch (_dieState)
         {
             case DieState.Held:

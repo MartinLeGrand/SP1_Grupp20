@@ -53,6 +53,7 @@ public class DiceManager : MonoBehaviour
     private TargetManager _targetManager;
     private GameStateManager _gameStateManager;
     private ShopManager _shopManager;
+    private TutorialManager _tutorialManager;
     private PaperUI _paperUI;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
@@ -68,6 +69,7 @@ public class DiceManager : MonoBehaviour
         _shopManager = FindFirstObjectByType<ShopManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
+        _tutorialManager =  FindFirstObjectByType<TutorialManager>();
         _diceBag = FindFirstObjectByType<DiceBag>();
         _paperUI = FindFirstObjectByType<PaperUI>();
     }
@@ -198,6 +200,10 @@ public class DiceManager : MonoBehaviour
         else
             next = _cockedDice.Count > 0 ? RollState.ContainsCockedDice : RollState.Finished;
 
+        // show bag if tutorial and multiple dice held
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial && _heldDice.Count > 1)
+            _tutorialManager.MultipleDiceHeld();
+        
         SetRollState(next);
         ApplyLocks();
     }

@@ -28,12 +28,19 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private CheatingManager _cheatingManager;
+    private TutorialManager _tutorialManager;
+    private CameraManager _cameraManager;
+
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
     private AudioSource _audioSource;
     
+    private int _tutorialDiceReceived = 0;
+    
+    
     public int DiceInBag => dice.Count;
+
     
     void Awake()
     {
@@ -47,6 +54,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
+        _tutorialManager = FindFirstObjectByType<TutorialManager>();
+        _cameraManager = FindFirstObjectByType<CameraManager>();
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -86,6 +95,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     bool IInteractable.CanInteract()
     {
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         return !_diceManager.InteractionLocked;
     }
     
@@ -95,10 +105,24 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             return false;
         if (die.IsCocked)
             return false;
-
+        
+        
+        // Cheating manager makes sure cheating is only possible in Game Phase, so this is safe
         _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);
         AddDie(die.Definition);
         Destroy(die.gameObject);
+
+        
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+        {
+            _tutorialDiceReceived++;
+            if (_tutorialDiceReceived >= 4)
+            {
+                _tutorialManager.LeaveTutorial();
+            }
+        }
+        
+        
         return true;
     }
     
