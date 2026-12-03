@@ -49,7 +49,7 @@ public class ShopManager : MonoBehaviour
 
     public bool TrySpend(int cost, bool isDie)
     {
-        if (cost < _money)
+        if (cost <= _money)
         {
             if (isDie)
             {
