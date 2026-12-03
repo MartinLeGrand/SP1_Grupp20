@@ -1980,6 +1980,17 @@ Transform:
   - {fileID: 1462761229}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1140015080 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8909133293285512679, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+  m_PrefabInstance: {fileID: 2749206776166495970}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35248ddb58ff2c64ea601fbe84a4a8f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
 --- !u!1 &1173783807
 GameObject:
   m_ObjectHideFlags: 0
@@ -4252,6 +4263,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5801619081400938797, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5801619081400938797, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5725313488049216770}
+    - target: {fileID: 5801619081400938797, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TOGGLEVISIBILITY
+      objectReference: {fileID: 0}
+    - target: {fileID: 5801619081400938797, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ToggleVisibility, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6133882702437822881, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4331,6 +4358,22 @@ PrefabInstance:
     - target: {fileID: 6697550391094881193, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734347562780843550, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734347562780843550, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1140015080}
+    - target: {fileID: 6734347562780843550, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TOGGLEVISIBILITY
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734347562780843550, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ToggleVisibility, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6975921875986626946, guid: 147fca116fdbdc545a506e78d9dec698, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4731,6 +4774,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8764666968151864077, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
   m_PrefabInstance: {fileID: 5725313488049216766}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5725313488049216770 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4593729488757427745, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
+  m_PrefabInstance: {fileID: 5725313488049216766}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35248ddb58ff2c64ea601fbe84a4a8f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
 --- !u!1001 &6826287750998748994
 PrefabInstance:
   m_ObjectHideFlags: 0
