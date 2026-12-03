@@ -23,7 +23,7 @@ public class RevolverSystem : MonoBehaviour
 
     private void Awake()
     {
-        _audioSource = FindFirstObjectByType<AudioSource>();
+        _audioSource = GetComponent<AudioSource>();
         _gameStateManager =  FindFirstObjectByType<GameStateManager>();
         _paperUI = FindFirstObjectByType<PaperUI>();
     }
@@ -62,15 +62,14 @@ public class RevolverSystem : MonoBehaviour
         if (shooting == 6) // if you get shooting gets 6,  invokes the onshot event 
         {
             OnShot.Invoke();
-            IPlayRandomAudioClip.PlayRandomAudioClip(shotClip, _audioSource, 1,1,1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
             Debug.Log("You got shot");
-            Application.Quit();
             return true;
         }
         else // if miss invokes the OnBlank Event
         {
             OnBlank.Invoke();
-            IPlayRandomAudioClip.PlayRandomAudioClip(blankClip, _audioSource, 1,1,1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
             Debug.Log("It was a blank");
             return false;
         }

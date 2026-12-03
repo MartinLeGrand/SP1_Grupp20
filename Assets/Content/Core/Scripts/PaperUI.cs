@@ -6,6 +6,7 @@ public class PaperUI : MonoBehaviour
 {
     public enum PaperState
     {
+        None,
         Empty,
         Shop,
         Game
@@ -21,7 +22,7 @@ public class PaperUI : MonoBehaviour
     [SerializeField] private GameObject gameUI;
     [SerializeField] private GameObject shopUI;
     
-    private PaperState _state = PaperState.Empty;
+    private PaperState _state = PaperState.None;
 
     [SerializeField] private ShopDieUI[] _shopDieUis;
 

@@ -2232,6 +2232,7 @@ Transform:
   - {fileID: 3864703302924531626}
   - {fileID: 6826287750998748995}
   - {fileID: 4865684442141567675}
+  - {fileID: 741805467}
   - {fileID: 1761223237}
   - {fileID: 437825072}
   m_Father: {fileID: 0}
@@ -2924,12 +2925,8 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1761223237}
+    m_TransformParent: {fileID: 1226402966}
     m_Modifications:
-    - target: {fileID: 3740395998064200190, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
-      propertyPath: _paperUI
-      value: 
-      objectReference: {fileID: 1722456680}
     - target: {fileID: 6860465632796743049, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
       propertyPath: m_Name
       value: RevolverSystem
@@ -2979,17 +2976,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
---- !u!114 &1722456680 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3596119626987499819, guid: 938530c2f1c7ea14cb2b107b765a28f2, type: 3}
-  m_PrefabInstance: {fileID: 1258738052}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b194edeb36164049b93dea7d2855c3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaperUI
 --- !u!1 &1761223236
 GameObject:
   m_ObjectHideFlags: 0
@@ -3022,7 +3008,6 @@ Transform:
   - {fileID: 7137380931563694083}
   - {fileID: 1294562998}
   - {fileID: 1251432093}
-  - {fileID: 741805467}
   m_Father: {fileID: 1226402966}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1802722232
