@@ -220,6 +220,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         if (_diceManager == null) return;
         _diceManager.RemoveDice(gameObject);
         _diceManager.RemoveRolledDie(gameObject);
+        _diceManager.RemoveHeldDie(gameObject);
     }
     
     void IInteractable.OnInteract(InputAction.CallbackContext context)
