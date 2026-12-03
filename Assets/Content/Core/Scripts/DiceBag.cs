@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR;
 
 public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 {
@@ -49,21 +50,21 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
+        {
             switch (_gameStateManager.Phase)
             {
                 case GameStateManager.GamePhase.Game:
-                    HandleDrawResult(DrawDieFromBag(false));
+                    DrawMaxLegalDice();
                     break;
                 case GameStateManager.GamePhase.Shop:
                     while (DiceInBag > 0)
                     {
                         if (DrawDieFromBag(true) != BagDrawReturn.Drawn)
-                        {
                             break;
-                        }
                     }
                     break;
             }
+        }
         else if (context.canceled)
             _pickupScript.DropAll();
     }
@@ -126,7 +127,6 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         dice.RemoveAt(diceToDraw);
         
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceOutOfBagSounds, _audioSource, 1, 1, 1);
         GameObject die = Instantiate(definition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
 
         if (die.TryGetComponent<DiceBehaviour>(out var diceBehaviour))
@@ -151,6 +151,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     {
         switch (result)
         {
+            case BagDrawReturn.Drawn:
+                IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceOutOfBagSounds, _audioSource, 1, 1, 1);
+                break;
             case BagDrawReturn.AtLimit:  /* reject sound, shake, UI hint */ 
                 
                 break;
@@ -162,6 +165,33 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
                 Debug.LogWarning("Bag contained invalid die. All invalid dice removed from bag, check DieDefinitions!", this); 
                 
                 break;
+        }
+    }
+    
+    private void DrawMaxLegalDice()
+    {
+        int roomLeft = _diceManager.DiceLimit - _diceManager.DiceInPlay;
+        int drawCount = Mathf.Min(roomLeft, DiceInBag);
+
+        if (drawCount <= 0)
+        {
+            HandleDrawResult(DiceInBag == 0 ? BagDrawReturn.BagEmpty : BagDrawReturn.AtLimit);
+            return;
+        }
+
+        for (int i = 0; i < drawCount; i++)
+        {
+            BagDrawReturn result = DrawDieFromBag(false);
+
+            if (result != BagDrawReturn.Drawn)
+            {
+                HandleDrawResult(result);
+                break;
+            }
+
+            // Only the first die in a multi-draw reports Drawn
+            if (i == 0)
+                HandleDrawResult(result);
         }
     }
 }
