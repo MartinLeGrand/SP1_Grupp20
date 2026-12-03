@@ -95,8 +95,6 @@ public class RoundManager : MonoBehaviour
                 _diceManager.SetAllLocked(true); 
                 // disable other interactions?
                 // small dialogue?
-                _revolverSystem.Cheating();
-                SetPhase(RoundPhase.Game);
                 break;
         }
     }

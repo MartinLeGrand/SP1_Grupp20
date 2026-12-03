@@ -27,6 +27,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
+    private CheatingManager _cheatingManager;
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
@@ -45,6 +46,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
+        _cheatingManager = FindFirstObjectByType<CheatingManager>();
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -93,7 +95,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             return false;
         if (die.IsCocked)
             return false;
-        
+
+        _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);
         AddDie(die.Definition);
         Destroy(die.gameObject);
         return true;

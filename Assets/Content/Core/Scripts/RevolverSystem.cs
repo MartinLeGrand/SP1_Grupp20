@@ -36,10 +36,11 @@ public class RevolverSystem : MonoBehaviour
         Debug.Log("total bullets: " + totalBullets);
     }
 
-    public void Cheating() // shoots then loads
+    public bool Cheating()
     {
-        Shoot();
-        LoadRevolver(); 
+        bool shot = Shoot();
+        LoadRevolver();
+        return shot;
     }
 
     public void RemoveShot() // removes a shot from the revolver
