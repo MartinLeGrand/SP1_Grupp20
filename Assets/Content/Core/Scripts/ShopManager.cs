@@ -9,7 +9,9 @@ public class ShopManager : MonoBehaviour
     private PickupScript _pickupScript;
     private PaperUI _paperUI;
     
-    [SerializeField] private AudioSource audioSource;
+    private AudioSource _audioSource;
+
+    [SerializeField] private GameObject shop; 
     
     [SerializeField] private int dieBuyLimit = 3;
     
@@ -37,6 +39,8 @@ public class ShopManager : MonoBehaviour
         _diceManager = FindFirstObjectByType<DiceManager>();
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        
+        _audioSource = GetComponent<AudioSource>();
     }
 
     public bool TrySpend(int cost, bool isDie)
@@ -75,14 +79,14 @@ public class ShopManager : MonoBehaviour
     {
 
         if (cost >= cheapThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(cheapBuySounds, audioSource, 1, 1, 1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(cheapBuySounds, _audioSource, 1, 1, 1);
         
         if (cost >= normalThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(normalBuySounds, audioSource, 1, 1, 1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(normalBuySounds, _audioSource, 1, 1, 1);
             
         
         if (cost >= expensiveThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(expensiveBuySounds, audioSource, 1, 1, 1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(expensiveBuySounds, _audioSource, 1, 1, 1);
     }
     
     private void SetMoney(int money)
@@ -94,6 +98,7 @@ public class ShopManager : MonoBehaviour
 
     public void EnterShop()
     {
+        shop.SetActive(true);
         SetMoney(0);
         _startingMoneyDecided = false;
         _diceBought = 0;
@@ -105,12 +110,19 @@ public class ShopManager : MonoBehaviour
     
     public void LeaveShop()
     {
+        shop.SetActive(false);
         if (_diceManager.State != DiceManager.RollState.Finished) return;
         _diceManager.ReturnAllDiceToBag();
         _diceManager.SetAllLocked(false);
         _startingMoneyDecided = false;
         _diceBought = 0;
         _paperUI.UncheckAllDiceBought();
-        _gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
+
+        // Game state set to Game after Shop until Dialogue is implemented and is
+        // able to direct the player onto Game by itself
+        
+        // _gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
+        
+        _gameStateManager.SetPhase(GameStateManager.GamePhase.Game);
     }
 }
