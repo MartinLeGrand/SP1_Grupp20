@@ -121,7 +121,7 @@ public class ShopManager : MonoBehaviour
         // Game state set to Game after Shop until Dialogue is implemented and is
         // able to direct the player onto Game by itself
         
-        // _gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
+        //_gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
         
         _gameStateManager.SetPhase(GameStateManager.GamePhase.Game);
     }

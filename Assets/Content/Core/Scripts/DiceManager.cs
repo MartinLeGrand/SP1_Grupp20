@@ -151,6 +151,8 @@ public class DiceManager : MonoBehaviour
         if (_rollState != RollState.Finished || _allDice.Count == 0)
             return false;
 
+        // Return true if either you have at least the required amount of dice,
+        // or if you dont have any more dice to throw
         return _allDice.Count >= diceLimit || _diceBag.DiceInBag == 0;
     }
     
