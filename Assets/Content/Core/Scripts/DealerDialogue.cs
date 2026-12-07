@@ -139,39 +139,38 @@ public class DealerDialogue : MonoBehaviour
     
     void DisplayChoices(DialogueChoice choice)
     {
-        foreach (var VARIABLE in choice.choices)
-        {
-            Debug.Log(VARIABLE);
-        }
-        
         if (choice.randomChoice)
         {
-            
+            // the total of times it adds a button with a maximum of 3
             int max = Math.Min(3, TotalFalse(choice));
             for (int i = 0; i < max; i++)
             {
-                Debug.Log(i);
                 int rand;
                 do
                 { 
                     rand = Random.Range(0, choice.choices.Count); 
-                } while(choice.skipChoiceIndex[rand]);
+                } while(choice.skipChoiceIndex[rand]); // rerolls the index number as long as skipChoiceIndex is true
                 
+                // gets the next dialogue index
                 int nextIndex = choice.nextDialogueIndexes[rand];
                 
+                // adds them all to a new list
                 newChoices.Add(choice.choices[rand]);
                 newDialogueIndex.Add(nextIndex);
                 newSkipChoiceIndex.Add(choice.skipChoiceIndex[rand]);
                 
+                // removes them from the old list
                 choice.choices.RemoveAt(rand);
                 choice.nextDialogueIndexes.RemoveAt(rand);
                 choice.skipChoiceIndex.RemoveAt(rand);
-                
-                _dialogueUI.CreateChoiceButton(newChoices[i], () => ChooseOptions(nextIndex, choice.randomChoice, i, choice, max));
+                int option = i;
+                // creates a button with a onClick event
+                _dialogueUI.CreateChoiceButton(newChoices[i], () => ChooseOptions(nextIndex, choice.randomChoice, option, choice, max));
             }
         }
         else
-        {
+        {   
+            // writes out all the buttons
             for (int i = 0; i < choice.choices.Count; i++)
             {
                 int nextIndex = choice.nextDialogueIndexes[i];
@@ -184,7 +183,9 @@ public class DealerDialogue : MonoBehaviour
     {
         
         _dialogueIndex = nextIndex;
+        // clears the UI
         _dialogueUI.ClearChoices();
+        // if randomChoice was true goes in here
         if (random)
         {
             AddBackToList(option, choice, total);
@@ -199,8 +200,10 @@ public class DealerDialogue : MonoBehaviour
         for (int i = 0; i < total; i++)
         {
             Debug.Log(i);
+            // adds them back to old list
             choice.choices.Add(newChoices[i]);
             choice.nextDialogueIndexes.Add(newDialogueIndex[i]);
+            // if i is equal to the option you choose, it makes skipChoiceIndex to true
             if (i == option)
             {
                 choice.skipChoiceIndex.Add(true);
