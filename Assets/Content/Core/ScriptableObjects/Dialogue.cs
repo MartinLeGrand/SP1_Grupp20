@@ -25,5 +25,6 @@ public class DialogueChoice
     public int dialogueIndex; //Dialogue line where choice appear
     public List<string> choices; // player response options
     public List<int> nextDialogueIndexes; // where choice leads
-    public bool randomChoice;
+    public List<bool> skipChoiceIndex; //
+    public bool randomChoice; // if the choices are ment to be randomly generated
 }

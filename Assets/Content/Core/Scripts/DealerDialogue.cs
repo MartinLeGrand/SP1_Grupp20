@@ -16,18 +16,30 @@ public class DealerDialogue : MonoBehaviour
 
     private List<string> newChoices;
     private List<int> newDialogueIndex;
+    private List<bool> newSkipChoiceIndex;
 
     private void Awake()
     {
         newChoices = new List<string>();
         newDialogueIndex = new List<int>();
-        
+        newSkipChoiceIndex = new List<bool>();
     }
 
     private void Start()
     {
         _dialogueUI = DialogueManager.Instance;
         dialogueData.getToDialogueType = 0;
+        
+        foreach (DialogueChoice dialogueChoice in dialogueData.choices)
+        {
+            dialogueChoice.skipChoiceIndex = new List<bool>();
+            dialogueChoice.skipChoiceIndex.Clear();
+            for (int i = 0; i < dialogueChoice.choices.Count; i++)
+            {
+                dialogueChoice.skipChoiceIndex.Add(false);
+            }
+        }
+        
     }
 
     public void DialogActive()
@@ -41,7 +53,9 @@ public class DealerDialogue : MonoBehaviour
             StartDialogue();
         }
     }
-
+    
+    
+    // maybe better to make this a switch statement and use a enum but that is for later
     public void SetDialogueType(int index)
     {
         dialogueData.getToDialogueType = index;
@@ -122,7 +136,7 @@ public class DealerDialogue : MonoBehaviour
             NextLine();
         }
     }
-
+    
     void DisplayChoices(DialogueChoice choice)
     {
         foreach (var VARIABLE in choice.choices)
@@ -132,20 +146,28 @@ public class DealerDialogue : MonoBehaviour
         
         if (choice.randomChoice)
         {
-            int max = Math.Min(3, choice.choices.Count);
+            
+            int max = Math.Min(3, TotalFalse(choice));
             for (int i = 0; i < max; i++)
             {
+                Debug.Log(i);
+                int rand;
+                do
+                { 
+                    rand = Random.Range(0, choice.choices.Count); 
+                } while(choice.skipChoiceIndex[rand]);
                 
-                int rand = Random.Range(0, choice.choices.Count);
                 int nextIndex = choice.nextDialogueIndexes[rand];
                 
                 newChoices.Add(choice.choices[rand]);
                 newDialogueIndex.Add(nextIndex);
+                newSkipChoiceIndex.Add(choice.skipChoiceIndex[rand]);
                 
                 choice.choices.RemoveAt(rand);
                 choice.nextDialogueIndexes.RemoveAt(rand);
+                choice.skipChoiceIndex.RemoveAt(rand);
                 
-                _dialogueUI.CreateChoiceButton(newChoices[i], () => ChooseOptions(nextIndex, choice.randomChoice, i, choice));
+                _dialogueUI.CreateChoiceButton(newChoices[i], () => ChooseOptions(nextIndex, choice.randomChoice, i, choice, max));
             }
         }
         else
@@ -153,37 +175,62 @@ public class DealerDialogue : MonoBehaviour
             for (int i = 0; i < choice.choices.Count; i++)
             {
                 int nextIndex = choice.nextDialogueIndexes[i];
-                _dialogueUI.CreateChoiceButton(choice.choices[i], () => ChooseOptions(nextIndex, choice.randomChoice, i, choice));
+                _dialogueUI.CreateChoiceButton(choice.choices[i], () => ChooseOptions(nextIndex, choice.randomChoice, i, choice, 0));
             }
         }
     }
 
-    void ChooseOptions(int nextIndex, bool random, int option, DialogueChoice choice)
+    void ChooseOptions(int nextIndex, bool random, int option, DialogueChoice choice, int total)
     {
         
         _dialogueIndex = nextIndex;
         _dialogueUI.ClearChoices();
         if (random)
         {
-            AddBackToList(option, choice);
+            AddBackToList(option, choice, total);
         }
         
         DisplayCurrentLine();
     }
 
-    void AddBackToList(int option, DialogueChoice choice)
+    void AddBackToList(int option, DialogueChoice choice, int total)
     {   
-        int max = Math.Min(3, choice.choices.Count);
-        for (int i = 0; i < max; i++)
+        Debug.Log(option);
+        for (int i = 0; i < total; i++)
         {
-            if (i == option) return;
+            Debug.Log(i);
             choice.choices.Add(newChoices[i]);
             choice.nextDialogueIndexes.Add(newDialogueIndex[i]);
+            if (i == option)
+            {
+                choice.skipChoiceIndex.Add(true);
+            }
+            else
+            {
+                choice.skipChoiceIndex.Add(newSkipChoiceIndex[i]);
+            }
         }
         newChoices.Clear();
         newDialogueIndex.Clear();
+        newSkipChoiceIndex.Clear();
     }
+    
+    int TotalFalse(DialogueChoice choice)
+    {
+        int total = 0;
+        
+        for (int i = 0; i < choice.skipChoiceIndex.Count; i++)
+        {
+            if (!choice.skipChoiceIndex[i])
+            {
+                total++;
+            }
+        }
+        
 
+        return total;
+    }
+    
     void DisplayCurrentLine()
     {
         StopAllCoroutines();
