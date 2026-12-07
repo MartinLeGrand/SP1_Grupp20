@@ -142,6 +142,7 @@ public class DealerDialogue : MonoBehaviour
         if (choice.randomChoice)
         {
             // the total of times it adds a button with a maximum of 3
+            // TotalFalse makes sure only those who should be able to get an answer from get added
             int max = Math.Min(3, TotalFalse(choice));
             for (int i = 0; i < max; i++)
             {
@@ -196,10 +197,8 @@ public class DealerDialogue : MonoBehaviour
 
     void AddBackToList(int option, DialogueChoice choice, int total)
     {   
-        Debug.Log(option);
         for (int i = 0; i < total; i++)
         {
-            Debug.Log(i);
             // adds them back to old list
             choice.choices.Add(newChoices[i]);
             choice.nextDialogueIndexes.Add(newDialogueIndex[i]);
@@ -213,17 +212,18 @@ public class DealerDialogue : MonoBehaviour
                 choice.skipChoiceIndex.Add(newSkipChoiceIndex[i]);
             }
         }
+        // clears the lists just in case
         newChoices.Clear();
         newDialogueIndex.Clear();
         newSkipChoiceIndex.Clear();
     }
-    
     int TotalFalse(DialogueChoice choice)
     {
         int total = 0;
-        
+        // goes through the skip choice index list
         for (int i = 0; i < choice.skipChoiceIndex.Count; i++)
-        {
+        {   
+            // if the bool of that index is false then add it to total
             if (!choice.skipChoiceIndex[i])
             {
                 total++;
