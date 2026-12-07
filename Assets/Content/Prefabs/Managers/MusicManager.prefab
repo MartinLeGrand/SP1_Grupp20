@@ -47,10 +47,12 @@ MonoBehaviour:
   layers:
   - {fileID: 8300000, guid: 11616e598beeef7459afab8d7d6f55cb, type: 3}
   - {fileID: 8300000, guid: 156fc3577cf0e5f49b417cc810aee320, type: 3}
-  - {fileID: 8300000, guid: 4194d7f622181e744bcf6363e4f7bba6, type: 3}
+  - {fileID: 8300000, guid: dffb015d2a0eff741b54521e8fe18dfc, type: 3}
+  - {fileID: 8300000, guid: ac8895943fb22fe4b993b73a3911b974, type: 3}
   presets:
   - state: 0
     layerVolumes:
+    - 0
     - 0
     - 0
     - 0
@@ -60,11 +62,13 @@ MonoBehaviour:
     - 1
     - 0
     - 0
+    - 0
     fadeSeconds: 0.5
   - state: 2
     layerVolumes:
     - 0
     - 1
+    - 0
     - 0
     fadeSeconds: 0.5
   - state: 3
@@ -72,8 +76,16 @@ MonoBehaviour:
     - 0
     - 0
     - 1
+    - 0
     fadeSeconds: 0.5
-  startState: 2
+  - state: 4
+    layerVolumes:
+    - 0
+    - 0
+    - 0
+    - 1
+    fadeSeconds: 0.5
+  startState: 1
   mixerGroup: {fileID: 6314117379536542735, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
   globalVolumeMultiplier: 0.3
   globalPitch: 0.7

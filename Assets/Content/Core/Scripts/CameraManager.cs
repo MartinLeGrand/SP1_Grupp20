@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 
 public class CameraManager : MonoBehaviour
 {
@@ -21,8 +22,13 @@ public class CameraManager : MonoBehaviour
     
     private DiceManager _diceManager;
 
-    private ELookDirection _lookDirection = ELookDirection.Down;
+    private ELookDirection _lookDirection = ELookDirection.Up;
     public ELookDirection LookDirection => _lookDirection;
+
+    private void Update()
+    {
+        //Debug.Log("LookDirection: " + LookDirection);
+    }
 
     private void Awake()
     {

@@ -1,3 +1,4 @@
+/*
 using UnityEngine;
 
 public class DiceHandler : MonoBehaviour
@@ -24,3 +25,4 @@ public class DiceHandler : MonoBehaviour
         _diceManager.RemoveDice(dice);
     }
 }
+*/

@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DieDefinition
   displayName: HighLow
   prefab: {fileID: 5941493795683437952, guid: d747e4a90f87a8948b0e333b06ae5a26, type: 3}
-  price: 0
+  price: 15

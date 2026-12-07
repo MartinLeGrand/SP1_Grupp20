@@ -12,62 +12,59 @@ public class RevolverSystem : MonoBehaviour
     
     private AudioSource _audioSource;
     [Header("Audio")]
-    public AudioClip blankClip;
-    public AudioClip shotClip;
+    public AudioClip[] blankClip;
+    public AudioClip[] shotClip;
     
     [Header("Events")]
     public UnityEvent OnBlank;
     public UnityEvent OnShot;
+    
+    private PaperUI _paperUI;
 
     private void Awake()
     {
-        _audioSource = FindFirstObjectByType<AudioSource>();
+        _audioSource = GetComponent<AudioSource>();
         _gameStateManager =  FindFirstObjectByType<GameStateManager>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
     public void LoadRevolver() // loads the revolver with a shot
     {
         totalBullets++;
         totalBullets = Math.Min(6, totalBullets);
+        _paperUI.SetRevolverBullets(totalBullets);
         Debug.Log("total bullets: " + totalBullets);
     }
 
-    public void Cheating() // shoots then loads
+    public bool Cheating()
     {
-        Shoot();
-        LoadRevolver(); 
+        bool shot = Shoot();
+        LoadRevolver();
+        return shot;
     }
 
     public void RemoveShot() // removes a shot from the revolver
     {
         totalBullets--;
         totalBullets = Math.Max(0, totalBullets);
+        _paperUI.SetRevolverBullets(totalBullets);
         Debug.Log("total bullets: " + totalBullets);
     }
 
     public bool Shoot()
     {
-        int shooting = 0;
-        if (totalBullets != 0) // if total bullet count is not 0 it randomly rolls
-        {
-            shooting = Random.Range(totalBullets, 7); // rolls between X and 6, X is amout of bullets
-            Debug.Log("shooting number: " + shooting);
-        }
         
-        if (shooting == 6) // if you get shooting gets 6,  invokes the onshot event 
+        int roll = Random.Range(0, 6);
+
+        if (roll < totalBullets)
         {
             OnShot.Invoke();
-            _audioSource.PlayOneShot(shotClip);
-            Debug.Log("You got shot");
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
             return true;
         }
-        else // if miss invokes the OnBlank Event
-        {
-            OnBlank.Invoke();
-            _audioSource.PlayOneShot(blankClip);
-            Debug.Log("It was a blank");
-            return false;
-        }
-       
+        
+        OnBlank.Invoke();
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
+        return false;
     }
 }

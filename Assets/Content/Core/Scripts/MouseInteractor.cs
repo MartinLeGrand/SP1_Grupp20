@@ -63,14 +63,14 @@ public class MouseInteractor : MonoBehaviour
                 _activeLeftInteractable.OnInteract(context);
             }
         }
-        else if (context.performed)
-        {
-            _activeLeftInteractable?.OnInteract(context);
-        }
         else if (context.canceled)
         {
             _activeLeftInteractable?.OnInteract(context);
             _activeLeftInteractable = null;
+        }
+        else 
+        {
+            _activeLeftInteractable?.OnInteract(context);
         }
     }
 
@@ -139,19 +139,19 @@ public class MouseInteractor : MonoBehaviour
             interactable.OnBecomeCurrentInteractable(true);
         }
     }
-    
     private GameObject GetClosestInteractibleCandidate()
     {
         float closestDistance = float.MaxValue;
         GameObject closestCandidate = null;
-        
+
+        // Clean out destroyed or disabled objects first
+        interactionCandidates.RemoveAll(c => c == null || !c.activeInHierarchy);
+
         foreach (var candidate in interactionCandidates)
         {
-            // filter for a couple reasons for which an interactable might be unfit
-            if (candidate == null) continue;
             if (!candidate.TryGetComponent<IInteractable>(out var interactable)) continue;
             if (!interactable.CanInteract()) continue;
-            
+
             float testDistance = Vector3.Distance(transform.position, candidate.transform.position);
             if (testDistance < closestDistance)
             {

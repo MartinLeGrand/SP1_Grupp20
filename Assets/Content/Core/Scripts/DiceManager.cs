@@ -1,16 +1,17 @@
 using System;
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class DiceManager : MonoBehaviour
 {   
     public struct DieState
     {
-        public GameObject die;
+        public DiceBehaviour die;
         public int value;
         public bool cocked;
 
-        public DieState(GameObject die, bool cocked, int value)
+        public DieState(DiceBehaviour die, bool cocked, int value)
         {
             this.die = die;
             this.cocked = cocked;
@@ -35,6 +36,7 @@ public class DiceManager : MonoBehaviour
     public enum RollState
     {
         Rolling,
+        Holding,
         Finished,
         ContainsCockedDice
     }
@@ -49,18 +51,29 @@ public class DiceManager : MonoBehaviour
     private DiceBehaviour _diceBehaviour;
     private DiceBag _diceBag;
     private TargetManager _targetManager;
+    private GameStateManager _gameStateManager;
+    private ShopManager _shopManager;
+    private TutorialManager _tutorialManager;
+    private PaperUI _paperUI;
+    private PickupScript _pickupScript;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
-    private RollState _rollState;
+    private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
-    List<GameObject> _allDice = new List<GameObject>();
-    List<GameObject> _cockedDice = new List<GameObject>();
+    private List<DiceBehaviour> _allDice = new List<DiceBehaviour>();
+    private List<DiceBehaviour> _cockedDice = new List<DiceBehaviour>();
+    private List<DiceBehaviour> _heldDice = new List<DiceBehaviour>();
 
     void Awake()
     {
+        _shopManager = FindFirstObjectByType<ShopManager>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
+        _tutorialManager =  FindFirstObjectByType<TutorialManager>();
+        _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceBag = FindFirstObjectByType<DiceBag>();
+        _paperUI = FindFirstObjectByType<PaperUI>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
@@ -75,29 +88,40 @@ public class DiceManager : MonoBehaviour
         }
         
         // Return roll as a new list for safety
+        _paperUI.SetDiceScore(new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice)));
+        
         return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
     }
+
+    public void PickUpAllCockedDice()
+    {
+        List<DiceBehaviour> tempCockedDice = new List<DiceBehaviour>(_cockedDice);
+        foreach (var cockedDie in tempCockedDice)
+        {
+            _pickupScript.Pickup(cockedDie.gameObject);
+        }
+    }
     
-    public void AddDice(GameObject die)
+    public void AddDice(DiceBehaviour die)
     {
         _allDice.Add(die);
         RefreshRollState();
     }
 
-    public void RemoveDice(GameObject die)
+    public void RemoveDice(DiceBehaviour die)
     {
         _allDice.Remove(die);
         RefreshRollState();
     }
 
-    public void AddRolledDie(GameObject die, bool cocked, int value)
+    public void AddRolledDie(DiceBehaviour die, bool cocked, int value)
     {
         _rolledDice.RemoveAll(s => s.die == die);   // at most one entry per die
         _rolledDice.Add(new DieState(die, cocked, value));
         RefreshRollState();
     }
 
-    public void RemoveRolledDie(GameObject die)
+    public void RemoveRolledDie(DiceBehaviour die)
     {
         int removed = _rolledDice.RemoveAll(state => state.die == die);
 
@@ -106,6 +130,19 @@ public class DiceManager : MonoBehaviour
         
         if (removed > 0)
             RefreshRollState();
+    }
+
+    public void AddHeldDie(DiceBehaviour die)
+    {
+        //if (_heldDice.Contains(die)) return;
+        _heldDice.Add(die);
+        RefreshRollState();
+    }
+
+    public void RemoveHeldDie(DiceBehaviour die)
+    {
+        _heldDice.Remove(die);
+        RefreshRollState();
     }
 
     public int GetDiceAmount()
@@ -118,24 +155,44 @@ public class DiceManager : MonoBehaviour
         _allLocked = locked;
         ApplyLocks();
     }
+    
+    public void ReturnAllDiceToBag()
+    {
+        foreach (DiceBehaviour die in new List<DiceBehaviour>(_allDice))
+        {
+            if (die == null) continue;
+            if (die.Definition != null)
+                _diceBag.AddDie(die.Definition);
+            Destroy(die);
+        }
+
+        // Destroy is deferred to end of frame, so clear state now
+        _allDice.Clear();
+        _rolledDice.Clear();
+        _cockedDice.Clear();
+        _rerolling = false;
+        RefreshRollState();
+    }
 
     private bool IsRollValid()
     {
         if (_rollState != RollState.Finished || _allDice.Count == 0)
             return false;
 
+        // Return true if either you have at least the required amount of dice,
+        // or if you dont have any more dice to throw
         return _allDice.Count >= diceLimit || _diceBag.DiceInBag == 0;
     }
     
     private void ApplyLocks()
     {
-        foreach (GameObject die in _allDice)
+        foreach (DiceBehaviour die in _allDice)
         {
-            if (die == null || !die.TryGetComponent(out DiceBehaviour d)) continue;
+            if (die == null) continue;
             
-            bool settledOrLocked = d.State == DiceBehaviour.DieState.Settled
-                                   || d.State == DiceBehaviour.DieState.Locked;
-            d.SetLocked(_allLocked || (_rerolling && settledOrLocked));
+            bool settledOrLocked = die.State == DiceBehaviour.DieState.Settled
+                                   || die.State == DiceBehaviour.DieState.Locked;
+            die.SetLocked(_allLocked || (_rerolling && settledOrLocked));
         }
     }
     
@@ -147,11 +204,17 @@ public class DiceManager : MonoBehaviour
             if (state.cocked) _cockedDice.Add(state.die);
 
         RollState next;
-        if (_rolledDice.Count < _allDice.Count)
+        if (_heldDice.Count > 0)
+            next = RollState.Holding;
+        else if (_rolledDice.Count < _allDice.Count)
             next = RollState.Rolling;
         else
             next = _cockedDice.Count > 0 ? RollState.ContainsCockedDice : RollState.Finished;
 
+        // show bag if tutorial and multiple dice held
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial && _heldDice.Count > 1)
+            _tutorialManager.MultipleDiceHeld();
+        
         SetRollState(next);
         ApplyLocks();
     }
@@ -172,15 +235,29 @@ public class DiceManager : MonoBehaviour
             case RollState.Rolling:
                 
                 break;
+            case RollState.Holding:
+                
+                break;
             case RollState.Finished:
                 _rerolling = false;
-                
+                if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
+                {
+                    SetAllLocked(true);
+                    _shopManager.SetStartingMoney(CountTotal().value);
+                }
+                else if (_gameStateManager.Phase == GameStateManager.GamePhase.Game) // when finished rolling sets the total here
+                {
+                    _targetManager.SubmitDiceTotal(CountTotal().value);
+                }
+                else if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+                {
+                    Debug.Log("Tutorial");
+                }
                 break;
             case RollState.ContainsCockedDice:
                 _rerolling = true;
-                foreach (GameObject die in _cockedDice)
-                    if (die.TryGetComponent(out DiceBehaviour b))
-                        b.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
+                foreach (DiceBehaviour die in _cockedDice)
+                    die.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
                 
                 break;
         }
