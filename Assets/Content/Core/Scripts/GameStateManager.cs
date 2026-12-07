@@ -62,6 +62,11 @@ public class GameStateManager : MonoBehaviour
         
     }
 
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+
 
     private void SetGamePhase(GamePhase gamePhase)
     {
