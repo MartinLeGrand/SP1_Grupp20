@@ -7,11 +7,11 @@ public class DiceManager : MonoBehaviour
 {   
     public struct DieState
     {
-        public GameObject die;
+        public DiceBehaviour die;
         public int value;
         public bool cocked;
 
-        public DieState(GameObject die, bool cocked, int value)
+        public DieState(DiceBehaviour die, bool cocked, int value)
         {
             this.die = die;
             this.cocked = cocked;
@@ -55,14 +55,15 @@ public class DiceManager : MonoBehaviour
     private ShopManager _shopManager;
     private TutorialManager _tutorialManager;
     private PaperUI _paperUI;
+    private PickupScript _pickupScript;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
     private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
-    private List<GameObject> _allDice = new List<GameObject>();
-    private List<GameObject> _cockedDice = new List<GameObject>();
-    private List<GameObject> _heldDice = new List<GameObject>();
+    private List<DiceBehaviour> _allDice = new List<DiceBehaviour>();
+    private List<DiceBehaviour> _cockedDice = new List<DiceBehaviour>();
+    private List<DiceBehaviour> _heldDice = new List<DiceBehaviour>();
 
     void Awake()
     {
@@ -70,6 +71,7 @@ public class DiceManager : MonoBehaviour
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
         _tutorialManager =  FindFirstObjectByType<TutorialManager>();
+        _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceBag = FindFirstObjectByType<DiceBag>();
         _paperUI = FindFirstObjectByType<PaperUI>();
     }
@@ -90,27 +92,36 @@ public class DiceManager : MonoBehaviour
         
         return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
     }
+
+    public void PickUpAllCockedDice()
+    {
+        List<DiceBehaviour> tempCockedDice = new List<DiceBehaviour>(_cockedDice);
+        foreach (var cockedDie in tempCockedDice)
+        {
+            _pickupScript.Pickup(cockedDie.gameObject);
+        }
+    }
     
-    public void AddDice(GameObject die)
+    public void AddDice(DiceBehaviour die)
     {
         _allDice.Add(die);
         RefreshRollState();
     }
 
-    public void RemoveDice(GameObject die)
+    public void RemoveDice(DiceBehaviour die)
     {
         _allDice.Remove(die);
         RefreshRollState();
     }
 
-    public void AddRolledDie(GameObject die, bool cocked, int value)
+    public void AddRolledDie(DiceBehaviour die, bool cocked, int value)
     {
         _rolledDice.RemoveAll(s => s.die == die);   // at most one entry per die
         _rolledDice.Add(new DieState(die, cocked, value));
         RefreshRollState();
     }
 
-    public void RemoveRolledDie(GameObject die)
+    public void RemoveRolledDie(DiceBehaviour die)
     {
         int removed = _rolledDice.RemoveAll(state => state.die == die);
 
@@ -121,14 +132,14 @@ public class DiceManager : MonoBehaviour
             RefreshRollState();
     }
 
-    public void AddHeldDie(GameObject die)
+    public void AddHeldDie(DiceBehaviour die)
     {
         //if (_heldDice.Contains(die)) return;
         _heldDice.Add(die);
         RefreshRollState();
     }
 
-    public void RemoveHeldDie(GameObject die)
+    public void RemoveHeldDie(DiceBehaviour die)
     {
         _heldDice.Remove(die);
         RefreshRollState();
@@ -147,11 +158,11 @@ public class DiceManager : MonoBehaviour
     
     public void ReturnAllDiceToBag()
     {
-        foreach (GameObject die in new List<GameObject>(_allDice))
+        foreach (DiceBehaviour die in new List<DiceBehaviour>(_allDice))
         {
             if (die == null) continue;
-            if (die.TryGetComponent(out DiceBehaviour b) && b.Definition != null)
-                _diceBag.AddDie(b.Definition);
+            if (die.Definition != null)
+                _diceBag.AddDie(die.Definition);
             Destroy(die);
         }
 
@@ -175,13 +186,13 @@ public class DiceManager : MonoBehaviour
     
     private void ApplyLocks()
     {
-        foreach (GameObject die in _allDice)
+        foreach (DiceBehaviour die in _allDice)
         {
-            if (die == null || !die.TryGetComponent(out DiceBehaviour d)) continue;
+            if (die == null) continue;
             
-            bool settledOrLocked = d.State == DiceBehaviour.DieState.Settled
-                                   || d.State == DiceBehaviour.DieState.Locked;
-            d.SetLocked(_allLocked || (_rerolling && settledOrLocked));
+            bool settledOrLocked = die.State == DiceBehaviour.DieState.Settled
+                                   || die.State == DiceBehaviour.DieState.Locked;
+            die.SetLocked(_allLocked || (_rerolling && settledOrLocked));
         }
     }
     
@@ -245,9 +256,8 @@ public class DiceManager : MonoBehaviour
                 break;
             case RollState.ContainsCockedDice:
                 _rerolling = true;
-                foreach (GameObject die in _cockedDice)
-                    if (die.TryGetComponent(out DiceBehaviour b))
-                        b.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
+                foreach (DiceBehaviour die in _cockedDice)
+                    die.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
                 
                 break;
         }
