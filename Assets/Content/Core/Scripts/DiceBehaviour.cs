@@ -114,6 +114,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
     private CheatingManager _cheatingManager;
+    private CameraManager _cameraManager;
     
     // Other components on the dice
     private Outline _outline;
@@ -158,14 +159,20 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
-        
-        // Add itself to the dice manager list of dice
-        _diceManager.AddDice(gameObject);
+        _cameraManager  = FindFirstObjectByType<CameraManager>();
         
         // Collision layers saved
         _defaultLayer = gameObject.layer;
         _heldLayer = LayerMask.NameToLayer(heldLayerName);
         _lockedLayer = LayerMask.NameToLayer(lockedLayerName);
+    }
+
+    private void Start()
+    {
+        
+        // Add itself to the dice manager list of dice
+        _diceManager.AddDice(this);
+        
     }
 
     private void FixedUpdate()
@@ -218,14 +225,20 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private void OnDestroy()
     {
         if (_diceManager == null) return;
-        _diceManager.RemoveDice(gameObject);
-        _diceManager.RemoveRolledDie(gameObject);
+        _diceManager.RemoveDice(this);
+        _diceManager.RemoveRolledDie(this);
+        _diceManager.RemoveHeldDie(this);
     }
     
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     { 
         if (context.performed)
         {
+            if (State == DieState.NeedsReroll)
+            {
+                _diceManager.PickUpAllCockedDice();
+                return;
+            }
             _pickupScript.Pickup(gameObject);
         }
 
@@ -250,6 +263,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     bool IInteractable.CanInteract()
     {
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         switch (_dieState)
         {
             case DieState.Held:
@@ -261,6 +275,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
             case DieState.Rolling:
                 return false;
             case DieState.Settled:
+                if (_diceManager.State == DiceManager.RollState.Rolling)
+                    return false;
                 return true;
         }
         return false;
@@ -269,6 +285,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     void IHoldTarget.OnPickup()
     {
         _countsAsReroll = _dieState == DieState.Settled;
+        _diceManager.AddHeldDie(this);
         SetDieState(DieState.Held);
     }
 
@@ -280,7 +297,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         if (_countsAsReroll)
             _cheatingManager.ReportCheat(CheatingManager.CheatType.Reroll);
         _countsAsReroll = false;
-
+        _diceManager.RemoveHeldDie(this);
         _rb.rotation = UnityEngine.Random.rotation;
         SetDieState(DieState.Rolling);
     }
@@ -356,7 +373,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         {
             case DieState.Held:
                 SetLayerRecursive(gameObject, _heldLayer);
-                _diceManager.RemoveRolledDie(gameObject);
+                _diceManager.RemoveRolledDie(this);
+                SetOutline(OutlineSetting.None);
                 break;
             case DieState.Locked:
                 SetOutline(OutlineSetting.None);
@@ -365,13 +383,13 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 break;
             case DieState.NeedsReroll:
                 IsCocked = true;
-                _diceManager.AddRolledDie(gameObject, true, _topFaceValue);
+                _diceManager.AddRolledDie(this, true, _topFaceValue);
                 SetOutline(OutlineSetting.Cocked);
                 
                 break;
             case DieState.Rolling:
                 IsCocked = false;
-                _diceManager.RemoveRolledDie(gameObject);
+                _diceManager.RemoveRolledDie(this);
                 SetOutline(OutlineSetting.None);
                 _rb.WakeUp();
                 SetLayerRecursive(gameObject, _defaultLayer);
@@ -387,7 +405,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                     break;
                 }
                 
-                _diceManager.AddRolledDie(gameObject, false, _topFaceValue);
+                _diceManager.AddRolledDie(this, false, _topFaceValue);
                 
                 break;
         }
@@ -497,3 +515,5 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
             SetLayerRecursive(child.gameObject, layer);
     }
 }
+
+// welcome to the end of my pièce de résistance

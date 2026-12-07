@@ -8,12 +8,15 @@ public class ShopManager : MonoBehaviour
     private DiceManager _diceManager;
     private PickupScript _pickupScript;
     private PaperUI _paperUI;
+    private RevolverSystem _revolverSystem;
     
     private AudioSource _audioSource;
 
     [SerializeField] private GameObject shop; 
     
     [SerializeField] private int dieBuyLimit = 3;
+
+    [SerializeField] private int costToRemoveBullet = 10;
     
     
     [SerializeField] private int cheapThreshold = 1;
@@ -39,13 +42,14 @@ public class ShopManager : MonoBehaviour
         _diceManager = FindFirstObjectByType<DiceManager>();
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        _revolverSystem =  FindFirstObjectByType<RevolverSystem>();
         
         _audioSource = GetComponent<AudioSource>();
     }
 
     public bool TrySpend(int cost, bool isDie)
     {
-        if (cost < _money)
+        if (cost <= _money)
         {
             if (isDie)
             {
@@ -62,6 +66,12 @@ public class ShopManager : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public void RemoveBullet()
+    {
+        if (TrySpend(costToRemoveBullet, false))
+            _revolverSystem.RemoveShot();
     }
     
     public void SetStartingMoney(int money)

@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
+using Random = UnityEngine.Random;
 
 public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 {
@@ -13,6 +15,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         Error,
         Locked
     }
+    
+    [SerializeField] private float holdTimeToInteract = 0.5f;
     
     [SerializeField] private List<DieDefinition> dice;
     
@@ -28,12 +32,23 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private CheatingManager _cheatingManager;
+    private TutorialManager _tutorialManager;
+    private CameraManager _cameraManager;
+
     
     // Other components on the dice
     private GameObject _diceSpawnPoint;
     private AudioSource _audioSource;
     
+    private int _tutorialDiceReceived = 0;
+    private float _timeSinceInteract = 0;
+    private bool _interacted = false;
+    private bool _checkForInteract = false;
+
+    private bool _isInteractable = false;
+    
     public int DiceInBag => dice.Count;
+
     
     void Awake()
     {
@@ -47,28 +62,29 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
+        _tutorialManager = FindFirstObjectByType<TutorialManager>();
+        _cameraManager = FindFirstObjectByType<CameraManager>();
+    }
+
+    private void Update()
+    {
+        InteractCheck();
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            switch (_gameStateManager.Phase)
-            {
-                case GameStateManager.GamePhase.Game:
-                    DrawMaxLegalDice();
-                    break;
-                case GameStateManager.GamePhase.Shop:
-                    while (DiceInBag > 0)
-                    {
-                        if (DrawDieFromBag(true) != BagDrawReturn.Drawn)
-                            break;
-                    }
-                    break;
-            }
+            _interacted = false;
+            _checkForInteract = true;
+            _timeSinceInteract = 0f;
         }
         else if (context.canceled)
+        {
+            _interacted = false;
+            _checkForInteract = false;
             _pickupScript.DropAll();
+        }
     }
 
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
@@ -80,12 +96,14 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
     {
+        _isInteractable = isInteractable;
         if (_outline != null)
             _outline.enabled = isInteractable;
     }
 
     bool IInteractable.CanInteract()
     {
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         return !_diceManager.InteractionLocked;
     }
     
@@ -95,10 +113,24 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             return false;
         if (die.IsCocked)
             return false;
-
+        
+        
+        // Cheating manager makes sure cheating is only possible in Game Phase, so this is safe
         _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);
         AddDie(die.Definition);
         Destroy(die.gameObject);
+
+        
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+        {
+            _tutorialDiceReceived++;
+            if (_tutorialDiceReceived >= 4)
+            {
+                _tutorialManager.LeaveTutorial();
+            }
+        }
+        
+        
         return true;
     }
     
@@ -150,6 +182,43 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         // This method was stolen from a comment on the Unity forums, it's stored in Assets/Content/Core/Tools/ListFunctions.cs
         dice.Shuffle();
     }
+
+    private void InteractCheck()
+    {
+        if (_checkForInteract && !_interacted)
+        {
+            if (_isInteractable)
+            {
+                _timeSinceInteract += Time.deltaTime;
+                Debug.Log("Interact time" +  _timeSinceInteract.ToString("F2"));
+                if (_timeSinceInteract >= holdTimeToInteract)
+                {
+                    _interacted = true;
+                    BagInteract();
+                }
+            }
+            else if (!_isInteractable)
+                _timeSinceInteract -= Time.deltaTime;
+        }
+    }
+    
+    private void BagInteract()
+    {
+        switch (_gameStateManager.Phase)
+        {
+            case GameStateManager.GamePhase.Game:
+            DrawMaxLegalDice();
+            break;
+            case GameStateManager.GamePhase.Shop:
+            while (DiceInBag > 0)
+            {
+                if (DrawDieFromBag(true) != BagDrawReturn.Drawn)
+                    break;
+            }
+            break;
+        }
+    }
+    
     private void HandleDrawResult(BagDrawReturn result)
     {
         switch (result)

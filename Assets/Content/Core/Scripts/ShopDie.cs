@@ -20,6 +20,8 @@ public class ShopDie : MonoBehaviour, IInteractable
     private DiceBag _diceBag;
     private ShopManager _shopManager;
     private MouseInteractor _mouseInteractor;
+    private CameraManager _cameraManager;
+    
     private Rigidbody _mouseRigidbody;
 
     [SerializeField] private GameObject _dieVisual;
@@ -41,6 +43,7 @@ public class ShopDie : MonoBehaviour, IInteractable
         _diceBag = FindFirstObjectByType<DiceBag>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
+        _cameraManager = FindFirstObjectByType<CameraManager>();
 
         // Cache once instead of TryGetComponent every frame in AddSpin.
         if (_mouseInteractor != null)
@@ -92,6 +95,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     bool IInteractable.CanInteract()
     {
         // Implement money implementation here?
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         return true;
     }
 

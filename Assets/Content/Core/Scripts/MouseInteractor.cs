@@ -63,14 +63,14 @@ public class MouseInteractor : MonoBehaviour
                 _activeLeftInteractable.OnInteract(context);
             }
         }
-        else if (context.performed)
-        {
-            _activeLeftInteractable?.OnInteract(context);
-        }
         else if (context.canceled)
         {
             _activeLeftInteractable?.OnInteract(context);
             _activeLeftInteractable = null;
+        }
+        else 
+        {
+            _activeLeftInteractable?.OnInteract(context);
         }
     }
 

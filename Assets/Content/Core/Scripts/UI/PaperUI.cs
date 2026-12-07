@@ -26,6 +26,11 @@ public class PaperUI : MonoBehaviour
 
     [SerializeField] private ShopDieUI[] _shopDieUis;
 
+    private void Awake()
+    {
+        revolverUI.enabled = false;
+        revolverUI.SetRevolverSprite(0);
+    }
 
     public void SetPaperState(PaperState state)
     {
@@ -57,6 +62,7 @@ public class PaperUI : MonoBehaviour
     }
     public void SetRevolverBullets(int bulletsInRevolver)
     {
+        revolverUI.gameObject.SetActive(true);
         revolverUI.SetRevolverSprite(bulletsInRevolver);
     }
 

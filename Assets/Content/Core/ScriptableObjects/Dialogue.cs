@@ -1,16 +1,21 @@
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewDialogue", menuName = "Dialogue")]
 public class Dialogue : ScriptableObject
 {
-    public string name;
+    public string dialogueName;
     public string[] dialogueLines;
-    public bool[] autoProgressLines;
-    public bool[] endDialogueLines; // mark where it ends
+    public List<bool> autoProgressLines;
+    public List<bool> endDialogueLines; // mark where it ends
     public float autoProgressDelay = 1.5f;
     public float typingSpeed = 0.05f;
 
-    public DialogueChoice[] choices;
+    public List<DialogueChoice> choices;
+    
+    [HideInInspector]
+    public int getToDialogueType;
 
 }
 
@@ -18,6 +23,8 @@ public class Dialogue : ScriptableObject
 public class DialogueChoice
 {
     public int dialogueIndex; //Dialogue line where choice appear
-    public string[] choices; // player response options
-    public int[] nextDialogueIndexes; // where choice leads
+    public List<string> choices; // player response options
+    public List<int> nextDialogueIndexes; // where choice leads
+    public List<bool> skipChoiceIndex; //
+    public bool randomChoice; // if the choices are ment to be randomly generated
 }
