@@ -68,7 +68,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1066259041312937546}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 0dec389e721ec3046a671c0ff76d3ea0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -434,6 +434,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0395dd32cf7a184b8a9848887bb73c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiceBag
+  holdTimeToInteract: 0.5
   dice:
   - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
   - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
@@ -451,7 +452,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
   - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
   - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
-  _outline: {fileID: 3820048349324396523}
+  outline: {fileID: 3820048349324396523}
   diceIntoBagSounds:
   - {fileID: 8300000, guid: b5a41019fd33ecb4da92ea88919acb45, type: 3}
   - {fileID: 8300000, guid: 54f5969f42d739a49b1db7589a434b11, type: 3}
