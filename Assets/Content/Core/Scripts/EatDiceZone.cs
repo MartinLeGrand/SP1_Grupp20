@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class EatDiceZone : MonoBehaviour, IDropReceiver
+public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
 {
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
@@ -18,18 +19,35 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver
         _audioSource = GetComponent<AudioSource>();
     }
 
-    public bool OnDropReceived(DiceBehaviour die)
+    
+    // We only need the CanInteract from the IInteractable so everything else just returns immediately
+    void IInteractable.OnInteract(InputAction.CallbackContext context){return;}
+    void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context){return;}
+    void IInteractable.OnBecomeCurrentInteractable(bool isInteractable){return;}
+    bool IInteractable.CanInteract(){return true;}
+
+    bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
     {
-        if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
-            return false;
+        if (droppedObject.TryGetComponent<DiceBehaviour>(out var die))
+        {
+            if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
+                return false;
             
-        if (die.IsFresh)
-            return false;
-        
-        if (die.IsCocked)
-            return false;
+            if (die.IsFresh || die.IsCocked || die.Definition == null)
+                return false;
+            
+            return true;
+        }
+        // dropped item was not a die, so we dont want it
+        return false;
+    }
+    
+    bool IDropReceiver.ReceiveDrop(GameObject droppedObject)
+    {
+        droppedObject.TryGetComponent<DiceBehaviour>(out var die);
         
         IPlayRandomAudioClip.PlayRandomAudioClip(eatDieSounds, _audioSource, 1, 1, 1);
+        
         // On Destroy dice already remove themselves from the manager, so no need to do it here.
         Destroy(die.gameObject);
         

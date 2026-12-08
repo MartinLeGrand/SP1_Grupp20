@@ -42,7 +42,7 @@ public class DiceManager : MonoBehaviour
     }
 
     [SerializeField] private int diceLimit = 5;
-    public bool InteractionLocked => _rerolling || _allLocked;
+    public bool InteractionLocked => _rerolling || _allLocked || _returnsInFlight > 0;
     public int DiceLimit => diceLimit;
     public int DiceInPlay => _allDice.Count;
     public bool HasRoomForDie => _allDice.Count < diceLimit;
@@ -59,11 +59,13 @@ public class DiceManager : MonoBehaviour
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
+    private int _returnsInFlight;
     private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
     private List<DiceBehaviour> _allDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _cockedDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _heldDice = new List<DiceBehaviour>();
+    
 
     void Awake()
     {
@@ -91,6 +93,14 @@ public class DiceManager : MonoBehaviour
         _paperUI.SetDiceScore(new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice)));
         
         return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
+    }
+    
+    public void DetachDie(DiceBehaviour die)
+    {
+        _allDice.Remove(die);
+        _rolledDice.RemoveAll(s => s.die == die);
+        _heldDice.Remove(die);
+        RefreshRollState();
     }
 
     public void PickUpAllCockedDice()
@@ -158,17 +168,21 @@ public class DiceManager : MonoBehaviour
     
     public void ReturnAllDiceToBag()
     {
+        Vector3 target = _diceBag.ReturnTarget;
+
         foreach (DiceBehaviour die in new List<DiceBehaviour>(_allDice))
         {
-            if (die == null) continue;
+            if (die == null || die.State == DiceBehaviour.DieState.Returning) continue;
             if (die.Definition != null)
                 _diceBag.AddDie(die.Definition);
-            Destroy(die);
+
+            _returnsInFlight++;
+            die.PlayReturnToBag(false, target, () => _returnsInFlight--);
         }
 
-        // Destroy is deferred to end of frame, so clear state now
         _allDice.Clear();
         _rolledDice.Clear();
+        _heldDice.Clear();
         _cockedDice.Clear();
         _rerolling = false;
         RefreshRollState();

@@ -12,25 +12,121 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 477a6a259c04cdc4a9b5a5cdae251fb4, type: 3}
   m_Name: DealerDialogue
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  dialogueName: 
+  dialogueName: Dealer
   dialogueLines:
-  - test
-  - help?
-  - yippie
-  - me happy
-  - :(
-  - me sad
-  - test
-  - test2
-  - test3
-  - Got here, yippie
-  autoProgressLines: 01010101010100000000
-  endDialogueLines: 00000001000101010101
-  autoProgressDelay: 1
-  typingSpeed: 0.05
+  - 
+  - Oh?
+  - Where we are?
+  - ...
+  - "I\xB4m not sure, looks like a cellar of sorts."
+  - "I\xB4m afraid I do not have more information than you regarding our location."
+  - You...
+  - Focus on the game.
+  - "That\xB4s what matters."
+  - Who you are?
+  - "Don\xB4t ask me..."
+  - "I\xB4m not a great judge of character."
+  - And I have just barely met you...
+  - "Isn\xB4t that right?"
+  - You?
+  - You are here because of...
+  - What would you call it?
+  - Fate?
+  - Yes
+  - ...
+  - Fate is why you are here.
+  - Or destiny, or whatever name comforts you.
+  - ...
+  - Entertainment.
+  - ...
+  - Yours...
+  - Mine.
+  - "Don\xB4t you think we would go insane without it?"
+  - Without the game there would be just us.
+  - Me
+  - ...
+  - I "made" it.
+  - Though it already existed when we got here.
+  - Hmm...
+  - What is it he calls me...
+  - I am his...Saviour?
+  - Is that right?
+  - Just know that I thrive here.
+  - Unlike him...
+  - I do like it, this game.
+  - ...Entertainment.
+  - "You won\xB4t."
+  - ...
+  - Probably.
+  - What do you think?
+  - Is there a way out?
+  - What do you think?
+  - Is this it?
+  - This game, repeating over and over again?
+  - Afterlife?
+  - Real life?
+  - It does not matter.
+  - Keep playing.
+  - Have I not been clear?
+  - Entertainment.
+  - ...
+  - It was a task given to me.
+  - To him.
+  - Us.
+  - Forever
+  - ...
+  - You just got here.
+  - Same as me.
+  - Consider yourself...
+  - First.
+  - "Or last, I don\xB4t care."
+  - These questions are getting annoying.
+  - Stop.
+  - Would you?
+  - I have been here as long as you.
+  - There is nothing else.
+  - Only this.
+  - Focus.
+  - Win?
+  - What, the game?
+  - "You\xB4ve seen the gun haven\xB4t you?"
+  - In the briefcase?
+  - I must say, I assumed you were smarter than this.
+  - Stop pestering me.
+  - I think you can figure out the rest.
+  - I suppose they have.
+  - Most of them.
+  - If not all.
+  - Not yet.
+  - I am alive.
+  - Well...in a sense.
+  - You are here.
+  - This is it.
+  - "Their games won\xB4t affect you either way."
+  - "I\xB4m tired of lecturing you."
+  - You really should just focus.
+  - There is no one else.
+  autoProgressLines: 0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
+  endDialogueLines: 0000000000000000010000000001000000000000000100000000000001000000010000000000000001000000000100000000000001000000000001000000000000010000000000000100000000000001000000000000000000000001
+  autoProgressDelay: 2
+  typingSpeed: 0.035
   choices:
-  - dialogueIndex: 1
-    choices: []
-    nextDialogueIndexes: 
+  - dialogueIndex: 0
+    choices:
+    - Why am I here?
+    - Who am I?
+    - How long have you been here?
+    - How long have I been here?
+    - Am I dead?
+    - Who are you?
+    - Where are we?
+    - How do I get out of here?
+    - Who made the game?
+    - Why are you here?
+    - What happens if I win?
+    - Has anyone ever won before?
+    - What is the point of this game?
+    nextDialogueIndexes: 0e00000009000000420000003b0000002e0000002100000001000000290000001d00000035000000490000005000000016000000
+    skipChoiceIndex: 01010101010101010101010101
     randomChoice: 1
   getToDialogueType: 0
