@@ -14,25 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   dialogueName: Dealer
   dialogueLines:
-  - test
-  - help?
-  - yippie
-  - me happy
-  - :(
-  - me sad
-  - ok???
-  - Got here, yippie
-  autoProgressLines: 0101010101010101
-  endDialogueLines: 0000000100010101
+  - hello
+  - how are you?
+  - good that you are doign well
+  - happy for you
+  - oh no
+  - how are you?
+  autoProgressLines: 010101010101
+  endDialogueLines: 000000010001
   autoProgressDelay: 1
   typingSpeed: 0.05
   choices:
   - dialogueIndex: 1
     choices:
-    - maybe
-    - no
-    - yes
-    nextDialogueIndexes: 060000000400000002000000
-    skipChoiceIndex: 000000
-    randomChoice: 1
+    - good
+    - bad
+    - test2
+    - test
+    - est4
+    nextDialogueIndexes: 0200000004000000040000000400000004000000
+    skipChoiceIndex: 0001000001
+    randomChoice: 0
   getToDialogueType: 0
