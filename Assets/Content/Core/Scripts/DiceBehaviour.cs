@@ -113,6 +113,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private MouseInteractor _mouseInteractor;
     private PickupScript _pickupScript;
     private DiceManager _diceManager;
+    private DiceBag _diceBag;
     private CheatingManager _cheatingManager;
     private CameraManager _cameraManager;
     
@@ -160,6 +161,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _diceManager = FindFirstObjectByType<DiceManager>();
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
         _cameraManager  = FindFirstObjectByType<CameraManager>();
+        _diceBag = FindFirstObjectByType<DiceBag>();
         
         // Collision layers saved
         _defaultLayer = gameObject.layer;
@@ -444,13 +446,19 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     
     private bool TryDropOnReceiver()
     {
-        Vector3 origin = _mouseInteractor.transform.position + Vector3.up * 10f;
+        DropTargetReturn potentialDropTarget = _mouseInteractor.DropTargetValid(gameObject);
+        
+        // drop target is only willing if its the bag
+        if (potentialDropTarget.dropTargetWilling)
+            return potentialDropTarget.dropReceiver.ReceiveDrop(gameObject);
+        
+        // Vector3 origin = _mouseInteractor.transform.position + Vector3.up * 10f;
 
-        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, Mathf.Infinity, LayerMask.GetMask("DropReceiver"), QueryTriggerInteraction.Collide))
-        {
-            var receiver = hit.collider.GetComponentInParent<IDropReceiver>();
-            return receiver != null && receiver.OnDropReceived(this);
-        }
+        // if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, Mathf.Infinity, LayerMask.GetMask("DropReceiver"), QueryTriggerInteraction.Collide))
+        // {
+        //     var receiver = hit.collider.GetComponentInParent<IDropReceiver>();
+        //     return receiver != null && receiver.OnDropReceived(this);
+        // }
 
         return false;
     }

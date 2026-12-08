@@ -18,18 +18,31 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver
         _audioSource = GetComponent<AudioSource>();
     }
 
-    public bool OnDropReceived(DiceBehaviour die)
+    bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
     {
-        if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
-            return false;
+        if (gameObject.TryGetComponent<DiceBehaviour>(out var die))
+        {
+            if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
+                return false;
             
-        if (die.IsFresh)
-            return false;
-        
-        if (die.IsCocked)
-            return false;
+            if (die.IsFresh || die.Definition == null)
+                return false;
+            
+            if (die.IsCocked)
+                return false;
+            
+            return true;
+        }
+        // dropped item was not a die, so we dont want it
+        return false;
+    }
+    
+    bool IDropReceiver.ReceiveDrop(GameObject droppedObject)
+    {
+        gameObject.TryGetComponent<DiceBehaviour>(out var die);
         
         IPlayRandomAudioClip.PlayRandomAudioClip(eatDieSounds, _audioSource, 1, 1, 1);
+        
         // On Destroy dice already remove themselves from the manager, so no need to do it here.
         Destroy(die.gameObject);
         

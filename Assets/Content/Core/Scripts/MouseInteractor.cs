@@ -50,6 +50,7 @@ public class MouseInteractor : MonoBehaviour
         }
     }
     
+    
     public void OnLeftClick(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -98,6 +99,26 @@ public class MouseInteractor : MonoBehaviour
         }
     }
 
+    public DropTargetReturn DropTargetValid(GameObject droppedObject)
+    {
+        // tried dropping on an object that doesnt exist
+        if (currentInteractable == null)
+            return new DropTargetReturn(false, false, null);
+        
+        // if the object we are interacting with does exist, check if its a drop receiver 
+        if (currentInteractable.TryGetComponent<IDropReceiver>(out var dropReceiver))
+        {
+            // check if its a willing drop receiver
+            if (dropReceiver.WillingToReceiveDrop(droppedObject))
+                return new DropTargetReturn(true, true, dropReceiver);
+            
+            // if its not willing
+            return new DropTargetReturn(true, false, dropReceiver);
+        }
+        
+        return new DropTargetReturn(false, false, null);
+    }
+    
     private Vector3 GetMouseWorldPosition()
     {
         RaycastHit hit;
