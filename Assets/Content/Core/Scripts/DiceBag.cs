@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.XR;
 using Random = UnityEngine.Random;
 
@@ -20,12 +21,13 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     [SerializeField] private List<DieDefinition> dice;
     
+    [FormerlySerializedAs("_outline")]
     [Header("References")]
-    [SerializeField] private Outline _outline;
+    [SerializeField] private Outline outline;
     
     [Header("Audio")]
-    [SerializeField] AudioClip[] diceIntoBagSounds;
-    [SerializeField] AudioClip[] diceOutOfBagSounds;
+    [SerializeField] private AudioClip[] diceIntoBagSounds;
+    [SerializeField] private AudioClip[] diceOutOfBagSounds;
 
     // Other GameObjects in the scene
     private PickupScript _pickupScript;
@@ -41,11 +43,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     private AudioSource _audioSource;
     
     private int _tutorialDiceReceived = 0;
-    private float _timeSinceInteract = 0;
-    private bool _interacted = false;
-    private bool _checkForInteract = false;
+    private bool _holdingInteract = false;
 
-    private bool _isInteractable = false;
     
     public int DiceInBag => dice.Count;
 
@@ -66,23 +65,14 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _cameraManager = FindFirstObjectByType<CameraManager>();
     }
 
-    private void Update()
-    {
-        InteractCheck();
-    }
-
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
+            _holdingInteract = true;
+
+        if (context.canceled)
         {
-            _interacted = false;
-            _checkForInteract = true;
-            _timeSinceInteract = 0f;
-        }
-        else if (context.canceled)
-        {
-            _interacted = false;
-            _checkForInteract = false;
+            _holdingInteract = false;
             _pickupScript.DropAll();
         }
     }
@@ -96,9 +86,11 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
     {
-        _isInteractable = isInteractable;
-        if (_outline != null)
-            _outline.enabled = isInteractable;
+        if (outline != null)
+            outline.enabled = isInteractable;
+        
+        if (_holdingInteract && !isInteractable)
+            BagInteract();
     }
 
     bool IInteractable.CanInteract()
@@ -197,25 +189,6 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     {
         // This method was stolen from a comment on the Unity forums, it's stored in Assets/Content/Core/Tools/ListFunctions.cs
         dice.Shuffle();
-    }
-
-    private void InteractCheck()
-    {
-        if (_checkForInteract && !_interacted)
-        {
-            if (_isInteractable)
-            {
-                _timeSinceInteract += Time.deltaTime;
-                Debug.Log("Interact time" +  _timeSinceInteract.ToString("F2"));
-                if (_timeSinceInteract >= holdTimeToInteract)
-                {
-                    _interacted = true;
-                    BagInteract();
-                }
-            }
-            else if (!_isInteractable)
-                _timeSinceInteract -= Time.deltaTime;
-        }
     }
     
     private void BagInteract()
