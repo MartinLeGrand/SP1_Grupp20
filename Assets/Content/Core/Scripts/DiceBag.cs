@@ -48,6 +48,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     public int DiceInBag => dice.Count;
 
+    public Vector3 ReturnTarget => _diceSpawnPoint.transform.position;
     
     void Awake()
     {
@@ -102,14 +103,12 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     {
         if (gameObject.TryGetComponent<DiceBehaviour>(out var die))
         {
-            if (die.IsFresh || die.Definition == null)
-                return false;
-            if (die.IsCocked)
-                return false;
+            if (die.State == DiceBehaviour.DieState.Returning) return false;
+            if (die.IsFresh || die.Definition == null) return false;
+            if (die.IsCocked) return false;
             
             return true;
         }
-        // dropped item was not a die, so we dont want it
         return false;
     }
     
@@ -117,17 +116,12 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     {
         gameObject.TryGetComponent<DiceBehaviour>(out var die);
         
-        // if (die.IsFresh || die.Definition == null)
-        //     return false;
-        // if (die.IsCocked)
-        //     return false;
-        
-        // Cheating manager makes sure cheating is only possible in Game Phase, so this is safe
         _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);
-        AddDie(die.Definition);
-        Destroy(die.gameObject);
-
         
+        AddDie(die.Definition);
+        _diceManager.DetachDie(die);
+        die.PlayReturnToBag(true, ReturnTarget);
+
         if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
         {
             _tutorialDiceReceived++;
@@ -136,7 +130,6 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
                 _tutorialManager.LeaveTutorial();
             }
         }
-        
         
         return true;
     }
@@ -253,5 +246,10 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             if (i == 0)
                 HandleDrawResult(result);
         }
+    }
+
+    private void BagReturnAnimation(bool quick)
+    {
+        
     }
 }
