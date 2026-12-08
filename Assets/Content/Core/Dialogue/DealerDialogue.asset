@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 477a6a259c04cdc4a9b5a5cdae251fb4, type: 3}
   m_Name: DealerDialogue
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  dialogueName: 
+  dialogueName: Dealer
   dialogueLines:
   - test
   - help?
@@ -20,17 +20,19 @@ MonoBehaviour:
   - me happy
   - :(
   - me sad
-  - test
-  - test2
-  - test3
+  - ok???
   - Got here, yippie
-  autoProgressLines: 01010101010100000000
-  endDialogueLines: 00000001000101010101
+  autoProgressLines: 0101010101010101
+  endDialogueLines: 0000000100010101
   autoProgressDelay: 1
   typingSpeed: 0.05
   choices:
   - dialogueIndex: 1
-    choices: []
-    nextDialogueIndexes: 
+    choices:
+    - maybe
+    - no
+    - yes
+    nextDialogueIndexes: 060000000400000002000000
+    skipChoiceIndex: 000000
     randomChoice: 1
   getToDialogueType: 0
