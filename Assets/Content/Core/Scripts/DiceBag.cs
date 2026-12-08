@@ -106,14 +106,30 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
         return !_diceManager.InteractionLocked;
     }
-    
-    public bool OnDropReceived(DiceBehaviour die)
+
+    bool IDropReceiver.WillingToReceiveDrop(GameObject gameObject)
     {
-        if (die.IsFresh || die.Definition == null)
-            return false;
-        if (die.IsCocked)
-            return false;
+        if (gameObject.TryGetComponent<DiceBehaviour>(out var die))
+        {
+            if (die.IsFresh || die.Definition == null)
+                return false;
+            if (die.IsCocked)
+                return false;
+            
+            return true;
+        }
+        // dropped item was not a die, so we dont want it
+        return false;
+    }
+    
+    bool IDropReceiver.ReceiveDrop(GameObject gameObject)
+    {
+        gameObject.TryGetComponent<DiceBehaviour>(out var die);
         
+        // if (die.IsFresh || die.Definition == null)
+        //     return false;
+        // if (die.IsCocked)
+        //     return false;
         
         // Cheating manager makes sure cheating is only possible in Game Phase, so this is safe
         _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);

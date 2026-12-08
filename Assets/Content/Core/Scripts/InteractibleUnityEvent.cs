@@ -43,7 +43,8 @@ public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 
     bool IInteractable.CanInteract()
     {
-        if (_cameraManager.LookDirection == lookDirectionToInteract);
-        return true;
+        if (_cameraManager.LookDirection == lookDirectionToInteract)
+            return true;
+        return false;
     }
 }
