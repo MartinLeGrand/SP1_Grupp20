@@ -76,14 +76,13 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
             _pickupScript.DropAll();
         }
     }
-
+    
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
         if (context.performed && _pickupScript.IsHolding)
             HandleDrawResult(DrawDieFromBag(false));
     }
-
-
+    
     void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
     {
         if (outline != null)

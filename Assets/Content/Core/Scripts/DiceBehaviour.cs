@@ -75,6 +75,11 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     [SerializeField] private Color interactOutlineColor = Color.deepSkyBlue;
     [SerializeField] private Color errorOutlineColor = Color.darkRed;
 
+    [Header("Dice Return Animation Curves")]
+    [SerializeField] private AnimationCurve xzPositionCurve;
+    [SerializeField] private AnimationCurve yPositionCurve;
+    [SerializeField] private AnimationCurve scaleCurve;
+    
     [Header("Audio")]
     [SerializeField] private AudioClip[] collisionAudioDieOnDie;
     [SerializeField] private AudioClip[] collisionAudioDieOnTable;
