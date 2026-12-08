@@ -158,12 +158,13 @@ public class DiceManager : MonoBehaviour
     
     public void ReturnAllDiceToBag()
     {
+        Debug.Log("Return all dice");
         foreach (DiceBehaviour die in new List<DiceBehaviour>(_allDice))
         {
             if (die == null) continue;
             if (die.Definition != null)
                 _diceBag.AddDie(die.Definition);
-            Destroy(die);
+            Destroy(die.gameObject);
         }
 
         // Destroy is deferred to end of frame, so clear state now
