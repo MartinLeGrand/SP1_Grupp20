@@ -3631,17 +3631,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ababdda231340c340966a3ce8cd6ce46, type: 3}
---- !u!114 &1557817983 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3534279942661939313, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
-  m_PrefabInstance: {fileID: 1466917116}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1560795369
 GameObject:
   m_ObjectHideFlags: 0
@@ -3779,17 +3768,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1560795369}
   m_CullTransparentMesh: 1
---- !u!114 &1702270060 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 723881687092594254, guid: c4af00cfb97ef4102b20582e6a9bc8e1, type: 3}
-  m_PrefabInstance: {fileID: 1466917116}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1761223236
 GameObject:
   m_ObjectHideFlags: 0
@@ -4023,6 +4001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15021902c943a7146b66e45c640fc673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundManager
+  ButtonPanel: {fileID: 0}
 --- !u!1 &1935597360
 GameObject:
   m_ObjectHideFlags: 0
@@ -4554,8 +4533,24 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3885282641063597412, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6199435287829667920, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6704032880665034793, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6704032880665034793, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6704032880665034793, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
+      propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7674532718665166804, guid: 0b44b042ee7377d41a0ed4b61b44cb00, type: 3}
@@ -5251,11 +5246,11 @@ PrefabInstance:
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: targetText
       value: 
-      objectReference: {fileID: 1702270060}
+      objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: diceTotalText
       value: 
-      objectReference: {fileID: 1557817983}
+      objectReference: {fileID: 0}
     - target: {fileID: 8505882226835676509, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: m_Name
       value: TargetManager
