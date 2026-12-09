@@ -20,7 +20,9 @@ public class RevolverSystem : MonoBehaviour
     public UnityEvent OnShot;
     
     private PaperUI _paperUI;
-
+    private bool _gotShot;
+    public bool GotShot => _gotShot;
+    
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
@@ -60,11 +62,13 @@ public class RevolverSystem : MonoBehaviour
         {
             OnShot.Invoke();
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
+            _gotShot = true;
             return true;
         }
         
         OnBlank.Invoke();
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
+        _gotShot = false;
         return false;
     }
 }

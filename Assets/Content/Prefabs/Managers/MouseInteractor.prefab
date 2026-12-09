@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 3934801111181387871}
   - component: {fileID: 9170525115897387488}
   - component: {fileID: 3463685147919278183}
+  - component: {fileID: 822325219737779373}
   m_Layer: 0
   m_Name: MouseInteractor
   m_TagString: Untagged
@@ -408,6 +409,24 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!1818360608 &822325219737779373
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6264822493319544909}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 0
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 0
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources: []
 --- !u!1 &7145495281737407837
 GameObject:
   m_ObjectHideFlags: 0

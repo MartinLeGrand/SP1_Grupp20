@@ -5,6 +5,8 @@ using UnityEngine.Rendering;
 
 public class RoundManager : MonoBehaviour
 {
+    public static RoundManager Instance;
+    
     public enum RoundPhase
     {
         Cheated,
@@ -21,6 +23,7 @@ public class RoundManager : MonoBehaviour
     private RevolverSystem  _revolverSystem;
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
+    private CameraManager _cameraManager;
     private DiceManager.RollResult _result;
     public GameObject ButtonPanel;
 
@@ -28,11 +31,14 @@ public class RoundManager : MonoBehaviour
     public RoundPhase Phase => _roundPhase;
     
     void Awake()
-    {
+    {   
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         _targetManager = FindFirstObjectByType<TargetManager>();
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
+        _cameraManager = FindFirstObjectByType<CameraManager>();
     }
     
     // allows other scripts to set the state of the round
@@ -45,6 +51,17 @@ public class RoundManager : MonoBehaviour
             return;
         }
         SetRoundPhase(phase);
+    }
+    
+    public void SetGamePhase(int state)
+    {
+        switch (state)
+        {
+            case 0:
+                SetPhase(RoundPhase.Game);
+                break;
+        }
+        
     }
     
     private void SetRoundPhase(RoundPhase roundPhase)
@@ -93,6 +110,8 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
                 _diceManager.SetAllLocked(true); 
+                _cameraManager.SetLookDirection(CameraManager.ELookDirection.Up);
+                AnimationManager.Instance.SetTriggerAnimationState("Cheated");
                 // disable other interactions?
                 // small dialogue?
                 break;
@@ -102,6 +121,7 @@ public class RoundManager : MonoBehaviour
     private void Unload()
     {
         ButtonPanel.SetActive(false);
+        AnimationManager.Instance.SetTriggerAnimationState("Game");
     }
 
     private void Load()

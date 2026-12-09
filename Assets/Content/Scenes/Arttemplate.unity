@@ -1552,7 +1552,7 @@ Transform:
   m_GameObject: {fileID: 902927460}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2648271, y: -0, z: -0, w: 0.9642959}
-  m_LocalPosition: {x: 0, y: 2.94, z: 2.17}
+  m_LocalPosition: {x: 0, y: 1.746, z: 1.331}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2751,8 +2751,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249139179}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6427876, y: 0, z: 0, w: 0.7660445}
-  m_LocalPosition: {x: 0, y: 4, z: -1}
+  m_LocalRotation: {x: 0.06975647, y: 0, z: 0, w: 0.9975641}
+  m_LocalPosition: {x: 0, y: 1.2, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2875,7 +2875,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 30
+  field of view: 40
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -3728,7 +3728,7 @@ PrefabInstance:
     - target: {fileID: 3689142698002360153, guid: ce3a87f3e55f16d4ba1f597d319b2ae7, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: e3fb95f4338c9de478393fd7dc089d0c, type: 2}
+      objectReference: {fileID: 2100000, guid: 6db4d2bcca60238479ef1c5e576f825e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
