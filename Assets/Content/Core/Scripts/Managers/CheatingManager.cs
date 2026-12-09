@@ -105,8 +105,10 @@ public class CheatingManager : MonoBehaviour
  
         CheatEvent cheat = new CheatEvent(_pendingTypes, _pendingDiceCount);
         ClearPending();
- 
-        StartCoroutine(ResolveCheat(cheat));
+        
+        _roundManager.SetPhase(RoundManager.RoundPhase.Cheated);
+        
+        // StartCoroutine(ResolveCheat(cheat));
     }
  
     private void ClearPending()
@@ -114,7 +116,7 @@ public class CheatingManager : MonoBehaviour
         _pendingTypes = CheatType.None;
         _pendingDiceCount = 0;
     }
- 
+    
     private IEnumerator ResolveCheat(CheatEvent cheat)
     {
         _resolving = true;

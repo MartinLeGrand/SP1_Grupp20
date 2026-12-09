@@ -5,6 +5,8 @@ using UnityEngine.Rendering;
 
 public class RoundManager : MonoBehaviour
 {
+    public static RoundManager Instance;
+    
     public enum RoundPhase
     {
         Cheated,
@@ -28,7 +30,9 @@ public class RoundManager : MonoBehaviour
     public RoundPhase Phase => _roundPhase;
     
     void Awake()
-    {
+    {   
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         _targetManager = FindFirstObjectByType<TargetManager>();
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
         _diceManager = FindFirstObjectByType<DiceManager>();
@@ -45,6 +49,17 @@ public class RoundManager : MonoBehaviour
             return;
         }
         SetRoundPhase(phase);
+    }
+    
+    public void SetGamePhase(int state)
+    {
+        switch (state)
+        {
+            case 0:
+                SetPhase(RoundPhase.Game);
+                break;
+        }
+        
     }
     
     private void SetRoundPhase(RoundPhase roundPhase)
@@ -93,6 +108,7 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
                 _diceManager.SetAllLocked(true); 
+                AnimationManager.Instance.SetTriggerAnimationState("Cheated");
                 // disable other interactions?
                 // small dialogue?
                 break;
