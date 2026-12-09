@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class PickupScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PickupScript : MonoBehaviour
     public bool IsHeld(GameObject obj) => heldObjects.Contains(obj);
     
     private GameObject _holdTarget;
+
     
     [SerializeField] private float lerpSpeed = 12f;
     [SerializeField] private float maxSpeed = 20f;
@@ -44,7 +46,7 @@ public class PickupScript : MonoBehaviour
             holdTarget.OnDrop();
         }
     }
-
+    
     public void DropAll()
     {
         // Iterate backwards so we can safely modify the list

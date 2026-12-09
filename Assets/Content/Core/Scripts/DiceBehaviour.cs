@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
@@ -35,7 +36,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         Rolling,
         Settled,
         NeedsReroll,
-        Locked
+        Locked,
+        Returning
     }
 
     public enum OutlineSetting
@@ -74,8 +76,16 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     [SerializeField] private Color interactOutlineColor = Color.deepSkyBlue;
     [SerializeField] private Color errorOutlineColor = Color.darkRed;
-
-    [Header("Dice Return Animation Curves")]
+    
+    [Header("Bag Return Animation")]
+    [SerializeField] private float quickReturnDuration = 0.15f;
+    [SerializeField] private float longReturnDuration = 0.6f;
+    [Tooltip("How far below the bag's spawn point the quick animation ends.")]
+    [SerializeField] private float quickReturnDepth = 0.1f;
+    [Tooltip("Final scale as a multiplier of the starting scale.")]
+    [SerializeField] private float returnEndScale = 0.2f;
+    
+    [Header("Bag Return Animation Curves")]
     [SerializeField] private AnimationCurve xzPositionCurve;
     [SerializeField] private AnimationCurve yPositionCurve;
     [SerializeField] private AnimationCurve scaleCurve;
@@ -125,6 +135,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     // Other components on the dice
     private Outline _outline;
     private Rigidbody _rb;
+    private BoxCollider _boxCollider;
     private AudioSource _audioSource;
     
     // Private variables
@@ -158,6 +169,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _rb = GetComponent<Rigidbody>();
         _audioSource = GetComponent<AudioSource>();
         _outline = GetComponent<Outline>();
+        _boxCollider = GetComponent<BoxCollider>();
 
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -367,6 +379,79 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 break;
         }
     }
+    
+    // Doesn't touch DiceManager or the bag; the caller does that, so it can batch the updates.
+    public void PlayReturnToBag(bool quick, Vector3 bagTarget, Action onFinished = null)
+    {
+        if (_dieState == DieState.Returning) return;
+
+        _countsAsReroll = false;
+        SetDieState(DieState.Returning);
+
+        // zero velocities BEFORE going kinematic (Unity warns otherwise)
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+        _rb.isKinematic = true;
+
+        // Nothing can hit, raycast or knock into it anymore
+        _boxCollider.enabled = false;
+
+        StartCoroutine(quick
+            ? ReturnQuickRoutine(bagTarget, onFinished)
+            : ReturnLongRoutine(bagTarget, onFinished));
+    }
+
+    private IEnumerator ReturnQuickRoutine(Vector3 bagTarget, Action onFinished)
+    {
+        Vector3 startPos = transform.position;
+        Vector3 endPos = bagTarget + Vector3.down * quickReturnDepth;
+        Vector3 startScale = transform.localScale;
+        Vector3 endScale = startScale * returnEndScale;
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(quickReturnDuration, 0.01f))
+        {
+            float e = Mathf.SmoothStep(0f, 1f, t);
+            transform.position = Vector3.Lerp(startPos, endPos, e);
+            transform.localScale = Vector3.Lerp(startScale, endScale, e);
+            yield return null;
+        }
+
+        FinishReturn(onFinished);
+    }
+
+    private IEnumerator ReturnLongRoutine(Vector3 bagTarget, Action onFinished)
+    {
+        Vector3 startPos = transform.position;
+        Vector3 startScale = transform.localScale;
+        Vector3 endScale = startScale * returnEndScale;
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(longReturnDuration, 0.01f))
+        {
+            float xz = EvalCurve(xzPositionCurve, t);
+            float y  = EvalCurve(yPositionCurve, t);
+
+            // Unclamped so animation curves can overshoot
+            transform.position = new Vector3(
+                Mathf.LerpUnclamped(startPos.x, bagTarget.x, xz),
+                Mathf.LerpUnclamped(startPos.y, bagTarget.y, y),
+                Mathf.LerpUnclamped(startPos.z, bagTarget.z, xz));
+            transform.localScale = Vector3.LerpUnclamped(startScale, endScale, EvalCurve(scaleCurve, t));
+            Debug.Log(transform.localScale);
+            yield return null;
+        }
+
+        FinishReturn(onFinished);
+    }
+
+    // Curves are treated as 0 -> 1 progress over normalized time. Falls back to linear if unset.
+    private static float EvalCurve(AnimationCurve curve, float t)
+        => curve == null || curve.length == 0 ? t : curve.Evaluate(t);
+
+    private void FinishReturn(Action onFinished)
+    {
+        onFinished?.Invoke();
+        Destroy(gameObject);
+    }
 
     // sätt alltid _dieState igenom den här funktionen, aldrig direkt
     private void SetDieState(DieState state)
@@ -414,6 +499,10 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 
                 _diceManager.AddRolledDie(this, false, _topFaceValue);
                 
+                break;
+            case DieState.Returning:
+                IsCocked = false;
+                SetOutline(OutlineSetting.None);
                 break;
         }
     }

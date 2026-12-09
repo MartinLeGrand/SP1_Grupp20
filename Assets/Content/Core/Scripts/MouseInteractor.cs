@@ -19,6 +19,11 @@ public class MouseInteractor : MonoBehaviour
     private IInteractable _currentInteractableComponent;
     
     private Vector3 _mouseWorldPosition;
+    
+    private readonly List<GameObject> _interactionSuspenders = new List<GameObject>();
+    public bool IsInteractionSuspended => _interactionSuspenders.Count > 0;
+
+    private bool _freezeHeight;
 
     void Awake()
     {
@@ -50,14 +55,13 @@ public class MouseInteractor : MonoBehaviour
         }
     }
     
-    
     public void OnLeftClick(InputAction.CallbackContext context)
     {
         if (context.started)
         {
             _activeLeftInteractable = null;
 
-            if (currentInteractable != null &&
+            if (!IsInteractionSuspended && currentInteractable != null &&
                 currentInteractable.TryGetComponent<IInteractable>(out var interactable))
             {
                 _activeLeftInteractable = interactable;
@@ -81,7 +85,7 @@ public class MouseInteractor : MonoBehaviour
         {
             _activeRightInteractable = null;
 
-            if (currentInteractable != null &&
+            if (!IsInteractionSuspended && currentInteractable != null &&
                 currentInteractable.TryGetComponent<IInteractable>(out var interactable))
             {
                 _activeRightInteractable = interactable;
@@ -99,10 +103,25 @@ public class MouseInteractor : MonoBehaviour
         }
     }
 
+    public void SuspendInteraction(GameObject owner)
+    {
+        _interactionSuspenders.Add(owner);
+    }
+
+    public void ResumeInteraction(GameObject owner)
+    {
+        _interactionSuspenders.Remove(owner);
+    }
+
+    public void FreezeHoldTargetHeight(bool freeze)
+    {
+        _freezeHeight = freeze;
+    }
+
     public DropTargetReturn DropTargetValid(GameObject droppedObject)
     {
         // tried dropping on an object that doesnt exist
-        if (currentInteractable == null)
+        if (IsInteractionSuspended || currentInteractable == null)
             return new DropTargetReturn(false, false, null);
         
         // if the object we are interacting with does exist, check if its a drop receiver 
@@ -133,13 +152,17 @@ public class MouseInteractor : MonoBehaviour
     
     private void SetInteractionSpherePosition()
     {
-        //gameObject.transform.position = GetMouseWorldPosition(); 
-        _rigidbody.MovePosition(GetMouseWorldPosition());
+        Vector3 mouseWorldPosition = GetMouseWorldPosition();
+        
+        if (_freezeHeight)
+            mouseWorldPosition.y = 0;
+        
+        _rigidbody.MovePosition(mouseWorldPosition);
     }
 
     private void ApplyClosestCandidate()
     {
-        GameObject newCandidate = GetClosestInteractibleCandidate();
+        GameObject newCandidate = IsInteractionSuspended ? null : GetClosestInteractibleCandidate();
 
         // Nothing changed
         if (newCandidate == currentInteractable)
