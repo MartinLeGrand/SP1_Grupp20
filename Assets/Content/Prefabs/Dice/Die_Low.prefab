@@ -36,6 +36,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4acca519809cffb42a726277896ec01f, type: 2}
+    - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: tooltipText
+      value: 'This is a low six sided die.
+
+
+        It has the numbers 1, 2, and
+        3.'
+      objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

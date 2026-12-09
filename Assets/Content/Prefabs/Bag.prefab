@@ -394,6 +394,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9023489978842541616}
+  - component: {fileID: 1226213058700994181}
   - component: {fileID: 1689379306318713949}
   - component: {fileID: 8909133293285512679}
   - component: {fileID: 8506349675478628969}
@@ -422,6 +423,26 @@ Transform:
   - {fileID: 6671171655462434503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1226213058700994181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207035089365905444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
+  tooltipText: 'This is the bag you will take dice from.
+
+
+    You must have 5 dice
+    on the table to submit.
+
+    This is unless you have dice upgrades, or own less
+    than 5 dice.'
 --- !u!114 &1689379306318713949
 MonoBehaviour:
   m_ObjectHideFlags: 0
