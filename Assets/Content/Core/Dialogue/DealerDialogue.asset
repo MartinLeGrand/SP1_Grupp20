@@ -108,25 +108,25 @@ MonoBehaviour:
   - There is no one else.
   autoProgressLines: 0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
   endDialogueLines: 0000000000000000010000000001000000000000000100000000000001000000010000000000000001000000000100000000000001000000000001000000000000010000000000000100000000000001000000000000000000000001
-  autoProgressDelay: 2
+  autoProgressDelay: 1.75
   typingSpeed: 0.035
   choices:
   - dialogueIndex: 0
     choices:
     - Why am I here?
-    - Who am I?
     - How long have you been here?
     - How long have I been here?
-    - Am I dead?
-    - Who are you?
     - Where are we?
     - How do I get out of here?
     - Who made the game?
     - Why are you here?
-    - What happens if I win?
     - Has anyone ever won before?
+    - Who am I?
+    - Am I dead?
+    - Who are you?
+    - What happens if I win?
     - What is the point of this game?
-    nextDialogueIndexes: 0e00000009000000420000003b0000002e0000002100000001000000290000001d00000035000000490000005000000016000000
-    skipChoiceIndex: 01010101010101010101010101
+    nextDialogueIndexes: 0e000000420000003b00000001000000290000001d0000003500000050000000090000002e000000210000004900000016000000
+    skipChoiceIndex: 00000000000000000100000100
     randomChoice: 1
   getToDialogueType: 0
