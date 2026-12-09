@@ -17,6 +17,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private PickupScript _pickupScript;
     private MouseInteractor _mouseInteractor;
     private CameraManager _cameraManager;
+    
+    [SerializeField] private RadialProgress magnifyingGlassRadialProgress;
 
     private bool _returningToDock = false;
 
@@ -40,6 +42,12 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     {
         if (_mouseInteractor != null)
             _mouseInteractor.ResumeInteraction(gameObject);
+    }
+
+    private void Update()
+    {
+        float progress = Time.time % 1f; // or Mathf.Repeat(Time.time, 1f)
+        magnifyingGlassRadialProgress.SetRadialFill(progress);
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)

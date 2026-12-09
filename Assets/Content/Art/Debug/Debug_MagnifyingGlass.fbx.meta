@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e4802386b76d8934cb96e3869ec7986d
+guid: 93b57da0798ed5e44854769adca11198
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Lens
-    second: {fileID: 2100000, guid: e9ed71a9be295f345981b96f400af4fe, type: 2}
+      name: Frame
+    second: {fileID: 2100000, guid: 06afdbdde4736ae438c0c9f617646ec5, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
