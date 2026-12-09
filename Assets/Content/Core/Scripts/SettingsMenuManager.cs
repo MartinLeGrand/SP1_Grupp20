@@ -10,21 +10,22 @@ public class SettingsMenuManager : MonoBehaviour
     public TMP_Dropdown ResDropDown;
     public Toggle FullScreenToggle;
 
-    private Resolution[] AllResolution;
-    private bool IsFullScreen;
-    private int SelectedResolution;
+    private Resolution[] allResolution;
+    private bool isFullScreen;
+    private int selectedResolution;
 
     private void Start()
     {
-        IsFullScreen = true;
-        AllResolution = Screen.resolutions;
+        isFullScreen = true;
+        allResolution = Screen.resolutions;
 
         List<string> resolutionStringList = new List<string>();
-        foreach (Resolution res in AllResolution)
+        // puts all the resolutions the monitor supports into a list
+        foreach (Resolution res in allResolution)
         {
             resolutionStringList.Add(res.ToString());
         }
-        
+        // puts all the options in the dropdown menu
         ResDropDown.AddOptions(resolutionStringList);
         
     }
