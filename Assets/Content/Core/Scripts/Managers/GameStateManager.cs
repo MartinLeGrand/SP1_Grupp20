@@ -89,7 +89,7 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Shop);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
-                AnimationManager.Instance.SetBoolAnimationState("Shop", true);
+                AnimationManager.Instance.SetTriggerAnimationState("Shop");
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:

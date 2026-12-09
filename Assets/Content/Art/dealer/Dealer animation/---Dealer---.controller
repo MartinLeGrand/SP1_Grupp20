@@ -543,7 +543,7 @@ AnimatorStateMachine:
     m_Position: {x: 480, y: -140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4707865328113382941}
-    m_Position: {x: 200, y: -70, z: 0}
+    m_Position: {x: 230, y: -90, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 3112233410845598733}
     m_Position: {x: 120, y: -320, z: 0}
@@ -1182,7 +1182,7 @@ AnimatorStateTransition:
   serializedVersion: 3
   m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 0.8235294
+  m_ExitTime: 1
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
