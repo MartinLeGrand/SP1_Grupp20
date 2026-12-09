@@ -46,8 +46,7 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
     private void Update()
     {
-        float progress = Time.time % 1f; // or Mathf.Repeat(Time.time, 1f)
-        magnifyingGlassRadialProgress.SetRadialFill(progress);
+        
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)

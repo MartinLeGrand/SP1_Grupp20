@@ -23,6 +23,7 @@ public class RoundManager : MonoBehaviour
     private RevolverSystem  _revolverSystem;
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
+    private CameraManager _cameraManager;
     private DiceManager.RollResult _result;
     public GameObject ButtonPanel;
 
@@ -37,6 +38,7 @@ public class RoundManager : MonoBehaviour
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
+        _cameraManager = FindFirstObjectByType<CameraManager>();
     }
     
     // allows other scripts to set the state of the round
@@ -108,6 +110,7 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
                 _diceManager.SetAllLocked(true); 
+                _cameraManager.SetLookDirection(CameraManager.ELookDirection.Up);
                 AnimationManager.Instance.SetTriggerAnimationState("Cheated");
                 // disable other interactions?
                 // small dialogue?

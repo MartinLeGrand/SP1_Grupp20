@@ -141,7 +141,7 @@ public class CheatingManager : MonoBehaviour
         
         // Shoots, then adds a bullet. This should be moved to the animations and seperated so
         // the audio works correctly.
-        bool shot = _revolverSystem.Shoot();
+        bool shot = _revolverSystem.GotShot;
         
         // Here is where we can react to the shot either firing or not firing, perchance by loading back into the main
         // menu for example.

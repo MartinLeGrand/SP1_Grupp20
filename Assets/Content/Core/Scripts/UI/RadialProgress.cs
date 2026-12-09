@@ -9,6 +9,7 @@ public class RadialProgress : MonoBehaviour
     private void Awake()
     {
         radialImage = GetComponent<UnityEngine.UI.Image>();
+        SetRadialFill(0);
     }
 
     public void SetRadialFill(float fill)

@@ -60,7 +60,7 @@ public class CameraManager : MonoBehaviour
                 : ELookDirection.Up);
     }
     
-    private void SetLookDirection(ELookDirection direction)
+    public void SetLookDirection(ELookDirection direction)
     {
         if (_lookDirection == direction)
             return;
