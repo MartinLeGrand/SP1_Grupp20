@@ -11,6 +11,14 @@ public class CameraManager : MonoBehaviour
         Up,
         Down
     }
+    
+    [Flags]
+    public enum BlockCameraMovement
+    {
+        None = 0,
+        DiceManager = 1,
+        Dealer = 2
+    }
 
     [SerializeField] private CinemachineBrain cinemachineBrain;
     [SerializeField] private CinemachineCamera _cameraTable;
@@ -21,13 +29,23 @@ public class CameraManager : MonoBehaviour
     [SerializeField] private int inactivePriority = 0;
     
     private DiceManager _diceManager;
+    
+    private BlockCameraMovement _lookBlockReasons;
 
     private ELookDirection _lookDirection = ELookDirection.Up;
     public ELookDirection LookDirection => _lookDirection;
 
-    private void Update()
+    public void ReportCamSwitchBlock(BlockCameraMovement reason)
     {
-        //Debug.Log("LookDirection: " + LookDirection);
+        if (reason == BlockCameraMovement.None) return;
+        
+        _lookBlockReasons |= reason;
+    }
+
+    public void ReportCamSwitchUnblock(BlockCameraMovement reason)
+    {
+        if (reason == BlockCameraMovement.None) return;
+        _lookBlockReasons &= ~reason;
     }
 
     private void Awake()
@@ -62,12 +80,11 @@ public class CameraManager : MonoBehaviour
     
     public void SetLookDirection(ELookDirection direction)
     {
+        if (_lookBlockReasons != BlockCameraMovement.None) return;
+        
         if (_lookDirection == direction)
             return;
 
-        if (_diceManager.State != DiceManager.RollState.Finished)
-            return;
-        
         _lookDirection = direction;
         ApplyLookDirection(direction);
     }
