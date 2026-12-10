@@ -15,4 +15,9 @@ public class RevovlerHandler : MonoBehaviour
     {
         _revovlerSystem.Shoot();
     }
+
+    public void Load()
+    {
+        _revovlerSystem.LoadRevolver();
+    }
 }
