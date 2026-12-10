@@ -72,4 +72,7 @@ public class RevolverSystem : MonoBehaviour
         _gotShot = false;
         return false;
     }
+    
+    // Shoot without return for debug ui
+    public void DEBUGSHOOT() => Shoot();
 }

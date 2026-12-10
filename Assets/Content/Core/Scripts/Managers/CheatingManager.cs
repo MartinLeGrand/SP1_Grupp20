@@ -70,7 +70,10 @@ public class CheatingManager : MonoBehaviour
 
         _cheatAnimReturn = FindFirstObjectByType<DealerCheatAnimReturn>();
     }
- 
+
+    public void DEBUGCHEATREROLL() => ReportCheat(CheatType.Reroll);
+    public void DEBUGCHEATBAG() => ReportCheat(CheatType.ReturnedToBag);
+    
     /// <summary>
     /// Call once per die that was cheated with. Any number of calls within the same frame
     /// (e.g. DropAll with several dice) count as a single instance of cheating.
