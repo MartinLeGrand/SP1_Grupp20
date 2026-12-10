@@ -341,7 +341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2934362460297353229, guid: 6eec6ca0c9adcb4418404fdf48177192, type: 3}
       propertyPath: m_text
-      value: Try Again
+      value: Return To Main Menu
       objectReference: {fileID: 0}
     - target: {fileID: 7926943093417890019, guid: 6eec6ca0c9adcb4418404fdf48177192, type: 3}
       propertyPath: m_Name

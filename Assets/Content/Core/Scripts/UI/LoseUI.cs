@@ -23,7 +23,8 @@ public class LoseUI : MonoBehaviour
 
     private IEnumerator FadeIn()
     {
-        WaitForSeconds wait = new WaitForSeconds(showButtonsWaitTime);
+        yield return new WaitForSeconds(showButtonsWaitTime);
+        
         for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(buttonsFadeInTime, 0.01f))
         {
             _canvasGroup.alpha = t;

@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GameStateManager : MonoBehaviour
 {
@@ -22,7 +23,7 @@ public class GameStateManager : MonoBehaviour
     private TutorialManager _tutorialManager;
     
     private PaperUI _paperUI;
-    private LoseUI _loseUI;
+    [SerializeField] private LoseUI loseUI;
     
     private GamePhase _gamePhase = GamePhase.None;
     
@@ -37,7 +38,6 @@ public class GameStateManager : MonoBehaviour
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
         
         _paperUI = FindFirstObjectByType<PaperUI>();
-        _loseUI = FindFirstObjectByType<LoseUI>();
     }
 
     private void Start()
@@ -120,7 +120,7 @@ public class GameStateManager : MonoBehaviour
             case GamePhase.Lose:
                 _musicManager.SetState(MusicManager.MusicState.None);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
-                _loseUI.gameObject.SetActive(true);
+                loseUI.gameObject.SetActive(true);
                 break;
         }
     }
