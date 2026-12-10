@@ -6,6 +6,8 @@ using Unity.VisualScripting;
 
 public class CameraManager : MonoBehaviour
 {
+    public static CameraManager Instance;
+    
     public enum ELookDirection
     {
         Up,
@@ -50,6 +52,8 @@ public class CameraManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         _diceManager = FindFirstObjectByType<DiceManager>();
     }
 

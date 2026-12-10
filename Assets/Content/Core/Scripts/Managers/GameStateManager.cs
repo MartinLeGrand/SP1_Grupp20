@@ -2,9 +2,12 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.Events;
 
 public class GameStateManager : MonoBehaviour
 {
+    public static GameStateManager Instance;
+    
     public enum GamePhase
     {
         None,
@@ -21,6 +24,8 @@ public class GameStateManager : MonoBehaviour
     private ShopManager _shopManager;
     private MusicManager _musicManager;
     private TutorialManager _tutorialManager;
+
+    public UnityEvent StartDialogue;
     
     private PaperUI _paperUI;
     [SerializeField] private LoseUI loseUI;
@@ -31,7 +36,10 @@ public class GameStateManager : MonoBehaviour
     public GamePhase Phase => _gamePhase;
 
     void Awake()
-    {
+    {   
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
+        
         _roundManager = FindFirstObjectByType<RoundManager>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
@@ -85,6 +93,7 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
+                AnimationManager.Instance.SetTriggerAnimationState("Game");
                 break;
             case GamePhase.Tutorial:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
@@ -101,10 +110,13 @@ public class GameStateManager : MonoBehaviour
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
+                AnimationManager.Instance.SetTriggerAnimationState("Dialog");
                 _musicManager.SetState(MusicManager.MusicState.Dialogue);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                StartDialogue.Invoke();
                 break;
             case GamePhase.Menu:
                 _musicManager.SetState(MusicManager.MusicState.Menu);

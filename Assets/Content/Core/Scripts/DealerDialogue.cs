@@ -247,6 +247,9 @@ public class DealerDialogue : MonoBehaviour
         _dialogueUI.ClearChoices();
         _dialogueUI.SetDialogueText("");
         _dialogueUI.ShowDialogue(false);
+        // NEEDS TO GET REMOVED ASAP, JUST A QUICK FIX TO MAKE IT WORK
+        GameStateManager.Instance.SetPhase(GameStateManager.GamePhase.Game);
+        AnimationManager.Instance.SetTriggerAnimationState("Dialog");
     }
     
 }
