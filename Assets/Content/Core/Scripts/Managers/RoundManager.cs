@@ -120,7 +120,7 @@ public class RoundManager : MonoBehaviour
     private void Unload()
     {
         ButtonPanel.SetActive(false);
-        AnimationManager.Instance.SetTriggerAnimationState("Game");
+        // AnimationManager.Instance.SetTriggerAnimationState("Game"); // dont know what it does so its disabled for now
     }
 
     private void Load()

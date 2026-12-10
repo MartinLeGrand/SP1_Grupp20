@@ -148,6 +148,8 @@ public class CheatingManager : MonoBehaviour
         // Shoots, then adds a bullet. This should be moved to the animations and seperated so
         // the audio works correctly.
         bool shot = _revolverSystem.GotShot;
+        AnimationManager.Instance.SetBoolAnimationState("SecondTime", true);
+        AnimationManager.Instance.SetBoolAnimationState("Cheated", false);
         
         // Here is where we can react to the shot either firing or not firing, perchance by loading back into the main
         // menu for example.
