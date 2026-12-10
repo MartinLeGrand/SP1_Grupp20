@@ -45,6 +45,7 @@ public class CheatingManager : MonoBehaviour
     private RoundManager _roundManager;
     private RevolverSystem _revolverSystem;
     private DiceManager _diceManager;
+    private DealerCheatAnimReturn _cheatAnimReturn;
  
     private CheatType _pendingTypes = CheatType.None;
     private int _pendingDiceCount;
@@ -66,6 +67,8 @@ public class CheatingManager : MonoBehaviour
         _roundManager = FindFirstObjectByType<RoundManager>();
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
         _diceManager = FindFirstObjectByType<DiceManager>();
+
+        _cheatAnimReturn = FindFirstObjectByType<DealerCheatAnimReturn>();
     }
  
     /// <summary>
@@ -137,7 +140,7 @@ public class CheatingManager : MonoBehaviour
  
         // Code starts another Coroutine, the code after this only starts when this coroutine is finished.
         // The coroutine we are waiting for is what should play the animation of cheating in the dealer.
-        yield return PlayDealerReaction(cheat);
+        yield return PlayDealerCheatReaction(cheat);
         
         // Shoots, then adds a bullet. This should be moved to the animations and seperated so
         // the audio works correctly.
@@ -159,11 +162,9 @@ public class CheatingManager : MonoBehaviour
  
     // This is where we implement the dealer animation. It should be possible to have the dealer animation
     // return when the animation is over, which is when we finish this coroutine.
-    private IEnumerator PlayDealerReaction(CheatEvent cheat)
+    private IEnumerator PlayDealerCheatReaction(CheatEvent cheat)
     {
-        // WaitUntil Cutscene of Dealer Done instead?
-        if (reactionDelay > 0f)
-            yield return new WaitForSeconds(reactionDelay);
+        yield return _cheatAnimReturn.ReactToCheat();
     }
 }
  

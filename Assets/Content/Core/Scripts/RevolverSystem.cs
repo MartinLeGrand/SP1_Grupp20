@@ -63,6 +63,7 @@ public class RevolverSystem : MonoBehaviour
             OnShot.Invoke();
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
             _gotShot = true;
+            _gameStateManager.SetPhase(GameStateManager.GamePhase.Lose);
             return true;
         }
         
