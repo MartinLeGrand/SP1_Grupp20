@@ -63,12 +63,19 @@ public class RevolverSystem : MonoBehaviour
             OnShot.Invoke();
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
             _gotShot = true;
+            AnimationManager.Instance.SetBoolAnimationState("GotShot", _gotShot);
+            DealerCheatAnimReturn.Instance.CheatAnimationDone();
+            _gameStateManager.SetPhase(GameStateManager.GamePhase.Lose);
             return true;
         }
         
         OnBlank.Invoke();
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
         _gotShot = false;
+        AnimationManager.Instance.SetBoolAnimationState("GotShot", _gotShot);
         return false;
     }
+    
+    // Shoot without return for debug ui
+    public void DEBUGSHOOT() => Shoot();
 }

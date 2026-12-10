@@ -5,6 +5,8 @@ public class AnimationManager : MonoBehaviour
     public static AnimationManager Instance;
     [SerializeField]
     private Animator _animator;
+
+    public bool GetIfCheated(string name) => _animator.GetBool(name);
     
     void Awake()
     {
