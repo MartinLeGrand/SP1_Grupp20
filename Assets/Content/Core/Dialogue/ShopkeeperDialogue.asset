@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 477a6a259c04cdc4a9b5a5cdae251fb4, type: 3}
+  m_Name: ShopkeeperDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  dialogueName: 
+  dialogueLines:
+  - 
+  - Where we are?
+  - You would not know of it...but this game.
+  - We are inside The Tower.
+  - "You\xB4ve been here before, infact we have done this before."
+  - Now.
+  - Probably will many times again.
+  - ...
+  - Do not trust him...
+  - His desire is to keep you here.
+  - You are entertainment to him.
+  - "I\xB4m afraid I can\xB4t know..."
+  - It is simply not possible.
+  - "It is...hard to explain...but why don\xB4t you ask yourself?"
+  - Who are you?
+  - Really?
+  - Take a good look within yourself.
+  - What can you find?
+  - Well...you are here...same as me.
+  - We both share this fate.
+  - Put simply, this...
+  - ...
+  - Here
+  - Is punishment.
+  - The difference between our situation is clear though.
+  - This is an opportunity
+  - This game is an opportunity.
+  - For you atleast.
+  - For me it is simply my penance.
+  - I bear his sins, like I bore others before.
+  - This is different though.
+  - Unwilling.
+  - Forced.
+  - He claws at my soul.
+  - He made my being into a threat.
+  - Using me to do his bidding.
+  - Costing me everything.
+  - ...
+  - They intervened.
+  - Banished us.
+  - 'For his crimes I serve an eternal sentence. '
+  - He did.
+  - Altough, he was not alone.
+  - A parasite ceases to exist without its host.
+  - ...
+  - I interfered quite a lot while he created these dark tendrils which binds us.
+  - "I don\xB4t even want to imagine what this would turn into had I not."
+  - I am no more...
+  - I once was.
+  - ...
+  - Something.
+  - He ruined it.
+  - There were four of us.
+  - Before.
+  - ...
+  - We shared the task.
+  - Bearing for others what they could not.
+  - Until
+  - Corruption.
+  - His body not his any longer.
+  - Only a tool for it.
+  - Him.
+  - I saw it with my own two eyes.
+  - Horrifying.
+  - Contorting my colleague, brother into some distorted monster of a being.
+  - Pointing him towards me.
+  - Now I simply exist here.
+  - A fool.
+  - That is what I am.
+  - ...
+  - I was blinded, perhaps.
+  - Or simply incapable...
+  - Never mind that.
+  - Irrelevant.
+  - I am many things.
+  - ...
+  - Infected, old, broken, stuck.
+  - Devoid of his holiness presence.
+  - Just like him.
+  - Repentance...
+  - You must commit to cleansing your soul.
+  - "That\xB4s the purpose."
+  - You have time.
+  - That is all you have.
+  - And that is what it will take.
+  - "Don\xB4t fall for his tricks."
+  - That is his purpose.
+  - Yes?
+  - This is where they meet.
+  - Lost souls whose fates have not yet been sealed.
+  - You are one of them.
+  - You will live again, sometime from now.
+  - Your soul and body will reunite once you pass on to the other side.
+  - But for now, you exist here.
+  - Outside the three realms.
+  - "I told you I\xB4m stuck."
+  - Sentenced to this prison.
+  - Worst of all the intruder.
+  - Not once since I got here has he left my mind rid of his vile disease.
+  - Horrific thoughts lurking behind every crooked corner of my brain.
+  - I heard his whispers every time I closed my eyes.
+  - Now in worse times I hear it as a constant.
+  - 'I was used to bearing guilt that would eat one up from the inside, lust that
+    would devour men as a species if it could, greed that could collapse entire empires. '
+  - Nothing compares to this.
+  - I could not have been prepared for the amount of HATRED that would flood my heart
+    the years following his piercing of my soul.
+  - His vehement terrors have soured my heart into a dark pit filled now with nothing.
+  - Sharing his sins is too much to ask of a mortal man. Now I can at last unwind.
+  - Still, I am here for balance.
+  - Nothing could compare to seeing him fail.
+  - I will in compliance to the rules aid you best I can.
+  - I cannot tell you.
+  - There is no time.
+  - Here.
+  - You have been.
+  - All you have done here.
+  - Played out, all at once.
+  - This is the first time I have met you.
+  - Yet I have seen all your outcomes already.
+  - Yet I have seen all your outcomes already.
+  - 'You already know the answer. '
+  - I have been here forever.
+  - In other words I just got here.
+  - This time is no different.
+  - It starts the same.
+  - It ends the same.
+  - "Won\xB4t it?"
+  - I will be here forever again.
+  - There is no end.
+  - No glory.
+  - Not for me.
+  - I assume you have seen the gun.
+  - That is his final trick.
+  - Temptation is a dangerous thing.
+  - Nothing will change.
+  - I know.
+  - Rid me of him.
+  - Please.
+  - I beg.
+  - Oh father, forgive us for what is to come.
+  - Yes.
+  - ...
+  - No.
+  - So far.
+  - ...
+  - There is nothing else.
+  - Your game.
+  - But they all still are.
+  - Now.
+  - Then.
+  - Eternal.
+  - It should be said however.
+  - You have done well.
+  - So far.
+  - But then again, most do.
+  - The beginning is easy.
+  - Ending this.
+  - That is the eternal struggle.
+  autoProgressLines: 01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
+  endDialogueLines: 00000000000000000000010000000000000100000000000000010000000000000000000000000000010000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000100000000000000010000000000000000000000000000010000000000000000010000000000000000000001000000000000000001000000000000000000000000000000000001
+  autoProgressDelay: 1.75
+  typingSpeed: 0.35
+  choices:
+  - dialogueIndex: 0
+    choices:
+    - Where am I?
+    - Who am I?
+    - Why am I here?
+    - What is the point of this game?
+    - Who made the game?
+    - Who are you?
+    - How do I get out of here?
+    - Am I dead?
+    - Why are you here?
+    - How long have I been here?
+    - How long have you been here?
+    - What happens if I win?
+    - Has anyone ever won before?
+    - Where did you come from?
+    - How did you end up here?
+    nextDialogueIndexes: 010000000b000000120000001a000000290000002f0000004f000000570000005f0000006e00000077000000820000008b0000009d00000000000000
+    skipChoiceIndex: 
+    randomChoice: 0
+  - dialogueIndex: 0
+    choices: []
+    nextDialogueIndexes: 
+    skipChoiceIndex: 
+    randomChoice: 0
+  - dialogueIndex: 0
+    choices: []
+    nextDialogueIndexes: 
+    skipChoiceIndex: 
+    randomChoice: 0
+  getToDialogueType: 0
