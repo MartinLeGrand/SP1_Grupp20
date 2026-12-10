@@ -124,6 +124,7 @@ public class DealerDialogue : MonoBehaviour
         {
             _dialogueUI.SetDialogueText(_dialogueUI.dialogueText.text += letter);
             // waits a little before typing the next letter
+            
             yield return new WaitForSeconds(dialogueData.typingSpeed);
         }
         _isTyping = false;

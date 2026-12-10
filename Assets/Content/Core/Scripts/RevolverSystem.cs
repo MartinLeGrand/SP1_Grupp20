@@ -7,6 +7,7 @@ public class RevolverSystem : MonoBehaviour
 {
     
     private GameStateManager  _gameStateManager;
+    private MusicManager _musicManager;
     [Header("ONLY PUBLIC FOR, WILL BECOME PRIVATE")]
     public int totalBullets;
     
@@ -28,6 +29,7 @@ public class RevolverSystem : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
         _gameStateManager =  FindFirstObjectByType<GameStateManager>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        _musicManager = FindFirstObjectByType<MusicManager>();
     }
 
     public void LoadRevolver() // loads the revolver with a shot
@@ -40,7 +42,7 @@ public class RevolverSystem : MonoBehaviour
 
     public bool Cheating()
     {
-        bool shot = Shoot();
+        bool shot = GetShotResult();
         LoadRevolver();
         return shot;
     }
@@ -53,29 +55,39 @@ public class RevolverSystem : MonoBehaviour
         Debug.Log("total bullets: " + totalBullets);
     }
 
-    public bool Shoot()
+    public bool GetShotResult()
     {
-        
         int roll = Random.Range(0, 6);
 
         if (roll < totalBullets)
         {
-            OnShot.Invoke();
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
+            Debug.Log("Lost Roulette");
             _gotShot = true;
             AnimationManager.Instance.SetBoolAnimationState("GotShot", _gotShot);
-            DealerCheatAnimReturn.Instance.CheatAnimationDone();
-            _gameStateManager.SetPhase(GameStateManager.GamePhase.Lose);
             return true;
         }
-        
-        OnBlank.Invoke();
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
         _gotShot = false;
         AnimationManager.Instance.SetBoolAnimationState("GotShot", _gotShot);
         return false;
     }
     
+    public void Shoot(bool shoot)
+    {
+        if (shoot)
+        {
+            OnShot.Invoke();
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(shotClip, _audioSource, 1,1,1);
+            
+            
+            _gameStateManager.SetPhase(GameStateManager.GamePhase.Lose);
+            DealerCheatAnimReturn.Instance.CheatAnimationDone();
+            return;
+        }
+        OnBlank.Invoke();
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
+        _musicManager.SetState(MusicManager.MusicState.Game);
+    }
+    
     // Shoot without return for debug ui
-    public void DEBUGSHOOT() => Shoot();
+    public void DEBUGSHOOT() => Shoot(GetShotResult());
 }

@@ -10,10 +10,19 @@ public class RevovlerHandler : MonoBehaviour
     {
         _revovlerSystem = FindFirstObjectByType<RevolverSystem>();
     }
-
-    public void Shot()
+    public void GetShotResult()
     {
-        _revovlerSystem.Shoot();
+        _revovlerSystem.GetShotResult();
+    }
+
+    public void ShootBlank()
+    {
+        _revovlerSystem.Shoot(false);
+    }
+
+    public void ShootShot()
+    {
+        _revovlerSystem.Shoot(true);
     }
 
     public void Load()
