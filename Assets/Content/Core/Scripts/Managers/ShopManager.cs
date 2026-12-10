@@ -132,7 +132,7 @@ public class ShopManager : MonoBehaviour
         // able to direct the player onto Game by itself
         
         //_gameStateManager.SetPhase(GameStateManager.GamePhase.Dialogue);
-        
+        AnimationManager.Instance.SetTriggerAnimationState("Shop");
         _gameStateManager.SetPhase(GameStateManager.GamePhase.Game);
     }
 }

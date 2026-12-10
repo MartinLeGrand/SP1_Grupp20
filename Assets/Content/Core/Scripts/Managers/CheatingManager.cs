@@ -1,14 +1,14 @@
 using System;
 using System.Collections;
 using UnityEngine;
- 
-/// <summary>
-/// Sits between cheating actions (rerolling a die, putting a die back in the bag) and the revolver.
-/// Other scripts only call ReportCheat(). This script decides whether it counts, batches everything
-/// reported in the same frame into ONE cheat, and runs the punishment sequence.
-/// </summary>
+using UnityEngine.Events;
+
 public class CheatingManager : MonoBehaviour
 {
+    
+    // This enum is marked a sa Flags enum, that means that each of these can also be true or false.
+    // This is used to later see which cheats happened. Its basically like a dictionary of strings
+    // and bools, but way more optimized due to bit stuff.
     [Flags]
     public enum CheatType
     {
@@ -37,9 +37,9 @@ public class CheatingManager : MonoBehaviour
  
     // Hooks for the future dealer (animations, dialogue, UI, camera...)
     /// <summary>Fired when a cheat has been caught, before the revolver is used.</summary>
-    public event Action<CheatEvent> OnCheatDetected;
+    public UnityEvent<CheatEvent> OnCheatDetected;
     /// <summary>Fired after the revolver has been used. bool = the player was actually shot.</summary>
-    public event Action<CheatEvent, bool> OnCheatPunished;
+    public UnityEvent<CheatEvent, bool> OnCheatPunished;
  
     private GameStateManager _gameStateManager;
     private RoundManager _roundManager;
@@ -52,12 +52,14 @@ public class CheatingManager : MonoBehaviour
  
     public bool IsResolving => _resolving;
  
-    // Cheating only exists while a round is actively being played
+    // Cheating is only possible if we are in the game phase, and not already resolving a cheat this frame.
+    // Also you cant cheat if the RoundManager isnt in game phase, so you can reroll and submit safely.
     private bool CheatingPossible =>
         !_resolving
         && _gameStateManager.Phase == GameStateManager.GamePhase.Game
         && _roundManager.Phase == RoundManager.RoundPhase.Game;
- 
+    
+    
     private void Awake()
     {
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
@@ -85,27 +87,33 @@ public class CheatingManager : MonoBehaviour
     // been rerolled), so the dealer never reacts to a roll that still has to be redone.
     private void LateUpdate()
     {
+        // if there are no pending cheats, do nothing.
         if (_pendingTypes == CheatType.None)
             return;
  
-        // Left the game phase (e.g. went to the shop) before the cheat could be resolved, so drop it
+        // If we arent in game phase, no cheating.
         if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
         {
             ClearPending();
             return;
         }
  
-        // Something else (submit, etc.) is busy with the round, wait until we're back in Game
+        // If the round manager is not in game phase, no cheating. 
+        // This makes submitting safe.
         if (_roundManager.Phase != RoundManager.RoundPhase.Game)
             return;
  
-        // Rolling or ContainsCockedDice: keep waiting
+        // If the DiceManager is not in state Finished, do nothing.
+        // makes rerolling safe.
         if (_diceManager.State != DiceManager.RollState.Finished)
             return;
  
+        // Save cheats
         CheatEvent cheat = new CheatEvent(_pendingTypes, _pendingDiceCount);
+        // Clear the original cheat lists since we saved the stuff otherplace just now
         ClearPending();
- 
+        
+        // Act on the cheating
         StartCoroutine(ResolveCheat(cheat));
     }
  
@@ -117,29 +125,43 @@ public class CheatingManager : MonoBehaviour
  
     private IEnumerator ResolveCheat(CheatEvent cheat)
     {
+        // cant add more cheats when resolving one
         _resolving = true;
  
-        // Locks the dice while the dealer deals with this
+        // Set phase to cheated, the roundmanager freezes dice.
+        // implement camera looking up here as well?
         _roundManager.SetPhase(RoundManager.RoundPhase.Cheated);
+        
+        // Apparently this is where we could hook OnCheatDetected, but maybe replace this with UnityEvents.
         OnCheatDetected?.Invoke(cheat);
  
+        // Code starts another Coroutine, the code after this only starts when this coroutine is finished.
+        // The coroutine we are waiting for is what should play the animation of cheating in the dealer.
         yield return PlayDealerReaction(cheat);
- 
-        // Shoots, then adds a bullet
-        bool shot = _revolverSystem.Cheating();
+        
+        // Shoots, then adds a bullet. This should be moved to the animations and seperated so
+        // the audio works correctly.
+        bool shot = _revolverSystem.GotShot;
+        
+        // Here is where we can react to the shot either firing or not firing, perchance by loading back into the main
+        // menu for example.
         OnCheatPunished?.Invoke(cheat, shot);
  
+        
+        // Cheating is now possible again.
         _resolving = false;
  
-        // Only hand control back if nothing else (win/lose, etc.) has taken over in the meantime
+        // If the round manager is still cheating, then nothing has changed to be main menu,
+        // or otherwise, and we continue the game.
         if (_roundManager.Phase == RoundManager.RoundPhase.Cheated)
             _roundManager.SetPhase(RoundManager.RoundPhase.Game);
     }
  
-    // Placeholder. When the dealer exists, wait here for dialogue/animation to finish
-    // (e.g. yield return dealer.ReactToCheat(cheat)) before the revolver fires.
+    // This is where we implement the dealer animation. It should be possible to have the dealer animation
+    // return when the animation is over, which is when we finish this coroutine.
     private IEnumerator PlayDealerReaction(CheatEvent cheat)
     {
+        // WaitUntil Cutscene of Dealer Done instead?
         if (reactionDelay > 0f)
             yield return new WaitForSeconds(reactionDelay);
     }

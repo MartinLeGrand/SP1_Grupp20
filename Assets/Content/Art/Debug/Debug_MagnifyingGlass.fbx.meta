@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2d349fc2dbb71334c8be4f73fe5f574e
+guid: 93b57da0798ed5e44854769adca11198
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -9,11 +9,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Frame
     second: {fileID: 2100000, guid: 06afdbdde4736ae438c0c9f617646ec5, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Glass
-    second: {fileID: 2100000, guid: e9ed71a9be295f345981b96f400af4fe, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
