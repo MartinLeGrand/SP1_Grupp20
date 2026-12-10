@@ -56,6 +56,7 @@ public class DiceManager : MonoBehaviour
     private TutorialManager _tutorialManager;
     private PaperUI _paperUI;
     private PickupScript _pickupScript;
+    private CameraManager _cameraManager;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
@@ -76,6 +77,7 @@ public class DiceManager : MonoBehaviour
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _diceBag = FindFirstObjectByType<DiceBag>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        _cameraManager  = FindFirstObjectByType<CameraManager>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
@@ -247,13 +249,15 @@ public class DiceManager : MonoBehaviour
         switch (state)
         {
             case RollState.Rolling:
+                _cameraManager.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.DiceManager);
                 
                 break;
             case RollState.Holding:
-                
+                _cameraManager.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.DiceManager);
                 break;
             case RollState.Finished:
                 _rerolling = false;
+                _cameraManager.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.DiceManager);
                 if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
                 {
                     SetAllLocked(true);
@@ -270,6 +274,7 @@ public class DiceManager : MonoBehaviour
                 break;
             case RollState.ContainsCockedDice:
                 _rerolling = true;
+                _cameraManager.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.DiceManager);
                 foreach (DiceBehaviour die in _cockedDice)
                     die.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
                 
