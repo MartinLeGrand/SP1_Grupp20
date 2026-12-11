@@ -18,7 +18,7 @@ public class MusicManager : MonoBehaviour
     {
         public MusicState state;
         [Range(0f, 1f)] public float[] layerVolumes = new float[3];
-        public float fadeSeconds = 1.5f;
+        public float fadeSeconds = 3.5f;
     }
 
     [SerializeField] private AudioClip[] layers;        // same length, same sample count
@@ -31,7 +31,7 @@ public class MusicManager : MonoBehaviour
     private AudioSource[] _sources;
     private float[] _levels;
     private float[] _targets;
-    private float _fadeSpeed = 1f;
+    private float _fadeSpeed = 0.6f;
 
     private void Awake()
     {
