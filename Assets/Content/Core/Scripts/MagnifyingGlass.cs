@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,10 +7,29 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 {
     [SerializeField] private GameObject magnifyingGlassDock;
 
+    [SerializeField] private RadialProgress magnifyingGlassRadialProgress;
+    [SerializeField] private GameObject raycastOrigin;
+    [SerializeField] private TextMeshPro textMesh; 
+    
     [Header("Return Settings")]
     [Tooltip("Higher = snappier return")]
     [SerializeField] private float returnSpeed = 6f;
     [SerializeField] private float snapDistance = 0.01f;
+    
+    [Header("Tooltip Settings")]
+    [Tooltip("Seconds the glass must stay on a new target before its text is shown")]
+    [SerializeField] private float lookTargetRange = 0.15f;
+    [SerializeField] private float tooltipShowDelay = 0.75f;
+
+    [Header("Tooltip Placement")]
+    [Tooltip("World-space distance from the glass centre to the text edge")]
+    [SerializeField] private float textSideOffset = 1.5f;
+    [Tooltip("Viewport fraction (0-1) kept free at each screen edge")]
+    [SerializeField] private float screenMargin = 0.03f;
+    
+    private bool _hasTarget;
+    private bool _tooltipVisible;
+    private float _tooltipTimer;
 
     private Outline _outline;
     private Rigidbody _rigidbody;
@@ -17,11 +37,12 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private PickupScript _pickupScript;
     private MouseInteractor _mouseInteractor;
     private CameraManager _cameraManager;
+    private Camera _cam;
     
-    [SerializeField] private RadialProgress magnifyingGlassRadialProgress;
-    [SerializeField] private GameObject raycastOrigin;
-
+    
     private bool _returningToDock = false;
+    private bool _lookForTooltips = false;
+    private bool _textOnLeft = true;
 
     private TooltipMagnifyingGlass _currentTooltip;
 
@@ -38,13 +59,41 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
+        
+        _cam = Camera.main;
 
         _startPosition = transform.position;
+        
+        textMesh.SetText(string.Empty);
     }
     private void OnDisable()
     {
         if (_mouseInteractor != null)
             _mouseInteractor.ResumeInteraction(gameObject);
+    }
+
+    private void Update()
+    {
+        if (!_lookForTooltips) return;
+
+        SetTooltipFrame();
+
+        if (_tooltipVisible)
+            UpdateTextPlacement();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!_returningToDock) return;
+
+        // Frame-rate independent ease-out
+        float t = 1f - Mathf.Exp(-returnSpeed * Time.fixedDeltaTime);
+        Vector3 newPos = Vector3.Lerp(_rigidbody.position, HomePosition, t);
+
+        _rigidbody.MovePosition(newPos);
+
+        if (Vector3.Distance(newPos, HomePosition) <= snapDistance)
+            FinishReturn();
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -82,6 +131,7 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     void IHoldTarget.OnPickup()
     {
         _outline.enabled = false;
+        _lookForTooltips = true;
         _mouseInteractor.FreezeHoldTargetHeight(true);
         _mouseInteractor.SuspendInteraction(gameObject);
     }
@@ -89,8 +139,10 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     void IHoldTarget.OnDrop()
     {
         _outline.enabled = false;
+        _lookForTooltips = false;
         _mouseInteractor.FreezeHoldTargetHeight(false);
         _mouseInteractor.ResumeInteraction(gameObject);
+        RemoveCurrentTooltip();
         ReturnToDock();
     }
 
@@ -105,58 +157,103 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _rigidbody.linearVelocity = Vector3.zero;
     }
     
-    private Vector3 GetSphereCastCentre()
-    {
-        Physics.Raycast(raycastOrigin.transform.position, Vector3.down, out RaycastHit hit);
-        
-        return hit.point;
-    }
 
     private void SetTooltipFrame()
     {
-        TooltipMagnifyingGlass tooltip = GetTargetTooltip();
+        TooltipMagnifyingGlass found = GetTargetTooltip();
 
-        if (tooltip == null)
+        // Nothing in range
+        if (found == null)
         {
-            RemoveTooltip();
+            if (_hasTarget)
+                RemoveCurrentTooltip();
             return;
         }
 
-        if (tooltip == _currentTooltip)
+        // Same target as last frame
+        if (_hasTarget && found == _currentTooltip)
         {
             ShowSameTooltip();
             return;
         }
-        
-        
-        
-        _currentTooltip = tooltip;
+
+        // Different target (or first target)
+        ShowNewTooltip(found);
     }
 
-    private void RemoveTooltip()
+    private void RemoveCurrentTooltip()
     {
-        Debug.LogError("RemoveTooltip Not Implemented");
+        _currentTooltip = null;
+        _hasTarget = false;
+        _tooltipVisible = false;
+        _tooltipTimer = 0f;
+
+        textMesh.SetText(string.Empty);
+        SetRadialFill(0f);
+    }
+    
+    private void ShowNewTooltip(TooltipMagnifyingGlass newTooltip)
+    {
+        _currentTooltip = newTooltip;
+        _hasTarget = true;
+        _tooltipVisible = false;
+        _tooltipTimer = 0f;
+
+        // Hide any old text and restart the loading indicator
+        textMesh.SetText(string.Empty);
+        SetRadialFill(0f);
     }
 
     private void ShowSameTooltip()
     {
-        Debug.LogError("ShowSameTooltip Not Implemented");
+        // Already shown, nothing left to do
+        if (_tooltipVisible) return;
+
+        _tooltipTimer += Time.deltaTime;
+        SetRadialFill(Mathf.Clamp01(_tooltipTimer / tooltipShowDelay));
+
+        if (_tooltipTimer >= tooltipShowDelay)
+        {
+            _tooltipVisible = true;
+            textMesh.SetText(_currentTooltip.GetHoverText());
+            textMesh.ForceMeshUpdate();
+            SetRadialFill(1f);
+        }
     }
     
+    private void SetRadialFill(float fill)
+    {
+        if (magnifyingGlassRadialProgress != null)
+            magnifyingGlassRadialProgress.SetRadialFill(fill);
+    }
     
+    private bool TryGetSphereCastCentre(out Vector3 centre)
+    {
+        if (Physics.Raycast(raycastOrigin.transform.position, Vector3.down, out RaycastHit hit))
+        {
+            centre = hit.point;
+            return true;
+        }
+        centre = default;
+        return false;
+    }
+
     private TooltipMagnifyingGlass GetTargetTooltip()
     {
         float closestDistance = float.MaxValue;
         TooltipMagnifyingGlass tooltip = null;
+
+        if (!TryGetSphereCastCentre(out Vector3 centre))
+            return null;
+
+        Collider[] hits = Physics.OverlapSphere(
+            centre, lookTargetRange, ~0, QueryTriggerInteraction.Collide);
         
-        Vector3 centre = GetSphereCastCentre();
-        
-        RaycastHit[] raycastHits = Physics.SphereCastAll(centre, 10, new Vector3(0,0,0));
-        
-        foreach (RaycastHit hit in raycastHits)
+        foreach (Collider col in hits)
         {
-            if (!hit.collider.gameObject.TryGetComponent(out TooltipMagnifyingGlass component)) continue;
-            
+            var component = col.GetComponentInParent<TooltipMagnifyingGlass>();
+            if (component == null) continue;
+
             float testDistance = Vector3.Distance(centre, component.transform.position);
             if (testDistance < closestDistance)
             {
@@ -167,20 +264,6 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         return tooltip;
     }
 
-    private void FixedUpdate()
-    {
-        if (!_returningToDock) return;
-
-        // Frame-rate independent ease-out
-        float t = 1f - Mathf.Exp(-returnSpeed * Time.fixedDeltaTime);
-        Vector3 newPos = Vector3.Lerp(_rigidbody.position, HomePosition, t);
-
-        _rigidbody.MovePosition(newPos);
-
-        if (Vector3.Distance(newPos, HomePosition) <= snapDistance)
-            FinishReturn();
-    }
-
     private void FinishReturn()
     {
         _rigidbody.position = HomePosition;
@@ -189,5 +272,46 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _rigidbody.linearVelocity = Vector3.zero;
 
         _returningToDock = false;
+    }
+    
+    private void UpdateTextPlacement()
+    {
+        if (_cam == null || raycastOrigin == null) return;
+
+        Vector3 lensCentre = raycastOrigin.transform.position;
+        Vector3 right = _cam.transform.right;
+
+        // Text width in world units
+        float textWidth = textMesh.textBounds.size.x * textMesh.transform.lossyScale.x;
+        float reach = textSideOffset + textWidth;
+
+        // How far past the screen edge the text would stick out on each side (0 = fits)
+        float leftOverflow = Mathf.Max(0f,
+            screenMargin - _cam.WorldToViewportPoint(lensCentre - right * reach).x);
+        float rightOverflow = Mathf.Max(0f,
+            _cam.WorldToViewportPoint(lensCentre + right * reach).x - (1f - screenMargin));
+
+        // Only switch when the other side is clearly better (stops flicker)
+        const float hysteresis = 0.01f;
+        if (_textOnLeft && leftOverflow > rightOverflow + hysteresis) _textOnLeft = false;
+        else if (!_textOnLeft && rightOverflow > leftOverflow + hysteresis) _textOnLeft = true;
+        
+        ApplyTextSide(lensCentre);
+    }
+
+    private void ApplyTextSide(Vector3 lensCentre)
+    {
+        // Text on the left -> right-aligned, text on the right -> left-aligned,
+        // so the text always hugs the lens
+        RectTransform rt = textMesh.rectTransform;
+        rt.pivot = new Vector2(_textOnLeft ? 1f : 0f, rt.pivot.y);
+        textMesh.horizontalAlignment = _textOnLeft
+            ? HorizontalAlignmentOptions.Right
+            : HorizontalAlignmentOptions.Left;
+
+        Vector3 dir = _textOnLeft ? -_cam.transform.right : _cam.transform.right;
+        Vector3 pos = lensCentre + dir * textSideOffset;
+        pos.y = textMesh.transform.position.y; // keep the text's current height
+        textMesh.transform.position = pos;
     }
 }

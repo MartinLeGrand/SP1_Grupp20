@@ -4694,6 +4694,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 355319826}
     m_Modifications:
     - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: textSideOffset
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
       propertyPath: magnifyingGlassDock
       value: 
       objectReference: {fileID: 895809967}
@@ -4701,6 +4705,58 @@ PrefabInstance:
       propertyPath: magnifyingGlassRadialProgress
       value: 
       objectReference: {fileID: 1371368276}
+    - target: {fileID: 3784427782238766268, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822361810272804998, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_margin.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822361810272804998, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_margin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822361810272804998, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_margin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822361810272804998, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_margin.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822361810272804998, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403310144069313849, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c282c789cbd29234da4760a0c4294644, type: 2}
+    - target: {fileID: 6317095095532719530, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317095095532719530, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317095095532719530, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317095095532719530, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0092
+      objectReference: {fileID: 0}
+    - target: {fileID: 6317095095532719530, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.0456
+      objectReference: {fileID: 0}
+    - target: {fileID: 6458676098281274199, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: m_Name
+      value: ToolTipTextLeft
+      objectReference: {fileID: 0}
     - target: {fileID: 8113189326872703154, guid: 49218160979d1a94085b45766aaf5686, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.089
@@ -4748,7 +4804,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6458676098281274199, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 49218160979d1a94085b45766aaf5686, type: 3}
 --- !u!1001 &8769709399716143055
 PrefabInstance:
