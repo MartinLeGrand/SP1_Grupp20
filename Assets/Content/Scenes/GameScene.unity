@@ -3544,8 +3544,8 @@ PrefabInstance:
       propertyPath: tooltipText
       value: "This is your dice bag.\n\nYou must have 5 dice on the table to submit.\n\nUnless
         you own certain upgrades, or own less than 5 dice.\n\n\n<i>Your gift from
-        him. \r\n\r\nA place for keeping. \r\n\r\nFilled with only with that which
-        you own. \r\n\r\nHow much can it really hold? \r\r "
+        him. \r\n\r\nA place for keeping. \r\n\r\nFilled only with that which you
+        own. \r\n\r\nHow much can it really hold? \r\r "
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.size
