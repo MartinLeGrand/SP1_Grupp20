@@ -290,8 +290,7 @@ public class DealerDialogue : MonoBehaviour
         // NEEDS TO GET REMOVED ASAP, JUST A QUICK FIX TO MAKE IT WORK
         if (isGameScene)
         {
-            GameStateManager.Instance.SetPhase(GameStateManager.GamePhase.Game);
-            AnimationManager.Instance.SetTriggerAnimationState("Dialog");
+            _dialogueUI.FinishedDialogue();
         }
     }
     
