@@ -116,6 +116,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
                 CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
                 StartDialogue.Invoke();
                 break;
             case GamePhase.Menu:
@@ -123,7 +124,6 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
-                
                 break;
             case GamePhase.Win:
                 _musicManager.SetState(MusicManager.MusicState.None);
