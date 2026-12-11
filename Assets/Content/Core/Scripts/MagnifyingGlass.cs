@@ -132,9 +132,17 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         
         _currentTooltip = tooltip;
     }
+
     private void RemoveTooltip()
-    
+    {
+        Debug.LogError("RemoveTooltip Not Implemented");
+    }
+
     private void ShowSameTooltip()
+    {
+        Debug.LogError("ShowSameTooltip Not Implemented");
+    }
+    
     
     private TooltipMagnifyingGlass GetTargetTooltip()
     {
