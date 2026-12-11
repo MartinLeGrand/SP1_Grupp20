@@ -384,7 +384,7 @@ PrefabInstance:
     - target: {fileID: 4328812765995153773, guid: 78d91dcf6bc5ac64d9cabe9afcb11362, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: fbbda24fbe8844e4698deafcce45b969, type: 2}
+      objectReference: {fileID: 11400000, guid: eb7acdbfe666012489cd9d8cdaa915f5, type: 2}
     - target: {fileID: 4328812765995153773, guid: 78d91dcf6bc5ac64d9cabe9afcb11362, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
