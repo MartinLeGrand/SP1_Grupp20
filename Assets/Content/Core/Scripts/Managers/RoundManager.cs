@@ -19,6 +19,7 @@ public class RoundManager : MonoBehaviour
     
     private RoundPhase _roundPhase;
     private int _round;
+    private int _difficulty;
     private TargetManager _targetManager;
     private RevolverSystem  _revolverSystem;
     private DiceManager _diceManager;
@@ -79,11 +80,15 @@ public class RoundManager : MonoBehaviour
                 _targetManager.SubmitDiceTotal(0);
                 Load();// enable needed elements?
                 _round++;
-                _targetManager.GenerateTarget(_round);
+                if (_round % 3 == 1)
+                {
+                    _difficulty++;
+                    TargetManager.Instance.GenerateNewBlind(_difficulty);
+                }
+                TargetManager.Instance.GenerateTarget(_round);
                 SetPhase(RoundPhase.Game);
                 break;
             case RoundPhase.Game: // enables interaction with dice and bag
-                CameraManager.Instance.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.Dealer);
                 _diceManager.SetAllLocked(false);
                 // show submit button?
                 break;
