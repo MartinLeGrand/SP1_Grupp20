@@ -150,7 +150,7 @@ public class CheatingManager : MonoBehaviour
         bool shot = _revolverSystem.GotShot;
         AnimationManager.Instance.SetBoolAnimationState("SecondTime", true);
         AnimationManager.Instance.SetBoolAnimationState("Cheated", false);
-        
+        CameraManager.Instance.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.Dealer);
         // Here is where we can react to the shot either firing or not firing, perchance by loading back into the main
         // menu for example.
         OnCheatPunished?.Invoke(cheat, shot);

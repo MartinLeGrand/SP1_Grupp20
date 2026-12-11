@@ -10,6 +10,20 @@ using Random = UnityEngine.Random;
 // It contains methods that can be called from UnityEvents to change the value of the counter.
 public class TargetManager : MonoBehaviour
 {
+    public static TargetManager Instance;
+    
+    public struct Round
+    {
+        public int Target { get; private set; }
+        public bool isBoss { get; private set; }
+
+        public Round(int value, bool boss)
+        {
+            Target = value;
+            isBoss = boss;
+        }
+    }
+    
     private enum TargetType
     {
         High,
@@ -19,17 +33,23 @@ public class TargetManager : MonoBehaviour
     }
     private RoundManager  _roundManager;
     private PaperUI _paperUI;
+
+    public List<Round> blinds;
     
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
     private TargetType _targetType;
     private int targetType;
     private int _round;
+    private int _blindVersion;
     
     public void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         _roundManager = FindFirstObjectByType<RoundManager>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        blinds = new List<Round>();
     }
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
@@ -45,7 +65,45 @@ public class TargetManager : MonoBehaviour
     {
         _roundManager.SetPhase(RoundManager.RoundPhase.Submit);
     }
+
+    public void GenerateNewBlind(int difficulty)
+    {   
+        blinds.Clear();
+        for (int i = 0; i < 3; i++)
+        {
+            int target = 5 * difficulty * (i + 1);
+            bool isBoss = false;
+            if (i == 2)
+            {
+                isBoss = true;
+            }
+            blinds.Add(new Round(target, isBoss));
+        }
+    }
+
+    public void GenerateTarget(int round)
+    {
+        _blindVersion = 0;
+        switch (round % 3)
+        {
+            case 1:
+                _blindVersion = 0;
+                AnimationManager.Instance.SetTriggerAnimationState("Game");
+                break;
+            case 2:
+                _blindVersion = 1;
+                AnimationManager.Instance.SetTriggerAnimationState("Game");
+                break;
+            case 0:
+                _blindVersion = 2;
+                AnimationManager.Instance.SetTriggerAnimationState("Change");
+                break;
+        }
+        GetAboveValue(_blindVersion);
+        
+    }
     
+    /*
     // Generate a random target type of, below, above, get, between
     public void GenerateTarget(int round) // only thing rounds does right now is up the chance to get on value target
     {   
@@ -73,18 +131,17 @@ public class TargetManager : MonoBehaviour
             GetBellowValue(round);
         }
     }
+    */
 
     private void GetOnValue(int round) // writes out the value needed
     {
-        _target.Add(Random.Range(10,21));
         _paperUI.SetTarget("Exactly: " + _target[0]);
         _targetType = TargetType.On;
     }
 
-    private void GetAboveValue(int round) // writes out the value needed
+    private void GetAboveValue(int blindVersion) // writes out the value needed
     {
-        _target.Add(Random.Range(10,21));
-        _paperUI.SetTarget("More than: " + _target[0]);
+        _paperUI.SetTarget("More than: " + blinds[blindVersion].Target);
         _targetType = TargetType.High;
     }
 
@@ -111,7 +168,7 @@ public class TargetManager : MonoBehaviour
         {
             case TargetType.On when _diceTotal == _target[0]: // on target
             case TargetType.Between when _diceTotal > _target[0] &&  _diceTotal < _target[1]: // between targets
-            case TargetType.High when _diceTotal > _target[0]: // above target
+            case TargetType.High when _diceTotal > blinds[_blindVersion].Target: // above target
             case TargetType.Low when _diceTotal < _target[0]: // below target
                 _roundManager.SetPhase(RoundManager.RoundPhase.Correct);
                 break;

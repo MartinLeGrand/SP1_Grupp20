@@ -43,5 +43,15 @@ public class DialogueManager : MonoBehaviour
         choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText;
         choiceButton.GetComponent<Button>().onClick.AddListener(onClick);
     }
+
+    public void FinishedDialogue()
+    {
+        if (GameStateManager.Instance.Phase == GameStateManager.GamePhase.Dialogue)
+        {
+            GameStateManager.Instance.SetPhase(GameStateManager.GamePhase.Game);
+            AnimationManager.Instance.SetTriggerAnimationState("Dialog");
+        }
+        CameraManager.Instance.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.Dealer);
+    }
     
 }

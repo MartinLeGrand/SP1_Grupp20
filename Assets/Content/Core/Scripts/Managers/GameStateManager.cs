@@ -93,7 +93,6 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
-                AnimationManager.Instance.SetTriggerAnimationState("Game");
                 break;
             case GamePhase.Tutorial:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
