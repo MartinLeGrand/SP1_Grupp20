@@ -1,9 +1,13 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.Events;
 
 public class GameStateManager : MonoBehaviour
 {
+    public static GameStateManager Instance;
+    
     public enum GamePhase
     {
         None,
@@ -20,9 +24,11 @@ public class GameStateManager : MonoBehaviour
     private ShopManager _shopManager;
     private MusicManager _musicManager;
     private TutorialManager _tutorialManager;
+
+    public UnityEvent StartDialogue;
     
     private PaperUI _paperUI;
-    private LoseUI _loseUI;
+    [SerializeField] private LoseUI loseUI;
     
     private GamePhase _gamePhase = GamePhase.None;
     
@@ -30,14 +36,16 @@ public class GameStateManager : MonoBehaviour
     public GamePhase Phase => _gamePhase;
 
     void Awake()
-    {
+    {   
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
+        
         _roundManager = FindFirstObjectByType<RoundManager>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
         
         _paperUI = FindFirstObjectByType<PaperUI>();
-        _loseUI = FindFirstObjectByType<LoseUI>();
     }
 
     private void Start()
@@ -85,6 +93,7 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
+                AnimationManager.Instance.SetTriggerAnimationState("Game");
                 break;
             case GamePhase.Tutorial:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
@@ -101,17 +110,20 @@ public class GameStateManager : MonoBehaviour
                 _shopManager.EnterShop();
                 break;
             case GamePhase.Dialogue:
+                AnimationManager.Instance.SetTriggerAnimationState("Dialog");
                 _musicManager.SetState(MusicManager.MusicState.Dialogue);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
+                StartDialogue.Invoke();
                 break;
             case GamePhase.Menu:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
-                
                 break;
             case GamePhase.Win:
                 _musicManager.SetState(MusicManager.MusicState.None);
@@ -120,7 +132,7 @@ public class GameStateManager : MonoBehaviour
             case GamePhase.Lose:
                 _musicManager.SetState(MusicManager.MusicState.None);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
-                _loseUI.gameObject.SetActive(true);
+                loseUI.gameObject.SetActive(true);
                 break;
         }
     }

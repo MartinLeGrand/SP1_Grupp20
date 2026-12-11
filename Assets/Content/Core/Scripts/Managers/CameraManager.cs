@@ -6,10 +6,20 @@ using Unity.VisualScripting;
 
 public class CameraManager : MonoBehaviour
 {
+    public static CameraManager Instance;
+    
     public enum ELookDirection
     {
         Up,
         Down
+    }
+    
+    [Flags]
+    public enum BlockCameraMovement
+    {
+        None = 0,
+        DiceManager = 1,
+        Dealer = 2
     }
 
     [SerializeField] private CinemachineBrain cinemachineBrain;
@@ -21,17 +31,29 @@ public class CameraManager : MonoBehaviour
     [SerializeField] private int inactivePriority = 0;
     
     private DiceManager _diceManager;
+    
+    private BlockCameraMovement _lookBlockReasons;
 
     private ELookDirection _lookDirection = ELookDirection.Up;
     public ELookDirection LookDirection => _lookDirection;
 
-    private void Update()
+    public void ReportCamSwitchBlock(BlockCameraMovement reason)
     {
-        //Debug.Log("LookDirection: " + LookDirection);
+        if (reason == BlockCameraMovement.None) return;
+        
+        _lookBlockReasons |= reason;
+    }
+
+    public void ReportCamSwitchUnblock(BlockCameraMovement reason)
+    {
+        if (reason == BlockCameraMovement.None) return;
+        _lookBlockReasons &= ~reason;
     }
 
     private void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         _diceManager = FindFirstObjectByType<DiceManager>();
     }
 
@@ -62,12 +84,11 @@ public class CameraManager : MonoBehaviour
     
     public void SetLookDirection(ELookDirection direction)
     {
+        if (_lookBlockReasons != BlockCameraMovement.None) return;
+        
         if (_lookDirection == direction)
             return;
 
-        if (_diceManager.State != DiceManager.RollState.Finished)
-            return;
-        
         _lookDirection = direction;
         ApplyLookDirection(direction);
     }

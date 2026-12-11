@@ -19,8 +19,11 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private CameraManager _cameraManager;
     
     [SerializeField] private RadialProgress magnifyingGlassRadialProgress;
+    [SerializeField] private GameObject raycastOrigin;
 
     private bool _returningToDock = false;
+
+    private TooltipMagnifyingGlass _currentTooltip;
 
     // Used if no dock is assigned: return to where the glass started
     private Vector3 _startPosition;
@@ -42,11 +45,6 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     {
         if (_mouseInteractor != null)
             _mouseInteractor.ResumeInteraction(gameObject);
-    }
-
-    private void Update()
-    {
-        
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -105,6 +103,68 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
         // Kill leftover momentum from being held so it doesn't fight the return
         _rigidbody.linearVelocity = Vector3.zero;
+    }
+    
+    private Vector3 GetSphereCastCentre()
+    {
+        Physics.Raycast(raycastOrigin.transform.position, Vector3.down, out RaycastHit hit);
+        
+        return hit.point;
+    }
+
+    private void SetTooltipFrame()
+    {
+        TooltipMagnifyingGlass tooltip = GetTargetTooltip();
+
+        if (tooltip == null)
+        {
+            RemoveTooltip();
+            return;
+        }
+
+        if (tooltip == _currentTooltip)
+        {
+            ShowSameTooltip();
+            return;
+        }
+        
+        
+        
+        _currentTooltip = tooltip;
+    }
+
+    private void RemoveTooltip()
+    {
+        Debug.LogError("RemoveTooltip Not Implemented");
+    }
+
+    private void ShowSameTooltip()
+    {
+        Debug.LogError("ShowSameTooltip Not Implemented");
+    }
+    
+    
+    private TooltipMagnifyingGlass GetTargetTooltip()
+    {
+        float closestDistance = float.MaxValue;
+        TooltipMagnifyingGlass tooltip = null;
+        
+        Vector3 centre = GetSphereCastCentre();
+        
+        RaycastHit[] raycastHits = Physics.SphereCastAll(centre, 10, new Vector3(0,0,0));
+        
+        foreach (RaycastHit hit in raycastHits)
+        {
+            if (!hit.collider.gameObject.TryGetComponent(out TooltipMagnifyingGlass component)) continue;
+            
+            float testDistance = Vector3.Distance(centre, component.transform.position);
+            if (testDistance < closestDistance)
+            {
+                closestDistance = testDistance;
+                tooltip = component;
+            }
+        }
+        return tooltip;
     }
 
     private void FixedUpdate()

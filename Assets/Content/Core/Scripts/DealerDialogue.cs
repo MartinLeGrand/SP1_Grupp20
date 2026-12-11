@@ -17,12 +17,17 @@ public class DealerDialogue : MonoBehaviour
     private List<string> newChoices;
     private List<int> newDialogueIndex;
     private List<bool> newSkipChoiceIndex;
+    [SerializeField]
+    private AudioClip[] talkSound;
 
+    private AudioSource _audioSource;
+    
     private void Awake()
     {
         newChoices = new List<string>();
         newDialogueIndex = new List<int>();
         newSkipChoiceIndex = new List<bool>();
+        _audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -118,15 +123,22 @@ public class DealerDialogue : MonoBehaviour
     {
         _isTyping = true;
         _dialogueUI.SetDialogueText("");
-        
+        AnimationManager.Instance.SetBoolAnimationState("Talking", _isTyping);
+        int sound = 0;
         // types out one letter at the time fron the dialogueIndex
         foreach (char letter in dialogueData.dialogueLines[_dialogueIndex])
         {
             _dialogueUI.SetDialogueText(_dialogueUI.dialogueText.text += letter);
             // waits a little before typing the next letter
+            if (sound % 3 == 0)
+            {
+                IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, 1,1,1);
+            }
+            sound++;
             yield return new WaitForSeconds(dialogueData.typingSpeed);
         }
         _isTyping = false;
+        AnimationManager.Instance.SetBoolAnimationState("Talking", _isTyping);
         
         // if autoProgresslines length is bigger than dialogueIndex and if the index is ticked as autoProgress
         if (dialogueData.autoProgressLines.Count > _dialogueIndex && dialogueData.autoProgressLines[_dialogueIndex])
@@ -247,6 +259,9 @@ public class DealerDialogue : MonoBehaviour
         _dialogueUI.ClearChoices();
         _dialogueUI.SetDialogueText("");
         _dialogueUI.ShowDialogue(false);
+        // NEEDS TO GET REMOVED ASAP, JUST A QUICK FIX TO MAKE IT WORK
+        GameStateManager.Instance.SetPhase(GameStateManager.GamePhase.Game);
+        AnimationManager.Instance.SetTriggerAnimationState("Dialog");
     }
     
 }

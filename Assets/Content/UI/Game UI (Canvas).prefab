@@ -364,13 +364,33 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 292827922170230842, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DEBUGSHOOT
+      objectReference: {fileID: 0}
+    - target: {fileID: 984815378231645184, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -404.3945
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256411011198373451, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1470062040041204133, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -422.7
       objectReference: {fileID: 0}
+    - target: {fileID: 2459224991513542216, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2571924292501606887, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
       propertyPath: m_Name
       value: Debug
+      objectReference: {fileID: 0}
+    - target: {fileID: 2571924292501606887, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2958866500239071687, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -476,8 +496,29 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8243662090200896291, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DEBUGCHEATBAG
+      objectReference: {fileID: 0}
+    - target: {fileID: 8243662090200896291, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CheatingManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283352455233650960, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DEBUGCHEATREROLL
+      objectReference: {fileID: 0}
+    - target: {fileID: 8283352455233650960, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CheatingManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8959244887334679841, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4486130876972866820, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a9535e2503207ef4fa7250b5d7207547, type: 3}

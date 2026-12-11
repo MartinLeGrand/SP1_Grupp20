@@ -24,6 +24,7 @@ public class RoundManager : MonoBehaviour
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private CameraManager _cameraManager;
+    private MusicManager _musicManager;
     private DiceManager.RollResult _result;
     public GameObject ButtonPanel;
 
@@ -39,6 +40,7 @@ public class RoundManager : MonoBehaviour
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
+        _musicManager = FindFirstObjectByType<MusicManager>();
     }
     
     // allows other scripts to set the state of the round
@@ -81,6 +83,7 @@ public class RoundManager : MonoBehaviour
                 SetPhase(RoundPhase.Game);
                 break;
             case RoundPhase.Game: // enables interaction with dice and bag
+                CameraManager.Instance.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.Dealer);
                 _diceManager.SetAllLocked(false);
                 // show submit button?
                 break;
@@ -100,7 +103,6 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Incorrect: // disables interaction with dice and bag, shoots and sets back the phase to game
                 _diceManager.SetAllLocked(true); 
-                _revolverSystem.Shoot();
                 SetPhase(RoundPhase.Game);
                 break;
             case RoundPhase.Correct: // disables interaction with dice and bag, sends you to gamephase shop
@@ -110,7 +112,9 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
                 _diceManager.SetAllLocked(true); 
-                _cameraManager.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
+                _musicManager.SetState(MusicManager.MusicState.None);
                 // disable other interactions?
                 // small dialogue?
                 break;
