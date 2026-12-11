@@ -995,6 +995,21 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
+  - m_Index: 207
+    m_Metrics:
+      m_Width: 56.96875
+      m_Height: 58.40625
+      m_HorizontalBearingX: 3.59375
+      m_HorizontalBearingY: 56.609375
+      m_HorizontalAdvance: 64.078125
+    m_GlyphRect:
+      m_X: 278
+      m_Y: 467
+      m_Width: 58
+      m_Height: 59
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
   m_CharacterTable:
   - m_ElementType: 1
     m_Unicode: 83
@@ -1215,6 +1230,10 @@ MonoBehaviour:
   - m_ElementType: 1
     m_Unicode: 57
     m_GlyphIndex: 289
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 122
+    m_GlyphIndex: 207
     m_Scale: 1
   m_AtlasTextures:
   - {fileID: 3279721522656516353}
@@ -1443,6 +1462,10 @@ MonoBehaviour:
     m_Y: 562
     m_Width: 59
     m_Height: 89
+  - m_X: 268
+    m_Y: 457
+    m_Width: 77
+    m_Height: 78
   m_FreeGlyphRects:
   - m_X: 53
     m_Y: 76
@@ -1540,10 +1563,6 @@ MonoBehaviour:
     m_Y: 855
     m_Width: 18
     m_Height: 70
-  - m_X: 249
-    m_Y: 457
-    m_Width: 774
-    m_Height: 6
   - m_X: 201
     m_Y: 67
     m_Width: 51
@@ -1576,10 +1595,6 @@ MonoBehaviour:
     m_Y: 330
     m_Width: 731
     m_Height: 36
-  - m_X: 301
-    m_Y: 330
-    m_Width: 722
-    m_Height: 693
   - m_X: 266
     m_Y: 0
     m_Width: 53
@@ -1640,22 +1655,34 @@ MonoBehaviour:
     m_Y: 562
     m_Width: 42
     m_Height: 34
-  - m_X: 268
-    m_Y: 457
-    m_Width: 755
-    m_Height: 105
   - m_X: 271
     m_Y: 651
     m_Width: 752
     m_Height: 372
-  - m_X: 297
-    m_Y: 457
-    m_Width: 726
-    m_Height: 566
   - m_X: 238
     m_Y: 651
     m_Width: 785
     m_Height: 28
+  - m_X: 249
+    m_Y: 457
+    m_Width: 19
+    m_Height: 6
+  - m_X: 301
+    m_Y: 330
+    m_Width: 722
+    m_Height: 127
+  - m_X: 345
+    m_Y: 330
+    m_Width: 678
+    m_Height: 693
+  - m_X: 268
+    m_Y: 535
+    m_Width: 755
+    m_Height: 27
+  - m_X: 297
+    m_Y: 535
+    m_Width: 726
+    m_Height: 488
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
     m_LigatureSubstitutionRecords:

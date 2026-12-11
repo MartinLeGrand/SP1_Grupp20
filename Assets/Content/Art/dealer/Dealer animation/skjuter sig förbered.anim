@@ -6889,7 +6889,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -6901,7 +6901,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -6913,7 +6913,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7213,7 +7213,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7225,7 +7225,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -7237,7 +7237,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/HAND PISTOL SIDA/TRIGER  PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
