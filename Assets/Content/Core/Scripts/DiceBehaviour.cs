@@ -436,7 +436,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
                 Mathf.LerpUnclamped(startPos.y, bagTarget.y, y),
                 Mathf.LerpUnclamped(startPos.z, bagTarget.z, xz));
             transform.localScale = Vector3.LerpUnclamped(startScale, endScale, EvalCurve(scaleCurve, t));
-            Debug.Log(transform.localScale);
+
             yield return null;
         }
 
