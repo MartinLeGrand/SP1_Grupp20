@@ -19,7 +19,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0, z: 55.042}
+        value: {x: 0, y: 0, z: 76.006}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -28,7 +28,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 1.3333334
-        value: {x: 0, y: 0, z: 55.042}
+        value: {x: 0, y: 0, z: 76.006}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -37,7 +37,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 2.6833334
-        value: {x: 0, y: 0, z: 55.042}
+        value: {x: 0, y: 0, z: 76.006}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -46,7 +46,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 3.8833334
-        value: {x: 0, y: 0, z: 55.042}
+        value: {x: 0, y: 0, z: 76.006}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -55,7 +55,7 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 5.1666665
-        value: {x: 0, y: 0, z: 55.042}
+        value: {x: 0, y: 0, z: 76.006}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -1878,7 +1878,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1887,7 +1887,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1896,7 +1896,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 2.6833334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1905,7 +1905,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 3.8833334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1914,7 +1914,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 5.1666665
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1935,7 +1935,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1944,7 +1944,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1953,7 +1953,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 2.6833334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1962,7 +1962,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 3.8833334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -1971,7 +1971,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 5.1666665
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -4488,7 +4488,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 55.042
+        value: 76.006
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -4497,7 +4497,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.3333334
-        value: 55.042
+        value: 76.006
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -4506,7 +4506,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 2.6833334
-        value: 55.042
+        value: 76.006
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -4515,7 +4515,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 3.8833334
-        value: 55.042
+        value: 76.006
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -4524,7 +4524,7 @@ AnimationClip:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 5.1666665
-        value: 55.042
+        value: 76.006
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -7506,7 +7506,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7515,7 +7515,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7524,7 +7524,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 2.6833334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7533,7 +7533,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 3.8833334
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7542,7 +7542,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 5.1666665
-        value: 1
+        value: 0
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7563,7 +7563,7 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7572,7 +7572,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 1.3333334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7581,7 +7581,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 2.6833334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7590,7 +7590,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 3.8833334
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -7599,7 +7599,7 @@ AnimationClip:
         outWeight: 0
       - serializedVersion: 3
         time: 5.1666665
-        value: 0
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -10254,7 +10254,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/MUSCTAS BAS H
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -10266,7 +10266,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/MUSCTAS BAS H
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -10278,7 +10278,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
+    path: dealer/HUVUD/MUSCTAS BAS H
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -10542,7 +10542,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: dealer/HUVUD/MUSCTAS BAS H
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -10554,7 +10554,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: dealer/HUVUD/MUSCTAS BAS H
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -10566,7 +10566,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: dealer/HUVUD/MUSCTAS BAS H
+    path: dealer/HUVUD/HAND PISTOL SIDA/TUME PISTOL SIDA
     classID: 4
     script: {fileID: 0}
     flags: 0

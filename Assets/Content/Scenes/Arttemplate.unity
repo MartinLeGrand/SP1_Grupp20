@@ -1598,7 +1598,7 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.9056604, g: 0.7766999, b: 0.61089355, a: 1}
-  m_Intensity: 1.11
+  m_Intensity: 9.21
   m_Range: 10
   m_SpotAngle: 129.72855
   m_InnerSpotAngle: 118.90714
@@ -1945,6 +1945,10 @@ PrefabInstance:
     - target: {fileID: -1831712788396940799, guid: 0a301beb4014a6541bd63818f1eb5987, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: -1831712788396940799, guid: 0a301beb4014a6541bd63818f1eb5987, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8000619
       objectReference: {fileID: 0}
     - target: {fileID: -319002358743499283, guid: 0a301beb4014a6541bd63818f1eb5987, type: 3}
       propertyPath: m_LocalPosition.z
