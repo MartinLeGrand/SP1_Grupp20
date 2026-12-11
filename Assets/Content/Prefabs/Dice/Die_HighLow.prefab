@@ -42,11 +42,23 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9e74f25fc886ff545b31b1b58e1c9d6c, type: 2}
     - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: tooltipText
-      value: 'This is an extreme six sided die.
+      value: 'This is an extreme die.
 
 
-        It has the numbers 0 and
-        7.'
+        It has only the numbers 0 and 7.
+
+
+        <i>50/50
+
+
+        Scary?
+
+
+        Thrilling
+
+
+        Rewarding,
+        devestating'
       objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x
