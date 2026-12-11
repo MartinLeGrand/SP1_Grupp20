@@ -1274,6 +1274,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5220184872034666469, guid: 6f68c4e1b04d00f4d9d273f2e1fb3eb2, type: 3}
   m_PrefabInstance: {fileID: 8829676121501799588}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &911462685 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1826197037080127716, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
+  m_PrefabInstance: {fileID: 5725313488049216766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &945885972
 GameObject:
   m_ObjectHideFlags: 0
@@ -3535,6 +3540,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 355319826}
     m_Modifications:
+    - target: {fileID: 1226213058700994181, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: tooltipText
+      value: "This is your dice bag.\n\nYou must have 5 dice on the table to submit.\n\nUnless
+        you own certain upgrades, or own less than 5 dice.\n\n\n<i>Your gift from
+        him. \r\n\r\nA place for keeping. \r\n\r\nFilled with only with that which
+        you own. \r\n\r\nHow much can it really hold? \r\r "
+      objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.size
       value: 6
@@ -4182,7 +4194,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1826197037080127716, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5725313488049216773}
   m_SourcePrefab: {fileID: 100100000, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
 --- !u!4 &5725313488049216767 stripped
 Transform:
@@ -4194,12 +4209,27 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4593729488757427745, guid: 667362ed8f9505f47b3df890d7ad72d0, type: 3}
   m_PrefabInstance: {fileID: 5725313488049216766}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 911462685}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35248ddb58ff2c64ea601fbe84a4a8f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
+--- !u!114 &5725313488049216773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911462685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
+  tooltipText: "This is the game notes. \r\n\r\n<i>He is in control of the notes.
+    \r\n\r\nCoal upon bleak paper. \r\n\r\n-Rising numbers, threatening. \r\n\r\n-Symbols,
+    a warning. \r\n\r\n-Chamber, deciding."
 --- !u!1001 &5946885521382536409
 PrefabInstance:
   m_ObjectHideFlags: 0

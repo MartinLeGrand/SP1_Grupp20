@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: tooltipText
-      value: 'This is a standard six sided die.
-
-
-        It has the numbers 1, 2,
-        3, 4, 5, and 6.'
+      value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
+        its faces. \r\n\r\nHow many times have they rolled against this table? \r\n\r\n<i>Complete
+        chance. \r\n\r\nThat is the essence of this item. \r\n\r\nHe filled it with
+        chaos. \r\n\r\nMade for temptation. \r\n\r\nIt all has a purpose. \r\n\r\nCan
+        you see it? "
       objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x
