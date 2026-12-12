@@ -435,14 +435,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: 'This is the bag you will take dice from.
-
-
-    You must have 5 dice
-    on the table to submit.
-
-    This is unless you have dice upgrades, or own less
-    than 5 dice.'
+  tooltipText: "This is your dice bag.\n\nYou must have 5 dice on the table to submit.\n\nUnless
+    you own certain upgrades, or own less than 5 dice.\n\n\n<i>Your gift from him.
+    \r\n\r\nA place for keeping. \r\n\r\nFilled only with that which you own. \r\n\r\nHow
+    much can it really hold? \r\r "
 --- !u!114 &1689379306318713949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -457,22 +453,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DiceBag
   holdTimeToInteract: 0.5
   dice:
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  - {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
-  - {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
-  - {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-  - {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-  - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
-  - {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
   outline: {fileID: 3820048349324396523}
   diceIntoBagSounds:
   - {fileID: 8300000, guid: b5a41019fd33ecb4da92ea88919acb45, type: 3}

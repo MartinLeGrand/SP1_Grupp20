@@ -19,7 +19,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     [SerializeField] private float holdTimeToInteract = 0.5f;
     
-    [SerializeField] private List<DieDefinition> dice;
+    [SerializeField] private List<DieInstance> dice;
     
     [FormerlySerializedAs("_outline")]
     [Header("References")]
@@ -104,7 +104,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         if (gameObject.TryGetComponent<DiceBehaviour>(out var die))
         {
             if (die.State == DiceBehaviour.DieState.Returning) return false;
-            if (die.IsFresh || die.Definition == null) return false;
+            if (die.IsFresh || die.Instance == null) return false;
             if (die.IsCocked) return false;
             
             return true;
@@ -118,7 +118,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         _cheatingManager.ReportCheat(CheatingManager.CheatType.ReturnedToBag);
         
-        AddDie(die.Definition);
+        AddDie(die.Instance);
         _diceManager.DetachDie(die);
         die.PlayReturnToBag(true, ReturnTarget);
 
@@ -135,11 +135,11 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     }
     
     // Will be used later in the shop
-    public void AddDie(DieDefinition definition)
+    public void AddDie(DieInstance instance)
     {
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceIntoBagSounds, _audioSource, 1, 1, 1);
-        if (definition != null)
-            dice.Add(definition);
+        if (instance != null)
+            dice.Add(instance);
     }
 
     public BagDrawReturn DrawDieFromBag(bool overRideDiceLimit)
@@ -155,18 +155,21 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         int diceToDraw = Random.Range(0, dice.Count);
         
-        DieDefinition definition = dice[diceToDraw];
+        DieInstance instance = dice[diceToDraw];
 
-        if (definition == null)
+        if (instance == null)
+            return BagDrawReturn.Error;
+
+        if (instance.DieDefinition == null)
             return BagDrawReturn.Error;
         
         dice.RemoveAt(diceToDraw);
         
-        GameObject die = Instantiate(definition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
+        GameObject die = Instantiate(instance.DieDefinition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
 
         if (die.TryGetComponent<DiceBehaviour>(out var diceBehaviour))
         {
-            diceBehaviour.Definition = definition;
+            diceBehaviour.Instance = instance;
             diceBehaviour.SetDieFresh(true);
         }
 
@@ -214,7 +217,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
                 
                 break;
             case BagDrawReturn.Error: /* only happens if die prefab is set up wrong */    
-                dice.RemoveAll(d => d == null || d.prefab == null);
+                dice.RemoveAll(d => d == null || d.DieDefinition == null || d.DieDefinition.prefab == null);
                 Debug.LogWarning("Bag contained invalid die. All invalid dice removed from bag, check DieDefinitions!", this); 
                 
                 break;

@@ -175,8 +175,8 @@ public class DiceManager : MonoBehaviour
         foreach (DiceBehaviour die in new List<DiceBehaviour>(_allDice))
         {
             if (die == null || die.State == DiceBehaviour.DieState.Returning) continue;
-            if (die.Definition != null)
-                _diceBag.AddDie(die.Definition);
+            if (die.Instance != null)
+                _diceBag.AddDie(die.Instance);
 
             _returnsInFlight++;
             die.PlayReturnToBag(false, target, () => _returnsInFlight--);

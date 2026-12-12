@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
@@ -49,7 +50,10 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     [Header("THIS DIE")] 
     [Tooltip("This is the die that gets put in the bag when this die is dropped on top of it.")]
-    public DieDefinition Definition;
+    [NonSerialized] public DieInstance Instance;
+
+    [Tooltip("This definition is only used for when this die is manually placed into the world. It has no other uses.")]
+    [SerializeField] private DieDefinition definition;
     
     [Header("References")]
     [SerializeField] private PhysicsMaterial diceMaterial;
@@ -188,10 +192,15 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
 
     private void Start()
     {
+        // if instance is null, set it with a new instance.
+        if (Instance == null && definition == null)
+            Debug.LogWarning("Die doesn't have an instance nor definition, you wont be able to put it back into the bag.");
+        
+        if (Instance == null && definition != null)
+            Instance ??= new DieInstance(definition, new List<EffectInstance>());
         
         // Add itself to the dice manager list of dice
         _diceManager.AddDice(this);
-        
     }
 
     private void FixedUpdate()

@@ -13,6 +13,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
     - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
+    - target: {fileID: 2292545823756812664, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: faces.Array.data[0].value
       value: 4
       objectReference: {fileID: 0}

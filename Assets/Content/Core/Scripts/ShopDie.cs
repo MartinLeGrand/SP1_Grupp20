@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -109,7 +110,9 @@ public class ShopDie : MonoBehaviour, IInteractable
     {
         if (!_shopManager.CanBuy) return;                        // phase == Shop && money decided
         if (!_shopManager.TrySpend(Definition.price, true)) return;     // reject feedback here
-        _diceBag.AddDie(Definition);
+        
+        // Implement effects adding later.
+        _diceBag.AddDie(new DieInstance(definition: Definition, effects: new List<EffectInstance>()));
     }
 
     private void Inspect(bool active)

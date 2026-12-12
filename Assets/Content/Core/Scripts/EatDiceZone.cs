@@ -33,7 +33,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
             if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
                 return false;
             
-            if (die.IsFresh || die.IsCocked || die.Definition == null)
+            if (die.IsFresh || die.IsCocked || die.Instance == null)
                 return false;
             
             return true;

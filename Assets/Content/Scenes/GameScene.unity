@@ -3540,61 +3540,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 355319826}
     m_Modifications:
-    - target: {fileID: 1226213058700994181, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: tooltipText
-      value: "This is your dice bag.\n\nYou must have 5 dice on the table to submit.\n\nUnless
-        you own certain upgrades, or own less than 5 dice.\n\n\n<i>Your gift from
-        him. \r\n\r\nA place for keeping. \r\n\r\nFilled only with that which you
-        own. \r\n\r\nHow much can it really hold? \r\r "
-      objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.size
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[8]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[9]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[10]'
+      propertyPath: dice.Array.data[6].DieDefinition
       value: 
       objectReference: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[11]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
+      propertyPath: dice.Array.data[6].Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[12]'
+      propertyPath: dice.Array.data[6].Effects.Array.data[0].Definition
       value: 
-      objectReference: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
-    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
-      propertyPath: 'dice.Array.data[13]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
+      objectReference: {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
     - target: {fileID: 5207035089365905444, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: m_Name
       value: Bag
