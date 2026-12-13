@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Priestess
   Description: All 0's count as 1's.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

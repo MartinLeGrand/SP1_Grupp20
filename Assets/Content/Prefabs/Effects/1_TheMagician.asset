@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Magician
   Description: +1 for each standard die.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

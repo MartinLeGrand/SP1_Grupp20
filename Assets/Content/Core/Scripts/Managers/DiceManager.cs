@@ -35,6 +35,12 @@ public class DiceManager : MonoBehaviour
             this.BreakdownLines = breakdownLines;
         }
     }
+    
+    private struct ActiveEffect
+    {
+        public ScoredDie Carrier;
+        public EffectInstance Effect;
+    }
 
     public enum RollState
     {
@@ -233,16 +239,69 @@ public class DiceManager : MonoBehaviour
 
     private void ApplyEffects(List<ScoredDie> scoredDice)
     {
+        // we will be splitting the list up into smaller bits, but its already sorted which means
+        // the smaller lists will be sorted too
+        List<ActiveEffect> active = CollectEffects(scoredDice);
+
+        // 1. value remaps first, so consequent effects use the new value of dice
+        foreach (ActiveEffect a in active)
+        {
+            if (a.Effect.Definition is not IEffectValueRemap remap) continue;
+
+            // Self = only the carrier is affected, AllDice = every die is affected
+            if (a.Effect.Definition.EffectScope == EffectScope.Self)
+            {
+                _effectManager.ApplyEffect(a.Effect, scoredDice, _allBreakdownLines,
+                    () => remap.RemapValue(a.Carrier, a.Carrier, a.Effect, _scoringContext));
+            }
+            else
+            {
+                _effectManager.ApplyEffect(a.Effect, scoredDice, _allBreakdownLines, () =>
+                {
+                    foreach (ScoredDie target in scoredDice)
+                        remap.RemapValue(target, a.Carrier, a.Effect, _scoringContext);
+                });
+            }
+        }
+
+        // 2. whole-roll effects
+        foreach (ActiveEffect a in active)
+        {
+            if (a.Effect.Definition is IEffectWholeRollEffect whole)
+                _effectManager.ApplyEffect(a.Effect, scoredDice, _allBreakdownLines,
+                    () => whole.ModifyRoll(scoredDice, a.Carrier, a.Effect, _scoringContext));
+        }
+
+        // 3: flat bonuses
+        foreach (ActiveEffect a in active)
+        {
+            if (a.Effect.Definition is not IEffectFlatBonus flat) continue;
+
+            int bonus = flat.GetBonus(scoredDice, a.Carrier, a.Effect, _scoringContext);
+            if (bonus != 0)
+                _allBreakdownLines.Add(new BreakdownLine(a.Effect.Definition.Name, bonus, string.Empty));
+        }
+    }
+
+    // make a big list of each arcana in play and sort it by arcana number
+    private List<ActiveEffect> CollectEffects(List<ScoredDie> scoredDice)
+    {
+        List<ActiveEffect> active = new List<ActiveEffect>();
+
         foreach (ScoredDie die in scoredDice)
         {
             foreach (EffectInstance effect in die.die.Instance.Effects)
             {
-                if (effect.Definition is IEffectValueRemap remap)
-                {
-                    _effectManager.ApplyEffect(effect, scoredDice, _allBreakdownLines,() => remap.RemapValue(die, die, effect, _scoringContext));
-                }
+                if ((effect.Definition.EffectContext & _scoringContext.Context) == 0)
+                    continue;
+                
+                active.Add(new ActiveEffect { Carrier = die, Effect = effect });
             }
         }
+        
+        // only works if there is at most 1 of each arcana in play at a time
+        active.Sort((a, b) => a.Effect.Definition.ArcanaNumber.CompareTo(b.Effect.Definition.ArcanaNumber));
+        return active;
     }
 
     private void SetPaperUI(RollResult rollResult)

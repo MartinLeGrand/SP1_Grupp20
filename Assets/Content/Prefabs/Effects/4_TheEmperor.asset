@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Emperor
   Description: +2 for each die in the longest connecting string of values.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Sun
   Description: +1 Max Dice.
   CardSprite: {fileID: 0}
-  EffectContext: 0
+  EffectContext: 1
+  EffectScope: 0

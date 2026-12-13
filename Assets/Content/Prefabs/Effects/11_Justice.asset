@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: Justice
   Description: +2 per shot survived this round.
   CardSprite: {fileID: 0}
-  EffectContext: 0
+  EffectContext: 1
+  EffectScope: 0

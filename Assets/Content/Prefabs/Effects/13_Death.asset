@@ -17,4 +17,5 @@ MonoBehaviour:
   Description: When you would have gotten shot, this die will instead be removed
     and the game will continue.
   CardSprite: {fileID: 0}
-  EffectContext: 0
+  EffectContext: 1
+  EffectScope: 0

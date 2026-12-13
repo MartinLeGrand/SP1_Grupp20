@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The World
   Description: +5 to roll result.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

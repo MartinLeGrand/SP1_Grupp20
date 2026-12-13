@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Star
   Description: +5 if the bag is empty when submitting.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

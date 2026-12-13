@@ -17,4 +17,4 @@ MonoBehaviour:
   Description: All 6's count as 7's.
   CardSprite: {fileID: 0}
   EffectContext: -1
-  EffectScope: 0
+  EffectScope: 1

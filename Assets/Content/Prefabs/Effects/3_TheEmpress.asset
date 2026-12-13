@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Empress
   Description: +2 for each unique dice type on the table.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

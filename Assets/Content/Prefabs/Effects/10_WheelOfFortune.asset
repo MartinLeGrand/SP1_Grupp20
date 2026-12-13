@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: Wheel of Fortune
   Description: 75% chance for an eaten die to return to the bag.
   CardSprite: {fileID: 0}
-  EffectContext: 0
+  EffectContext: 1
+  EffectScope: 0

@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Chariot
   Description: +5 money in the shop.
   CardSprite: {fileID: 0}
-  EffectContext: 1
+  EffectContext: -1
+  EffectScope: 0

@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Moon
   Description: +1 Max Dice per 2 bullets in the revolver.
   CardSprite: {fileID: 0}
-  EffectContext: 0
+  EffectContext: 1
+  EffectScope: 0

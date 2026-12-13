@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: Judgement
   Description: +10, but -1 per die in your deck.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

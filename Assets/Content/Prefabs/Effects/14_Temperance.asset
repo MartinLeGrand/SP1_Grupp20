@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: Temperance
   Description: +5 if all values are different.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

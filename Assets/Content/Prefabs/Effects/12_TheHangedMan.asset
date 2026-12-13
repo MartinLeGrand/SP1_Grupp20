@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Hanged Man
   Description: +6, but the revolver always has at least 2 bullets.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

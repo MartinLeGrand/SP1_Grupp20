@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Hierophant
   Description: +2 per unique value.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

@@ -6,9 +6,9 @@ public class TheFoolEffect : EffectDefinition, IEffectValueRemap
     // The Fool's logic goes here once IEffectValueRemap has methods.
     void IEffectValueRemap.RemapValue(ScoredDie target, ScoredDie carrier, EffectInstance effect, ScoringContext scoringContext)
     {
-        if (carrier.RawValue == 6)
+        if (target.RawValue == 6)
         {
-            carrier.Value = 7;
+            target.Value = 7;
         }
     }
 }

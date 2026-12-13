@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: Strength
   Description: The lowest value is counted twice.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0
