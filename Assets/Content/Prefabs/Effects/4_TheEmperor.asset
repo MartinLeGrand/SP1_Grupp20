@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f04145e45b27b814889b064efaab44e8, type: 3}
   m_Name: 4_TheEmperor
   m_EditorClassIdentifier: Assembly-CSharp::TheEmperorEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 4
+  Name: The Emperor
+  Description: +2 for each die in the longest connecting string of values.
   CardSprite: {fileID: 0}
+  EffectContext: 2

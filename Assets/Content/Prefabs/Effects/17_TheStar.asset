@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 842c1bcdca27d8f46802faf0a98e8d7f, type: 3}
   m_Name: 17_TheStar
   m_EditorClassIdentifier: Assembly-CSharp::TheStarEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 17
+  Name: The Star
+  Description: +5 if the bag is empty when submitting.
   CardSprite: {fileID: 0}
+  EffectContext: 2

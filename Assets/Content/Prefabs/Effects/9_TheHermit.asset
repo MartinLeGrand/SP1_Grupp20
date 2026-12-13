@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0137b31ccff0aa14e8dc0dd9c72d977f, type: 3}
   m_Name: 9_TheHermit
   m_EditorClassIdentifier: Assembly-CSharp::TheHermitEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 9
+  Name: The Hermit
+  Description: +1 per die you ate this round.
   CardSprite: {fileID: 0}
+  EffectContext: 0

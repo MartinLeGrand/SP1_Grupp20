@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09872787a0f91984daebb564ddb895b7, type: 3}
   m_Name: 16_TheTower
   m_EditorClassIdentifier: Assembly-CSharp::TheTowerEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 16
+  Name: The Tower
+  Description: All other dice ignored, but the highest is counted 3 times.
   CardSprite: {fileID: 0}
+  EffectContext: 0

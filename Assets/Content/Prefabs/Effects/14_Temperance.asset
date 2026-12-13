@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bc0c8af234d58c468cbe12fd5e302a4, type: 3}
   m_Name: 14_Temperance
   m_EditorClassIdentifier: Assembly-CSharp::TemperanceEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 14
+  Name: Temperance
+  Description: +5 if all values are different.
   CardSprite: {fileID: 0}
+  EffectContext: 2

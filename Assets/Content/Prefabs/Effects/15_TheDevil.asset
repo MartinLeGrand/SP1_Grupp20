@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7b439c59983e7442851b5964ae57053, type: 3}
   m_Name: 15_TheDevil
   m_EditorClassIdentifier: Assembly-CSharp::TheDevilEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 15
+  Name: The Devil
+  Description: +2 per bullet in the revolver.
   CardSprite: {fileID: 0}
+  EffectContext: 0

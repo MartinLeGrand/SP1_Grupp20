@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66874c90fe28b9e4d89952e817f9dc0c, type: 3}
   m_Name: 7_TheChariot
   m_EditorClassIdentifier: Assembly-CSharp::TheChariotEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 7
+  Name: The Chariot
+  Description: +5 money in the shop.
   CardSprite: {fileID: 0}
+  EffectContext: 1

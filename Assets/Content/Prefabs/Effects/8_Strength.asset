@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b89b2d9d9fab62949960a1c9a099ee7f, type: 3}
   m_Name: 8_Strength
   m_EditorClassIdentifier: Assembly-CSharp::StrengthEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 8
+  Name: Strength
+  Description: The lowest value is counted twice.
   CardSprite: {fileID: 0}
+  EffectContext: 2

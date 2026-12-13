@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6925a900a07dcd4a9795941184cd611, type: 3}
   m_Name: 12_TheHangedMan
   m_EditorClassIdentifier: Assembly-CSharp::TheHangedManEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 12
+  Name: The Hanged Man
+  Description: +6, but the revolver always has at least 2 bullets.
   CardSprite: {fileID: 0}
+  EffectContext: 2

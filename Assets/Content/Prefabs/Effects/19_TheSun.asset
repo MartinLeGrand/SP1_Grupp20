@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ec8c5afa9112f14ba0d7ba6ecd6ab41, type: 3}
   m_Name: 19_TheSun
   m_EditorClassIdentifier: Assembly-CSharp::TheSunEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 19
+  Name: The Sun
+  Description: +1 Max Dice.
   CardSprite: {fileID: 0}
+  EffectContext: 0

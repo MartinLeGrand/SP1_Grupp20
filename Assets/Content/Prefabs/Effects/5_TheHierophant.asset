@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0dde918376c3dd74c8a7f5cd2f63eda2, type: 3}
   m_Name: 5_TheHierophant
   m_EditorClassIdentifier: Assembly-CSharp::TheHierophantEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 5
+  Name: The Hierophant
+  Description: +2 per unique value.
   CardSprite: {fileID: 0}
+  EffectContext: 2

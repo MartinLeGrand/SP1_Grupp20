@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 883b929b8c7777f4097c4acf9bdbc249, type: 3}
   m_Name: 21_TheWorld
   m_EditorClassIdentifier: Assembly-CSharp::TheWorldEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 21
+  Name: The World
+  Description: +5 to roll result.
   CardSprite: {fileID: 0}
+  EffectContext: 2

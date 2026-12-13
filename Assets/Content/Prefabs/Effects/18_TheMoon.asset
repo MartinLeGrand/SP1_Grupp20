@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b466479a65f5a7847af8a61fd1ee8bd7, type: 3}
   m_Name: 18_TheMoon
   m_EditorClassIdentifier: Assembly-CSharp::TheMoonEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 18
+  Name: The Moon
+  Description: +1 Max Dice per 2 bullets in the revolver.
   CardSprite: {fileID: 0}
+  EffectContext: 0

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 998411933d12d734abe6e29802133a9d, type: 3}
   m_Name: 6_TheLovers
   m_EditorClassIdentifier: Assembly-CSharp::TheLoversEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 6
+  Name: The Lovers
+  Description: +2 per duplicated value.
   CardSprite: {fileID: 0}
+  EffectContext: 2

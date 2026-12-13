@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19299e5aff860b34b82be4ca4691fbae, type: 3}
   m_Name: 11_Justice
   m_EditorClassIdentifier: Assembly-CSharp::JusticeEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 11
+  Name: Justice
+  Description: +2 per shot survived this round.
   CardSprite: {fileID: 0}
+  EffectContext: 0

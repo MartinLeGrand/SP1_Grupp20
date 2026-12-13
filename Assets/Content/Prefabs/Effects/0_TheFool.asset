@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 0_TheFool
   m_EditorClassIdentifier: Assembly-CSharp::A_TheFoolEffect
   ArcanaNumber: 0
-  Name: 
-  Description: 
+  Name: The Fool
+  Description: All 6's count as 7's.
   CardSprite: {fileID: 0}
+  EffectContext: 2

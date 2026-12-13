@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd225a0bb03bb5b4b8fc90b1cbcedbed, type: 3}
   m_Name: 20_Judgement
   m_EditorClassIdentifier: Assembly-CSharp::JudgementEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 20
+  Name: Judgement
+  Description: +10, but -1 per die in your deck.
   CardSprite: {fileID: 0}
+  EffectContext: 2

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f5a257b13db4334f9d84bfda1a0e612, type: 3}
   m_Name: 2_TheHighPriestess
   m_EditorClassIdentifier: Assembly-CSharp::TheHighPriestess
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 2
+  Name: The Priestess
+  Description: All 0's count as 1's.
   CardSprite: {fileID: 0}
+  EffectContext: 2

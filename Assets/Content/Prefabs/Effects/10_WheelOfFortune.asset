@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dd27b92c914da748aeea81c40fb4bb7, type: 3}
   m_Name: 10_WheelOfFortune
   m_EditorClassIdentifier: Assembly-CSharp::WheelOfFortuneEffect
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 10
+  Name: Wheel of Fortune
+  Description: 75% chance for an eaten die to return to the bag.
   CardSprite: {fileID: 0}
+  EffectContext: 0

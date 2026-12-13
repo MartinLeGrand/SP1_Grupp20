@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d403a1e4bb943c4eb5c2863873e4272, type: 3}
   m_Name: 3_TheEmpress
   m_EditorClassIdentifier: Assembly-CSharp::TheEmpress
-  ArcanaNumber: 0
-  Name: 
-  Description: 
+  ArcanaNumber: 3
+  Name: The Empress
+  Description: +2 for each unique dice type on the table.
   CardSprite: {fileID: 0}
+  EffectContext: 2
