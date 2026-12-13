@@ -19,6 +19,8 @@ public class PaperUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rollResultText;
     [SerializeField] private TextMeshProUGUI individualRolledText;
     [SerializeField] private TextMeshProUGUI moneyText;
+    [SerializeField] private TextMeshProUGUI tarotText;
+    [SerializeField] private TextMeshProUGUI tarotScoreText;
 
     [SerializeField] private GameObject gameUI;
     [SerializeField] private GameObject shopUI;
@@ -58,6 +60,8 @@ public class PaperUI : MonoBehaviour
                 
                 rollResultText.text = "";
                 individualRolledText.text = "";
+                tarotText.text = "";
+                tarotScoreText.text = "";
                 break;
         }
     }
@@ -104,8 +108,17 @@ public class PaperUI : MonoBehaviour
             return;
         }
 
-        string parts = string.Join(", ", result.ScoredDice.Select(d => d.Contribution));
+        string parts = string.Join(", ", result.ScoredDice.Select(d => d.RawValue));
         individualRolledText.text = $"({parts})";
+
+        tarotText.text = "";
+        tarotScoreText.text = "";
+        
+        foreach (BreakdownLine breakdownLine in result.BreakdownLines)
+        {
+            tarotText.text += breakdownLine.Source + "\n";
+            tarotScoreText.text += breakdownLine.Amount + "\n";
+        }
     }
     #endregion
 

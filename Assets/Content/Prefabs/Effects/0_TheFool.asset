@@ -16,4 +16,5 @@ MonoBehaviour:
   Name: The Fool
   Description: All 6's count as 7's.
   CardSprite: {fileID: 0}
-  EffectContext: 2
+  EffectContext: -1
+  EffectScope: 0

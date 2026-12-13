@@ -141,7 +141,7 @@ public class TargetManager : MonoBehaviour
 
     private void GetAboveValue(int blindVersion) // writes out the value needed
     {
-        _paperUI.SetTarget("More than: " + blinds[blindVersion].Target);
+        _paperUI.SetTarget(blinds[blindVersion].Target.ToString());
         _targetType = TargetType.High;
     }
 

@@ -61,6 +61,7 @@ public class DiceManager : MonoBehaviour
     private PickupScript _pickupScript;
     private CameraManager _cameraManager;
     private RevolverSystem _revolverSystem;
+    private EffectManager _effectManager;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
@@ -91,6 +92,7 @@ public class DiceManager : MonoBehaviour
         _paperUI = FindFirstObjectByType<PaperUI>();
         _cameraManager  = FindFirstObjectByType<CameraManager>();
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
+        _effectManager = FindFirstObjectByType<EffectManager>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
@@ -111,15 +113,22 @@ public class DiceManager : MonoBehaviour
             newScoredDie.die = die.die;
             newScoredDie.Definition = die.die.Instance.DieDefinition;
             newScoredDie.RawValue = die.value;
-            newScoredDie.Weight = 1;
             newScoredDie.Value = newScoredDie.RawValue;
+            newScoredDie.Weight = 1;
             
             _scoredDice.Add(newScoredDie);
         }
         
+        // total is for now just the pure die faces
         // first line in the breakdown of our score should be the dice
         _allBreakdownLines.Add(new BreakdownLine("Dice", total, string.Empty));
+
+        _scoringContext = BuildContext();
         
+        ApplyEffects(_scoredDice);
+        
+        // now we set total to be the sum of scored dice instead of raw values for the total roll result
+        total = Sum(_scoredDice);
         
         _rollResult = new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice), new List<ScoredDie>(_scoredDice), new List<BreakdownLine>(_allBreakdownLines));
 
@@ -222,15 +231,35 @@ public class DiceManager : MonoBehaviour
         RefreshRollState();
     }
 
+    private void ApplyEffects(List<ScoredDie> scoredDice)
+    {
+        foreach (ScoredDie die in scoredDice)
+        {
+            foreach (EffectInstance effect in die.die.Instance.Effects)
+            {
+                if (effect.Definition is IEffectValueRemap remap)
+                {
+                    _effectManager.ApplyEffect(effect, scoredDice, _allBreakdownLines,() => remap.RemapValue(die, die, effect, _scoringContext));
+                }
+            }
+        }
+    }
+
     private void SetPaperUI(RollResult rollResult)
     {
         RollResult uiRollResult = new RollResult(rollResult.validRoll, rollResult.value, rollResult.diceResults, rollResult.ScoredDice, rollResult.BreakdownLines);
         _paperUI.SetDiceScore(uiRollResult);
     }
 
-    private void BuildContext(EffectContext effectContext)
+    private ScoringContext BuildContext()
     {
-        _scoringContext = new ScoringContext(effectContext, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Game)
+            _scoringContext = new ScoringContext(EffectContext.Game, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+        
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
+            _scoringContext = new ScoringContext(EffectContext.Shop, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+
+        return  _scoringContext;
     }
 
     private bool IsRollValid()
@@ -326,5 +355,16 @@ public class DiceManager : MonoBehaviour
                 
                 break;
         }
+    }
+    static int Sum(List<ScoredDie> dice)
+    {
+        int sum = 0;
+        
+        foreach (var die in dice)
+        {
+            sum += die.Contribution;
+        }
+        
+        return sum;
     }
 }
