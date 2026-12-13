@@ -4,4 +4,8 @@ using UnityEngine;
 public class TheFoolEffect : EffectDefinition, IEffectValueRemap
 {
     // The Fool's logic goes here once IEffectValueRemap has methods.
+    void IEffectValueRemap.RemapValue(ScoredDie target, ScoredDie carrier, EffectInstance effect, ScoringContext scoringContext)
+    {
+        return;
+    }
 }

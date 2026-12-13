@@ -1,11 +1,9 @@
 using System;
-using System.Diagnostics;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
-using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody))]
 

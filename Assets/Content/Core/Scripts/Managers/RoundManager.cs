@@ -93,8 +93,8 @@ public class RoundManager : MonoBehaviour
                 // show submit button?
                 break;
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total
-                _diceManager.SetAllLocked(true); 
-                _result = _diceManager.CountTotal();
+                _diceManager.SetAllLocked(true);
+                _result = _diceManager.CurrentRollResult;
                 Debug.Log(_result.validRoll);
                 if (_result.validRoll) // checks if when you press the button the result is valid.
                 {

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -96,23 +97,15 @@ public class PaperUI : MonoBehaviour
     public void SetDiceScore(DiceManager.RollResult result)
     {
         rollResultText.text = result.value.ToString();
-        string madeText = null;
-        
-        madeText += "(";
 
-        int index = 0;
-        foreach (DiceManager.DieState i in result.diceResults)
+        if (result.ScoredDice == null || result.ScoredDice.Count == 0)
         {
-            if (index > 0)
-                madeText += " ";
-            index++;
-            madeText += i.value + ",";
+            individualRolledText.text = "";
+            return;
         }
 
-        madeText.Remove(madeText.Length - 1);
-        madeText += ")";
-        
-        individualRolledText.text = madeText;
+        string parts = string.Join(", ", result.ScoredDice.Select(d => d.Contribution));
+        individualRolledText.text = $"({parts})";
     }
     #endregion
 

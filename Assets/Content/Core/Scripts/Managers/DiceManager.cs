@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 
 public class DiceManager : MonoBehaviour
@@ -24,12 +23,16 @@ public class DiceManager : MonoBehaviour
         public bool validRoll;
         public int value;
         public List<DieState> diceResults;
+        public List<ScoredDie> ScoredDice;
+        public List<BreakdownLine> BreakdownLines;
 
-        public RollResult(bool validRoll, int value, List<DieState>  diceResults)
+        public RollResult(bool validRoll, int value, List<DieState> diceResults, List<ScoredDie> scoredDice, List<BreakdownLine> breakdownLines)
         {
             this.validRoll = validRoll;
             this.value = value;
             this.diceResults = diceResults;
+            this.ScoredDice = scoredDice;
+            this.BreakdownLines = breakdownLines;
         }
     }
 
@@ -57,6 +60,7 @@ public class DiceManager : MonoBehaviour
     private PaperUI _paperUI;
     private PickupScript _pickupScript;
     private CameraManager _cameraManager;
+    private RevolverSystem _revolverSystem;
     
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
@@ -66,6 +70,14 @@ public class DiceManager : MonoBehaviour
     private List<DiceBehaviour> _allDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _cockedDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _heldDice = new List<DiceBehaviour>();
+
+    private List<ScoredDie> _scoredDice = new List<ScoredDie>();
+    private List<BreakdownLine> _allBreakdownLines = new List<BreakdownLine>();
+    
+    private RollResult _rollResult;
+    public RollResult CurrentRollResult => _rollResult;
+    
+    private ScoringContext _scoringContext;
     
 
     void Awake()
@@ -78,23 +90,43 @@ public class DiceManager : MonoBehaviour
         _diceBag = FindFirstObjectByType<DiceBag>();
         _paperUI = FindFirstObjectByType<PaperUI>();
         _cameraManager  = FindFirstObjectByType<CameraManager>();
+        _revolverSystem = FindFirstObjectByType<RevolverSystem>();
     }
     
     // CountTotal should include dice value, plus if the dice state is valid
 
-    public RollResult CountTotal()
+    public RollResult CalculateRoll()
     {
         int total = 0;
+        
+        _allBreakdownLines.Clear();
+        _scoredDice.Clear();
         
         foreach (DieState die in _rolledDice)
         {
             total += die.value;
+
+            ScoredDie newScoredDie = new ScoredDie();
+
+            newScoredDie.die = die.die;
+            newScoredDie.Definition = die.die.Instance.DieDefinition;
+            newScoredDie.RawValue = die.value;
+            newScoredDie.Weight = 1;
+            newScoredDie.Value = newScoredDie.RawValue;
+            
+            _scoredDice.Add(newScoredDie);
         }
         
-        // Return roll as a new list for safety
-        _paperUI.SetDiceScore(new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice)));
+        // first line in the breakdown of our score should be the dice
+        _allBreakdownLines.Add(new BreakdownLine("Dice", total, string.Empty));
         
-        return new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice));
+        
+        _rollResult = new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice), new List<ScoredDie>(_scoredDice), new List<BreakdownLine>(_allBreakdownLines));
+
+        SetPaperUI(_rollResult);
+                
+        // return
+        return _rollResult;
     }
     
     public void DetachDie(DiceBehaviour die)
@@ -190,6 +222,17 @@ public class DiceManager : MonoBehaviour
         RefreshRollState();
     }
 
+    private void SetPaperUI(RollResult rollResult)
+    {
+        RollResult uiRollResult = new RollResult(rollResult.validRoll, rollResult.value, rollResult.diceResults, rollResult.ScoredDice, rollResult.BreakdownLines);
+        _paperUI.SetDiceScore(uiRollResult);
+    }
+
+    private void BuildContext(EffectContext effectContext)
+    {
+        _scoringContext = new ScoringContext(effectContext, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+    }
+
     private bool IsRollValid()
     {
         if (_rollState != RollState.Finished || _allDice.Count == 0)
@@ -261,11 +304,14 @@ public class DiceManager : MonoBehaviour
                 if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
                 {
                     SetAllLocked(true);
-                    _shopManager.SetStartingMoney(CountTotal().value);
+                    _rollResult = CalculateRoll();
+                    _shopManager.SetStartingMoney(_rollResult.value);
                 }
                 else if (_gameStateManager.Phase == GameStateManager.GamePhase.Game) // when finished rolling sets the total here
                 {
-                    _targetManager.SubmitDiceTotal(CountTotal().value);
+                    _rollResult = CalculateRoll();
+                    _targetManager.SubmitDiceTotal(_rollResult.value);
+                    SetPaperUI(_rollResult);
                 }
                 else if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
                 {
