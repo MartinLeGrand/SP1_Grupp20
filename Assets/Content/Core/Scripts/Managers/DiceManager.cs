@@ -133,8 +133,11 @@ public class DiceManager : MonoBehaviour
         
         ApplyEffects(_scoredDice);
         
-        // now we set total to be the sum of scored dice instead of raw values for the total roll result
-        total = Sum(_scoredDice);
+        // now we set total to be the sum of the breakdownlines, as that is the only place flat bonuses are stored
+        total = 0;
+        foreach (BreakdownLine line in _allBreakdownLines)
+            total += line.Amount;
+        
         
         _rollResult = new RollResult(IsRollValid(), total, new List<DieState>(_rolledDice), new List<ScoredDie>(_scoredDice), new List<BreakdownLine>(_allBreakdownLines));
 
@@ -312,6 +315,9 @@ public class DiceManager : MonoBehaviour
 
     private ScoringContext BuildContext()
     {
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+            _scoringContext = new ScoringContext(EffectContext.None, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+        
         if (_gameStateManager.Phase == GameStateManager.GamePhase.Game)
             _scoringContext = new ScoringContext(EffectContext.Game, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
         
@@ -414,16 +420,5 @@ public class DiceManager : MonoBehaviour
                 
                 break;
         }
-    }
-    static int Sum(List<ScoredDie> dice)
-    {
-        int sum = 0;
-        
-        foreach (var die in dice)
-        {
-            sum += die.Contribution;
-        }
-        
-        return sum;
     }
 }

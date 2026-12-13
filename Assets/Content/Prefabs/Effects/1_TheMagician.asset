@@ -18,3 +18,4 @@ MonoBehaviour:
   CardSprite: {fileID: 0}
   EffectContext: -1
   EffectScope: 0
+  StandardDie: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
