@@ -48,7 +48,11 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
+<<<<<<< HEAD
     globalScale: 0.06
+=======
+    globalScale: 1
+>>>>>>> 71ee4f1add0a381524124fc7eab7edc4e314cc15
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
@@ -106,7 +110,11 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
+<<<<<<< HEAD
     globalScale: 0.00059999997
+=======
+    globalScale: 0.01
+>>>>>>> 71ee4f1add0a381524124fc7eab7edc4e314cc15
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0
