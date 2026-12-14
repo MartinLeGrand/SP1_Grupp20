@@ -6,6 +6,7 @@ public class TutorialManager : MonoBehaviour
     
     [SerializeField] ToggleVisibility _bagVisibility;
     [SerializeField] ToggleVisibility _paperVisibility;
+    [SerializeField] ToggleVisibility _submitVisibility;
 
 
     private GameStateManager _gameStateManager;
@@ -23,6 +24,11 @@ public class TutorialManager : MonoBehaviour
     public void ShowPaper(bool show)
     {
         _paperVisibility.SetVisibility(show);
+    }
+
+    public void ShowSubmit(bool show)
+    {
+        _submitVisibility.SetVisibility(show);
     }
 
     public void MultipleDiceHeld()
