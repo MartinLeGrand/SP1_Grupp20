@@ -9,8 +9,9 @@ using Random = UnityEngine.Random;
 
 public class DealerDialogue : MonoBehaviour
 {
-    public Dialogue dialogueData;
+    public static DealerDialogue Instance;
     
+    public Dialogue dialogueData;
     
     private DialogueManager _dialogueUI;
     private int _dialogueIndex;
@@ -26,10 +27,12 @@ public class DealerDialogue : MonoBehaviour
     
     // currently just to check if the scene is the game scene so writer can still test
     // remove all if statements and this line when we dont need it anymore
-    private bool isGameScene; 
+    private bool isGameScene;
     
     private void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
         newChoices = new List<string>();
         newDialogueIndex = new List<int>();
         newSkipChoiceIndex = new List<bool>();
@@ -76,10 +79,11 @@ public class DealerDialogue : MonoBehaviour
     }
     
     
-    // maybe better to make this a switch statement and use a enum but that is for later
+    // maybe better to make this a switch statement and use an enum but that is for later
     public void SetDialogueType(int index)
     {
         dialogueData.getToDialogueType = index;
+        DialogActive();
     }
     
     void StartDialogue()
@@ -287,11 +291,12 @@ public class DealerDialogue : MonoBehaviour
         _dialogueUI.ClearChoices();
         _dialogueUI.SetDialogueText("");
         _dialogueUI.ShowDialogue(false);
-        // NEEDS TO GET REMOVED ASAP, JUST A QUICK FIX TO MAKE IT WORK
         if (isGameScene)
         {
             _dialogueUI.FinishedDialogue();
         }
+
+        dialogueData.getToDialogueType = 0;
     }
     
 }
