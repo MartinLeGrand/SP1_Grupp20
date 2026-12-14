@@ -65,13 +65,13 @@ public class CameraManager : MonoBehaviour
     public void OnLookUp(InputAction.CallbackContext context)
     {
         if (context.performed)
-            SetLookDirection(ELookDirection.Up);
+            SetLookDirection(ELookDirection.Up, false);
     }
 
     public void OnLookDown(InputAction.CallbackContext context)
     {
         if (context.performed)
-            SetLookDirection(ELookDirection.Down);
+            SetLookDirection(ELookDirection.Down, false);
     }
 
     public void OnLookToggled(InputAction.CallbackContext context)
@@ -79,12 +79,13 @@ public class CameraManager : MonoBehaviour
         if (context.performed)
             SetLookDirection(_lookDirection == ELookDirection.Up
                 ? ELookDirection.Down
-                : ELookDirection.Up);
+                : ELookDirection.Up
+                , false);
     }
     
-    public void SetLookDirection(ELookDirection direction)
+    public void SetLookDirection(ELookDirection direction, bool force)
     {
-        if (_lookBlockReasons != BlockCameraMovement.None) return;
+        if (_lookBlockReasons != BlockCameraMovement.None || force) return;
         
         if (_lookDirection == direction)
             return;
@@ -92,9 +93,17 @@ public class CameraManager : MonoBehaviour
         _lookDirection = direction;
         ApplyLookDirection(direction);
     }
-    
-    // public void TRYLOOKUP()
 
+    public void LookUp(bool force)
+    {
+        SetLookDirection(ELookDirection.Up, force);
+    }
+
+    public void LookDown(bool force)
+    {
+        SetLookDirection(ELookDirection.Down, force);
+    }
+    
     private void ApplyLookDirection(ELookDirection direction)
     {
         if (_cameraTable != null)

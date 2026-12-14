@@ -118,7 +118,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
                 _tutorialManager.ShowSubmit(false);
-                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up, true);
                 CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
                 StartDialogue.Invoke();
                 break;

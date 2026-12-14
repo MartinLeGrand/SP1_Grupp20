@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-
-[RequireComponent(typeof(Outline))]
 public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 {
     [SerializeField] private UnityEvent onInteract;

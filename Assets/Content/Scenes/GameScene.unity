@@ -1178,31 +1178,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1833925188}
+      objectReference: {fileID: 6826287750998748997}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: 
+      value: LookDown
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: 
+      value: CameraManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: 
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3166689355662378980, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
     - {fileID: 148089919093939877, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+    - {fileID: 4847983840736607093, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
     m_RemovedGameObjects:
     - {fileID: 7633725972850785366, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
     m_AddedGameObjects: []
@@ -3694,11 +3695,6 @@ Transform:
   - {fileID: 1451801869667353350}
   m_Father: {fileID: 1226402966}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1833925188 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7882291135617796803, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
-  m_PrefabInstance: {fileID: 6826287750998748994}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1838565428 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5100500363349599411, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
@@ -5314,6 +5310,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1354017333610191347, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
   m_PrefabInstance: {fileID: 6826287750998748994}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6826287750998748997 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4335970225690317606, guid: 2381b4bb4f19ba544aa07914b4ad5640, type: 3}
+  m_PrefabInstance: {fileID: 6826287750998748994}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a103b0462505b044792c921a8ca3bbb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
 --- !u!1001 &7137380931563694082
 PrefabInstance:
   m_ObjectHideFlags: 0
