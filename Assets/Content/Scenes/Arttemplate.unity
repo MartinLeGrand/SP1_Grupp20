@@ -7131,8 +7131,8 @@ Transform:
   m_GameObject: {fileID: 1037578563}
   serializedVersion: 2
   m_LocalRotation: {x: -0.01805643, y: -0.70285636, z: -0.71058464, w: 0.027137056}
-  m_LocalPosition: {x: -0.056, y: 0.051, z: -0.417}
-  m_LocalScale: {x: 0.10409006, y: 0.10409006, z: 0.10409006}
+  m_LocalPosition: {x: -0.0479, y: 0.0972, z: -0.4096}
+  m_LocalScale: {x: 0.040055938, y: 0.040055938, z: 0.040055938}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -7528,8 +7528,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249139179}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06975647, y: 0, z: 0, w: 0.9975641}
-  m_LocalPosition: {x: 0, y: 1.2, z: -4}
+  m_LocalRotation: {x: 0.6427876, y: 0, z: 0, w: 0.7660445}
+  m_LocalPosition: {x: 0, y: 4, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7652,7 +7652,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 40
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
