@@ -33,11 +33,23 @@ public class DialogueManager : MonoBehaviour
 
     private enum ShopkeeperDialogueReaction
     {
-        
+        ClearWithCheat = 160,
+        ClearWithoutCheating = 170,
+        ManyBullets = 180,
+        Intro = 188,
+        Pondering = 195,
+        Free = 204,
+        Low = 210,
+        High = 215,
+        Highest = 220,
+        Gun = 227,
+        GuranteWin = 235
     }
-
+    
+    // to sue for dialogue reactions
     public void SetDialogueType(int index)
-    {
+    {   
+        // if the dialogueData is the dealer dialogue
         if (_dealerDialogue.dialogueData.name == "DealerDialogue")
         {
             switch (index)
@@ -84,11 +96,44 @@ public class DialogueManager : MonoBehaviour
                 
             }
         }
-        else
+        else // anything else, aka just the shopkeeper dialogue
         {
             switch (index)
             {
-                
+                case 1:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithCheat);
+                    break;
+                case 2:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithoutCheating);
+                    break;
+                case 3:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ManyBullets);
+                    break;
+                case 4:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Intro);
+                    break;
+                case 5:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Pondering);
+                    break;
+                case 6:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Free);
+                    break;
+                case 7:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Low);
+                    break;
+                case 8:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.High);
+                    break;
+                case 9:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Highest);
+                    break;
+                case 10:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Gun);
+                    break;
+                case 11:
+                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin);
+                    break;
+
             }
         }
     }
