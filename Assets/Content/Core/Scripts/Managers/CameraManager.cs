@@ -83,12 +83,12 @@ public class CameraManager : MonoBehaviour
                 , false);
     }
     
-    public void SetLookDirection(ELookDirection direction, bool force)
+    
+    public void SetLookDirection(ELookDirection direction, bool force = false)
     {
-        if (_lookBlockReasons != BlockCameraMovement.None || force) return;
+        if (!force && _lookBlockReasons != BlockCameraMovement.None) return;
         
-        if (_lookDirection == direction)
-            return;
+        if (_lookDirection == direction) return;
 
         _lookDirection = direction;
         ApplyLookDirection(direction);
