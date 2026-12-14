@@ -3652,6 +3652,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[3].Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[4].Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[5].Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[6].Effects.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -3664,17 +3676,29 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[3].Effects.Array.data[0].Definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 48eb9872e6f4e204bac225421efdc351, type: 2}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[4].Effects.Array.data[0].Definition
+      value: 
+      objectReference: {fileID: 11400000, guid: fc5b215ddb8547b408017b16147f2cb6, type: 2}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[5].Effects.Array.data[0].Definition
+      value: 
+      objectReference: {fileID: 11400000, guid: e57bd214952c27449804906bfe51bdbb, type: 2}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[6].Effects.Array.data[0].Definition
       value: 
       objectReference: {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[7].Effects.Array.data[0].Definition
       value: 
-      objectReference: {fileID: 11400000, guid: 123b5ffe08ff37c4f8715e3b37c40eec, type: 2}
+      objectReference: {fileID: 11400000, guid: 36ee691d95ae47d438f2f71b8e0760aa, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[8].Effects.Array.data[0].Definition
       value: 
-      objectReference: {fileID: 11400000, guid: e57bd214952c27449804906bfe51bdbb, type: 2}
+      objectReference: {fileID: 11400000, guid: 123b5ffe08ff37c4f8715e3b37c40eec, type: 2}
     - target: {fileID: 5207035089365905444, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: m_Name
       value: Bag

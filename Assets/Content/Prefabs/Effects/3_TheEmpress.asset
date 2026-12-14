@@ -18,3 +18,7 @@ MonoBehaviour:
   CardSprite: {fileID: 0}
   EffectContext: -1
   EffectScope: 0
+  StandardDie: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+  HighLowDie: {fileID: 11400000, guid: 20d685991083c774f9e4ecfd4b270a9e, type: 2}
+  LowDie: {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
+  HighDie: {fileID: 11400000, guid: 2052db5c66e6f584ab81cb190b10db90, type: 2}
