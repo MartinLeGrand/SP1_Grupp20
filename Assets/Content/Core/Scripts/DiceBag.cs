@@ -97,7 +97,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     bool IInteractable.CanInteract()
     {
-        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up || _diceManager.InteractionLocked || !_toggleVisibility.isVisible) return false;
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up || _diceManager.InteractionLocked) return false;
         return true;
     }
 

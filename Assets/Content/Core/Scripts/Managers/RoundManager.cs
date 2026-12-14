@@ -134,6 +134,6 @@ public class RoundManager : MonoBehaviour
 
     private void Load()
     {
-        ButtonPanel.SetActive(true);
+        // ButtonPanel.SetActive(true);
     }
 }
