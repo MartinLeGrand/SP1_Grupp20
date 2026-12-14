@@ -6,6 +6,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
 {
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
+    private CameraManager _cameraManager;
     
 
     [SerializeField] AudioClip[] eatDieSounds;
@@ -13,6 +14,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
 
     private void Awake()
     {
+        _cameraManager = FindFirstObjectByType<CameraManager>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         
@@ -24,7 +26,10 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     void IInteractable.OnInteract(InputAction.CallbackContext context){return;}
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context){return;}
     void IInteractable.OnBecomeCurrentInteractable(bool isInteractable){return;}
-    bool IInteractable.CanInteract(){return true;}
+
+    bool IInteractable.CanInteract()
+    {
+        return _cameraManager.LookDirection == CameraManager.ELookDirection.Down;}
 
     bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
     {

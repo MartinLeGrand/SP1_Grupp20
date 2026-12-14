@@ -117,7 +117,7 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Cheated: // disables interaction with dice and bag, calls on function if cheating happens then goes back to game state
                 _diceManager.SetAllLocked(true); 
-                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up, true);
                 CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
                 _musicManager.SetState(MusicManager.MusicState.None);
                 // disable other interactions?
@@ -128,12 +128,12 @@ public class RoundManager : MonoBehaviour
 
     private void Unload()
     {
-        ButtonPanel.SetActive(false);
+        // ButtonPanel.SetActive(false);
         // AnimationManager.Instance.SetTriggerAnimationState("Game"); // dont know what it does so its disabled for now
     }
 
     private void Load()
     {
-        ButtonPanel.SetActive(true);
+        // ButtonPanel.SetActive(true);
     }
 }

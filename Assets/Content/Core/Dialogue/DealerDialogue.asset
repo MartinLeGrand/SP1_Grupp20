@@ -167,9 +167,9 @@ MonoBehaviour:
   - 
   - 
   - What's that?
-  - You want another bullet?
-  - ...
-  - Yes... it'll be fine.
+  - Ah...
+  - Another bullet it is.
+  - It'll be fine.
   - 
   - 
   - Don't worry.
@@ -177,36 +177,34 @@ MonoBehaviour:
   - Right?
   - 
   - 
-  - Stop with that.
-  - It is getting dangerous now...
+  - I am not fooling around.
+  - It is getting dangerous.
   - Don't end this yet.
   - 
   - 
   - Seriously, I have been warning you.
   - But now...it might just be over.
-  - Okay
+  - The odds are not in your favor anymore.
   - ...
   - 
   - 
   - GUARANTEED LOSS REACTION
   - Now you've done it.
-  - It's full.
+  - It is full.
   - So soon?
-  - You know what happens next.
+  - ...
   - Don't look away...
   - You did this...
   autoProgressLines: 01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
   endDialogueLines: 00000000000000000100000000010000000000000001000000000000010000000100000000000000010000000001000000000000010000000000010000000000000100000000000001000000000000010000000000000000000000010000000000010000000000010000000000010000000000010000000000000100000000000000010000000000000100000000000000000000000100000000000100000000010000000001000000000001000000000000000001
-  autoProgressDelay: 1.75
-  typingSpeed: 0.035
+  autoProgressDelay: 1.35
+  typingSpeed: 0.03
   choices:
   - dialogueIndex: 0
     choices:
     - Why am I here?
     - How long have you been here?
     - How long have I been here?
-    - Where are we?
-    - How do I get out of here?
     - Who made the game?
     - Why are you here?
     - Has anyone ever won before?
@@ -214,8 +212,10 @@ MonoBehaviour:
     - Am I dead?
     - Who are you?
     - What happens if I win?
+    - Where are we?
     - What is the point of this game?
-    nextDialogueIndexes: 0e000000420000003b00000001000000290000001d0000003500000050000000090000002e000000210000004900000016000000
+    - How do I get out of here?
+    nextDialogueIndexes: 0e000000420000003b0000001d0000003500000050000000090000002e0000002100000049000000010000001600000029000000
     skipChoiceIndex: 00000000000000000000000000
     randomChoice: 1
   getToDialogueType: 0

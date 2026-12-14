@@ -93,18 +93,21 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
+                _tutorialManager.ShowSubmit(true);
                 break;
             case GamePhase.Tutorial:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
+                _tutorialManager.ShowSubmit(false);
                 break;
             case GamePhase.Shop:
                 _musicManager.SetState(MusicManager.MusicState.Shop);
                 _paperUI.SetPaperState(PaperUI.PaperState.Shop);
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
+                _tutorialManager.ShowSubmit(false);
                 AnimationManager.Instance.SetTriggerAnimationState("Shop");
                 _shopManager.EnterShop();
                 break;
@@ -112,9 +115,10 @@ public class GameStateManager : MonoBehaviour
                 AnimationManager.Instance.SetTriggerAnimationState("Dialog");
                 _musicManager.SetState(MusicManager.MusicState.Dialogue);
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
-                _tutorialManager.ShowBag(false);
-                _tutorialManager.ShowPaper(false);
-                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up);
+                _tutorialManager.ShowBag(true);
+                _tutorialManager.ShowPaper(true);
+                _tutorialManager.ShowSubmit(false);
+                CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up, true);
                 CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
                 StartDialogue.Invoke();
                 break;
@@ -123,6 +127,7 @@ public class GameStateManager : MonoBehaviour
                 _paperUI.SetPaperState(PaperUI.PaperState.Empty);
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
+                _tutorialManager.ShowSubmit(false);
                 break;
             case GamePhase.Win:
                 _musicManager.SetState(MusicManager.MusicState.None);

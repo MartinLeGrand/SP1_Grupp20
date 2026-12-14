@@ -196,6 +196,10 @@ public class MouseInteractor : MonoBehaviour
             if (!candidate.TryGetComponent<IInteractable>(out var interactable)) continue;
             if (!interactable.CanInteract()) continue;
 
+            // Skip anything that is currently hidden
+            if (candidate.TryGetComponent(out ToggleVisibility toggleVisibility) && !toggleVisibility.isVisible)
+                continue;
+
             float testDistance = Vector3.Distance(transform.position, candidate.transform.position);
             if (testDistance < closestDistance)
             {

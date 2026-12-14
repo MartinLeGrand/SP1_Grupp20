@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-
-[RequireComponent(typeof(Outline))]
 public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 {
     [SerializeField] private UnityEvent onInteract;
@@ -18,7 +16,11 @@ public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 
     private void Awake()
     {
-        _outline = GetComponent<Outline>();
+        if (TryGetComponent(out Outline outline))
+        {
+            _outline = outline;
+        }
+            
         
         _cameraManager = FindFirstObjectByType<CameraManager>();
     }
