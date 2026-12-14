@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [Flags]
 public enum EffectContext
@@ -21,9 +22,9 @@ public abstract class EffectDefinition : ScriptableObject
 {
     public int ArcanaNumber;
     public string Name;
-    [TextArea(5, 8)]
-    public string Description;
-    public Sprite CardSprite;
+    [FormerlySerializedAs("Description")] [TextArea(5, 8)]
+    public string MagnifyingGlassTooltip;
+    public Texture CardSprite;
     public EffectContext EffectContext;
     public EffectScope EffectScope;
 }

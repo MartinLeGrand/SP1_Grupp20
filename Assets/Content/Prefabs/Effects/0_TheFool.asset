@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::A_TheFoolEffect
   ArcanaNumber: 0
   Name: The Fool
-  Description: All 6's count as 7's.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: All 6's count as 7's.
+  CardSprite: {fileID: 2800000, guid: 499eda2e3e0275a4087749ef5748b78d, type: 3}
   EffectContext: -1
   EffectScope: 1
