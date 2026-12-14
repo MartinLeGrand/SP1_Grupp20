@@ -159,28 +159,22 @@ public class CheatingManager : MonoBehaviour
         switch (_revolverSystem.totalBullets)
         {
             case 0:
-                int index = (int)BulletTotal.None;
-                DealerDialogue.Instance.SetDialogueType(index);
-                break;
+               DialogueManager.Instance.SetDialogueType(8);
+               break;
             case 1:
-                index = (int)BulletTotal.One;
-                DealerDialogue.Instance.SetDialogueType(index);
+                DialogueManager.Instance.SetDialogueType(9);
                 break;
             case 2:
-                index = (int)BulletTotal.Two;
-                DealerDialogue.Instance.SetDialogueType(index);
+                DialogueManager.Instance.SetDialogueType(10);
                 break;
             case 3:
-                index = (int)BulletTotal.Three;
-                DealerDialogue.Instance.SetDialogueType(index);
+                DialogueManager.Instance.SetDialogueType(11);
                 break;
             case 4:
-                index = (int)BulletTotal.Four;
-                DealerDialogue.Instance.SetDialogueType(index);
+                DialogueManager.Instance.SetDialogueType(12);
                 break;
             case 6:
-                index = (int)BulletTotal.Six;
-                DealerDialogue.Instance.SetDialogueType(index);
+                DialogueManager.Instance.SetDialogueType(13);
                 break;
             
         }

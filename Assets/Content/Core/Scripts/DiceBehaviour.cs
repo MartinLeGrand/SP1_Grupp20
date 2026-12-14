@@ -478,7 +478,6 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
             case DieState.Locked:
                 SetOutline(OutlineSetting.None);
                 SetLayerRecursive(gameObject, _lockedLayer);
-                
                 break;
             case DieState.NeedsReroll:
                 IsCocked = true;
@@ -608,7 +607,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _topFaceValue = result.value;
 
         if (CheckIfCocked(result.dot))
-        {
+        {   
             SetDieState(DieState.NeedsReroll);
             return false;
         }
