@@ -7,7 +7,7 @@ using Debug = UnityEngine.Debug;
 
 [RequireComponent(typeof(Rigidbody))]
 
-public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
+public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropReceiver
 {
     [Serializable]
     public struct DieFaces
@@ -96,6 +96,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     [SerializeField] private AudioClip[] collisionAudioDieOnDie;
     [SerializeField] private AudioClip[] collisionAudioDieOnTable;
     [SerializeField] private AudioClip[] throwAudioClips;
+    [SerializeField] private AudioClip[] acceptCardSounds;
     
     [Range(0f, 3f)]
     [SerializeField] private float minPitch =  0.5f;
@@ -133,6 +134,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
     private DiceBag _diceBag;
     private CheatingManager _cheatingManager;
     private CameraManager _cameraManager;
+    private GameStateManager _gameStateManager;
     
     // Other components on the dice
     private Outline _outline;
@@ -181,6 +183,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
         _cameraManager  = FindFirstObjectByType<CameraManager>();
         _diceBag = FindFirstObjectByType<DiceBag>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
         
         // Collision layers saved
         _defaultLayer = gameObject.layer;
@@ -326,6 +329,40 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget
         _diceManager.RemoveHeldDie(this);
         _rb.rotation = UnityEngine.Random.rotation;
         SetDieState(DieState.Rolling);
+    }
+    
+    bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
+    {
+        if (droppedObject.TryGetComponent<TarotCardObject>(out var card))
+        {
+            if (_gameStateManager.Phase != GameStateManager.GamePhase.Shop)
+                return false;
+            
+            if (!card.Bought)
+                return false;
+            
+            return true;
+        }
+        // dropped item was not a card, so we dont want it
+        return false;
+    }
+    
+    bool IDropReceiver.ReceiveDrop(GameObject droppedObject)
+    {
+        if (!droppedObject.TryGetComponent<TarotCardObject>(out var card))
+            return false;
+
+        // Instance can be null for a die placed in the world without a definition (see Start)
+        if (Instance == null)
+            return false;
+
+        // Create a per-die runtime copy of the effect and store it on the die's persistent data
+        Instance.Effects.Add(new EffectInstance(card.Effect));
+
+        IPlayRandomAudioClip.PlayRandomAudioClip(acceptCardSounds, _audioSource, 1, 1, 1);
+        Destroy(card.gameObject);
+
+        return true;
     }
 
     
