@@ -6,15 +6,14 @@ public class TheTowerEffect : EffectDefinition, IEffectWholeRollEffect
 {
     void IEffectWholeRollEffect.ModifyRoll(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {   
-        /*
         int highestValue = 0;
         ScoredDie previousHighestDie = null;
         
         foreach (ScoredDie die in dice)
         {
-            if (die.RawValue > highestValue)
+            if (die.Value > highestValue)
             {
-                highestValue = die.RawValue;
+                highestValue = die.Value;
                 if (previousHighestDie != null)
                 {
                     previousHighestDie.Weight = 0;
@@ -26,9 +25,7 @@ public class TheTowerEffect : EffectDefinition, IEffectWholeRollEffect
                 die.Weight = 0;
             }
         }
-
-        carrier.Value = previousHighestDie.RawValue;
-        carrier.Weight = 3;
-        */
+        if (previousHighestDie != null) 
+            previousHighestDie.Weight = 3;
     }
 }

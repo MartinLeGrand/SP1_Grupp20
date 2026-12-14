@@ -147,7 +147,7 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     }
 
 
-    public void ReturnToDock()
+    private void ReturnToDock()
     {
         if (_returningToDock) return;
 
