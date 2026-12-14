@@ -1,7 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "7_TheChariot", menuName = "Dice/Effects/7 The Chariot")]
-public class TheChariotEffect : EffectDefinition
+public class TheChariotEffect : EffectDefinition, IEffectFlatBonus
 {
-    
+    int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
+    {
+        if (GameStateManager.Instance.Phase == GameStateManager.GamePhase.Shop)
+        {
+            return 5;
+        }
+        
+        return 0;
+    }
 }
