@@ -3850,6 +3850,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2040469350}
+    - target: {fileID: 363992647448836008, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1613885509}
+    - target: {fileID: 363992647448836008, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DEBUGPAUSECHEATING
+      objectReference: {fileID: 0}
+    - target: {fileID: 363992647448836008, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CheatingManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 367885207687062065, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -3886,6 +3898,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1613885509}
+    - target: {fileID: 2715277832860059519, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1613885509}
+    - target: {fileID: 2715277832860059519, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DEBUGUNPAUSECHEATING
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715277832860059519, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CheatingManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3077227882106573618, guid: 30de5a394cfdc6343a5a86204e90eacc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

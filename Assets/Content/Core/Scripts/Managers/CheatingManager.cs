@@ -50,6 +50,7 @@ public class CheatingManager : MonoBehaviour
     private CheatType _pendingTypes = CheatType.None;
     private int _pendingDiceCount;
     private bool _resolving;
+    private bool _cheatingPausedDebug = false;
  
     public bool IsResolving => _resolving;
  
@@ -58,7 +59,8 @@ public class CheatingManager : MonoBehaviour
     private bool CheatingPossible =>
         !_resolving
         && _gameStateManager.Phase == GameStateManager.GamePhase.Game
-        && _roundManager.Phase == RoundManager.RoundPhase.Game;
+        && _roundManager.Phase == RoundManager.RoundPhase.Game
+        && _cheatingPausedDebug == false;
     
     
     private void Awake()
@@ -73,6 +75,9 @@ public class CheatingManager : MonoBehaviour
 
     public void DEBUGCHEATREROLL() => ReportCheat(CheatType.Reroll);
     public void DEBUGCHEATBAG() => ReportCheat(CheatType.ReturnedToBag);
+    
+    public void DEBUGPAUSECHEATING() => _cheatingPausedDebug = true;
+    public void DEBUGUNPAUSECHEATING() => _cheatingPausedDebug = false;
     
     /// <summary>
     /// Call once per die that was cheated with. Any number of calls within the same frame
