@@ -3652,6 +3652,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[1].Effects.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[2].Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[3].Effects.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -3675,6 +3683,14 @@ PrefabInstance:
       propertyPath: dice.Array.data[8].Effects.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[1].Effects.Array.data[0].Definition
+      value: 
+      objectReference: {fileID: 11400000, guid: d4ad6c794c8cede42b59bd9e3224bb9c, type: 2}
+    - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: dice.Array.data[2].Effects.Array.data[0].Definition
+      value: 
+      objectReference: {fileID: 11400000, guid: db5a1fc122ceb584f9af89a831caffbf, type: 2}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[3].Effects.Array.data[0].Definition
       value: 
