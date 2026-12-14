@@ -41,6 +41,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     // Other components on the dice
     private GameObject _diceSpawnPoint;
     private AudioSource _audioSource;
+    private ToggleVisibility _toggleVisibility;
     
     private int _tutorialDiceReceived = 0;
     private bool _holdingInteract = false;
@@ -55,6 +56,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _diceSpawnPoint = GameObject.Find("DiceSpawnPoint");
         
         _audioSource = GetComponent<AudioSource>();
+        _toggleVisibility = GetComponent<ToggleVisibility>();
         
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -95,8 +97,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     bool IInteractable.CanInteract()
     {
-        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
-        return !_diceManager.InteractionLocked;
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up || _diceManager.InteractionLocked || !_toggleVisibility.isVisible) return false;
+        return true;
     }
 
     bool IDropReceiver.WillingToReceiveDrop(GameObject gameObject)
