@@ -415,6 +415,7 @@ public class DiceManager : MonoBehaviour
             case RollState.ContainsCockedDice:
                 _rerolling = true;
                 _cameraManager.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.DiceManager);
+                DialogueManager.Instance.SetDialogueType(1);
                 foreach (DiceBehaviour die in _cockedDice)
                     die.SetOutline(DiceBehaviour.OutlineSetting.Cocked);
                 
