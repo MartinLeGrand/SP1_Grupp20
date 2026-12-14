@@ -18,7 +18,11 @@ public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 
     private void Awake()
     {
-        _outline = GetComponent<Outline>();
+        if (TryGetComponent(out Outline outline))
+        {
+            _outline = outline;
+        }
+            
         
         _cameraManager = FindFirstObjectByType<CameraManager>();
     }

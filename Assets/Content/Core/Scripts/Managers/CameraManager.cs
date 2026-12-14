@@ -92,6 +92,8 @@ public class CameraManager : MonoBehaviour
         _lookDirection = direction;
         ApplyLookDirection(direction);
     }
+    
+    // public void TRYLOOKUP()
 
     private void ApplyLookDirection(ELookDirection direction)
     {

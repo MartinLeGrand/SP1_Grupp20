@@ -248,11 +248,14 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
         Collider[] hits = Physics.OverlapSphere(
             centre, lookTargetRange, ~0, QueryTriggerInteraction.Collide);
-        
+    
         foreach (Collider col in hits)
         {
             var component = col.GetComponentInParent<TooltipMagnifyingGlass>();
             if (component == null) continue;
+
+            // Ask the tooltip for permission before it can become a target
+            if (!component.ShowHover()) continue;
 
             float testDistance = Vector3.Distance(centre, component.transform.position);
             if (testDistance < closestDistance)
