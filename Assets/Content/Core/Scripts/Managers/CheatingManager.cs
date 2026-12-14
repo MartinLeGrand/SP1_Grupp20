@@ -16,7 +16,7 @@ public class CheatingManager : MonoBehaviour
         Reroll = 1,
         ReturnedToBag = 2
     }
- 
+    
     // Everything the dealer will need later to react: what happened and how many dice were involved.
     public readonly struct CheatEvent
     {
@@ -29,7 +29,17 @@ public class CheatingManager : MonoBehaviour
             this.diceCount = diceCount;
         }
     }
- 
+
+    private enum BulletTotal
+    {
+        None = 141,
+        One = 152,
+        Two = 158,
+        Three = 163,
+        Four = 168,
+        Six = 175
+    }
+    
     [Header("Timing")]
     [Tooltip("Placeholder pause between the cheat being caught and the revolver firing. " +
              "Replace with dealer dialogue/animation later.")]
@@ -145,7 +155,36 @@ public class CheatingManager : MonoBehaviour
         
         // Apparently this is where we could hook OnCheatDetected, but maybe replace this with UnityEvents.
         OnCheatDetected?.Invoke(cheat);
- 
+        
+        switch (_revolverSystem.totalBullets)
+        {
+            case 0:
+                int index = (int)BulletTotal.None;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            case 1:
+                index = (int)BulletTotal.One;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            case 2:
+                index = (int)BulletTotal.Two;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            case 3:
+                index = (int)BulletTotal.Three;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            case 4:
+                index = (int)BulletTotal.Four;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            case 6:
+                index = (int)BulletTotal.Six;
+                DealerDialogue.Instance.SetDialogueType(index);
+                break;
+            
+        }
+        
         // Code starts another Coroutine, the code after this only starts when this coroutine is finished.
         // The coroutine we are waiting for is what should play the animation of cheating in the dealer.
         yield return PlayDealerCheatReaction(cheat);

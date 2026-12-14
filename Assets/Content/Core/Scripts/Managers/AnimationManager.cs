@@ -6,7 +6,7 @@ public class AnimationManager : MonoBehaviour
     [SerializeField]
     private Animator _animator;
 
-    public bool GetIfCheated(string name) => _animator.GetBool(name);
+    public bool GetBoolStatement(string name) => _animator.GetBool(name);
     
     void Awake()
     {
