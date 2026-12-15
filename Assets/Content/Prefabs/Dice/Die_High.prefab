@@ -36,6 +36,14 @@ PrefabInstance:
       propertyPath: faces.Array.data[5].value
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 2535186102520624777, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 8870755124424325080, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
+    - target: {fileID: 2535186102520624777, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3888179596211678977, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
