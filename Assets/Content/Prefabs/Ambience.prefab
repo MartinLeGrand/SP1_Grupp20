@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5220184872034666469}
   - component: {fileID: 7618886555891483409}
   m_Layer: 0
-  m_Name: Temp Ambience
+  m_Name: Ambience
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

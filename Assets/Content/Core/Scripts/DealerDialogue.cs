@@ -4,6 +4,7 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
@@ -297,5 +298,42 @@ public class DealerDialogue : MonoBehaviour
 
         dialogueData.getToDialogueType = 0;
     }
+
+    #if UNITY_EDITOR
+    private void OnDisable()
+    {
+        if (Utility.ApplicationIsAboutToExitPlayMode() == false)
+        {
+            Debug.Log("exiting playmode");
+            
+            foreach (DialogueChoice choice in dialogueData.choices)
+            {
+                for (int i = 0; i < newChoices.Count; i++)
+                {
+                    choice.choices.Add(newChoices[i]);
+                    choice.nextDialogueIndexes.Add(newDialogueIndex[i]);
+                }
+                newChoices.Clear();
+                newDialogueIndex.Clear();
+                newSkipChoiceIndex.Clear();
+            }
+            
+            
+        }
+    }
+    #endif
+}
+
+public static class Utility
+{
     
+    public static bool ApplicationIsAboutToExitPlayMode()
+    {
+        // checks if we are inside the unity editor
+#if UNITY_EDITOR
+        return EditorApplication.isPlayingOrWillChangePlaymode && Application.isPlaying;
+#else
+            return false;
+#endif
+    }
 }
