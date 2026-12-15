@@ -236,6 +236,18 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0b105282cbb056d4a9542b0199fb2c6e, type: 3}
   - {fileID: 8300000, guid: 62c01877fa25f8a4195ecffdb32cc1c8, type: 3}
   - {fileID: 8300000, guid: b06318b1dc403ce49b737dc21e4f01de, type: 3}
+  - {fileID: 8300000, guid: 27a38974079333d4fb360d5294f7e8ee, type: 3}
+  - {fileID: 8300000, guid: c6de82bdf62a6db4fb931a78d9681cf2, type: 3}
+  - {fileID: 8300000, guid: 265479d0081eb884d91b767bab23bc6c, type: 3}
+  - {fileID: 8300000, guid: ae1073d2dcfa8514795e45983cc3d78a, type: 3}
+  - {fileID: 8300000, guid: 57ba10108b4b5ee49aed65ce9f72f5c7, type: 3}
+  - {fileID: 8300000, guid: 957f6c3c8dda82d43948a33f1badd603, type: 3}
+  - {fileID: 8300000, guid: 707a2c2f3cd3ffe4e9d4c12346cba93e, type: 3}
+  - {fileID: 8300000, guid: 34604b739fad3ed469631d54a658c8a7, type: 3}
+  - {fileID: 8300000, guid: aef0c0b3a801f17479b332c91684d8e0, type: 3}
+  - {fileID: 8300000, guid: a16cdbc773190f94a915ee3f074931a3, type: 3}
+  - {fileID: 8300000, guid: cb676fe2562762d459288125e2463d32, type: 3}
+  - {fileID: 8300000, guid: bd8ac3b745c7aed4e96f949d3ab9a15b, type: 3}
 --- !u!82 &8624396268331715981
 AudioSource:
   m_ObjectHideFlags: 0
