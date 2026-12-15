@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheWorldEffect
   ArcanaNumber: 21
   Name: The World
-  Description: +5 to roll result.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +5 to roll result.
+  CardSprite: {fileID: 2800000, guid: d14f7901361b46545a79c4ba7bed40c5, type: 3}
   EffectContext: -1
   EffectScope: 0

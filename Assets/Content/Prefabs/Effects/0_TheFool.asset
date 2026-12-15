@@ -15,6 +15,6 @@ MonoBehaviour:
   ArcanaNumber: 0
   Name: The Fool
   MagnifyingGlassTooltip: All 6's count as 7's.
-  CardSprite: {fileID: 2800000, guid: 499eda2e3e0275a4087749ef5748b78d, type: 3}
+  CardSprite: {fileID: 2800000, guid: 7766c4e96b93c424b8919aea642aa93a, type: 3}
   EffectContext: -1
   EffectScope: 1

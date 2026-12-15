@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JudgementEffect
   ArcanaNumber: 20
   Name: Judgement
-  Description: +10, but -1 per die in your deck.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +10, but -1 per die in your deck.
+  CardSprite: {fileID: 2800000, guid: d922078bde0f3a94ab948c988f06d512, type: 3}
   EffectContext: -1
   EffectScope: 0

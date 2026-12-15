@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheChariotEffect
   ArcanaNumber: 7
   Name: The Chariot
-  Description: +5 money in the shop.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +5 money in the shop.
+  CardSprite: {fileID: 2800000, guid: 18381b31ea1a06740afad2ca9261ad3e, type: 3}
   EffectContext: 2
   EffectScope: 0

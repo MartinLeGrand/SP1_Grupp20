@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TemperanceEffect
   ArcanaNumber: 14
   Name: Temperance
-  Description: +5 if all values are different.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +5 if all values are different.
+  CardSprite: {fileID: 2800000, guid: 9a66474ff2170da49aaa669efb57f7a4, type: 3}
   EffectContext: -1
   EffectScope: 0

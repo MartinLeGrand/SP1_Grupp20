@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheSunEffect
   ArcanaNumber: 19
   Name: The Sun
-  Description: +1 Max Dice.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +1 Max Dice.
+  CardSprite: {fileID: 2800000, guid: c0b5811c6c1a3ed4785942aa9c965771, type: 3}
   EffectContext: 1
   EffectScope: 0

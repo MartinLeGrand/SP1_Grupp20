@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheDevilEffect
   ArcanaNumber: 15
   Name: The Devil
-  Description: +2 per bullet in the revolver.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +2 per bullet in the revolver.
+  CardSprite: {fileID: 2800000, guid: ac448cc7ba975ed46be0aeec969b08df, type: 3}
   EffectContext: 1
   EffectScope: 0

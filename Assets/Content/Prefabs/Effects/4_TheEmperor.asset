@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheEmperorEffect
   ArcanaNumber: 4
   Name: The Emperor
-  Description: +2 for each die in the longest connecting string of values.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +2 for each die in the longest connecting string of values.
+  CardSprite: {fileID: 2800000, guid: 093cfdad58a09f648a8fed6be1fb50cc, type: 3}
   EffectContext: -1
   EffectScope: 0

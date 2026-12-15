@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheHermitEffect
   ArcanaNumber: 9
   Name: The Hermit
-  Description: +1 per die you ate this round.
-  CardSprite: {fileID: 0}
+  MagnifyingGlassTooltip: +1 per die you ate this round.
+  CardSprite: {fileID: 2800000, guid: ceb6b1a1d0561de4fb52853d4b0e68cd, type: 3}
   EffectContext: 1
   EffectScope: 0
