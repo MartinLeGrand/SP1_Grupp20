@@ -54,7 +54,7 @@ MonoBehaviour:
   tarotCardRenderer: {fileID: 5936137073913009246}
   _outline: {fileID: 3954588684801795284}
   audioSource: {fileID: 6063202139572487813}
-  returnSpeed: 6
+  returnSpeed: 16
   snapDistance: 0.01
   pickupCardSounds:
   - {fileID: 8300000, guid: d88bf6004ac1cb340883e2e753edb58f, type: 3}
