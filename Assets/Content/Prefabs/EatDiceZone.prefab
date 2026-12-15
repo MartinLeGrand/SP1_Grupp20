@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8, y: 1, z: 1}
+  m_LocalScale: {x: 8, y: 0.01, z: 0.9}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -48,11 +48,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c687a1232ba43fc4c9c17c8c5844d1c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EatDiceZone
-  eatDieSounds:
+  eat1DieSounds:
   - {fileID: 8300000, guid: 96bd67a1e21f98e45b02c3ef814e98a3, type: 3}
+  eat2DieSounds:
   - {fileID: 8300000, guid: 1de90454cc32ffb4d94a71891eab4ab6, type: 3}
+  eat3DieSounds:
   - {fileID: 8300000, guid: 36569b00213342c41974b5d20bc27059, type: 3}
+  eat4DieSounds:
   - {fileID: 8300000, guid: 76682c6b753a5904b8d6f9c33814abe7, type: 3}
+  eat5DieSounds:
   - {fileID: 8300000, guid: 29547bc4711a7a842bc0671045422f81, type: 3}
 --- !u!33 &5678773961334804275
 MeshFilter:
@@ -69,7 +73,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7231144293133948154}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1

@@ -9,8 +9,14 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     private CameraManager _cameraManager;
     
 
-    [SerializeField] AudioClip[] eatDieSounds;
-    AudioSource _audioSource;
+    [SerializeField] private AudioClip[] eat1DieSounds;
+    [SerializeField] private AudioClip[] eat2DieSounds;
+    [SerializeField] private AudioClip[] eat3DieSounds;
+    [SerializeField] private AudioClip[] eat4DieSounds;
+    [SerializeField] private AudioClip[] eat5DieSounds;
+    private AudioSource _audioSource;
+    
+    private int _diceAmountEaten;
 
     private void Awake()
     {
@@ -21,7 +27,35 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
         _audioSource = GetComponent<AudioSource>();
     }
 
-    
+    private void LateUpdate()
+    {
+        switch (_diceAmountEaten)
+        {
+            case 0: 
+                break;
+            case 1:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat1DieSounds, _audioSource, 1, 1, 1);
+                break;
+            case 2:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat2DieSounds, _audioSource, 1, 1, 1);
+                break;
+            case 3:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat3DieSounds, _audioSource, 1, 1, 1);
+                break;
+            case 4:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat4DieSounds, _audioSource, 1, 1, 1);
+                break;
+            case 5:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat5DieSounds, _audioSource, 1, 1, 1);
+                break;
+            default:
+                IPlayRandomAudioClip.PlayRandomAudioClip(eat5DieSounds, _audioSource, 1, 1, 1);
+                break;
+        }
+
+        _diceAmountEaten = 0;
+    }
+
     // We only need the CanInteract from the IInteractable so everything else just returns immediately
     void IInteractable.OnInteract(InputAction.CallbackContext context){return;}
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context){return;}
@@ -50,8 +84,8 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     bool IDropReceiver.ReceiveDrop(GameObject droppedObject)
     {
         droppedObject.TryGetComponent<DiceBehaviour>(out var die);
-        
-        IPlayRandomAudioClip.PlayRandomAudioClip(eatDieSounds, _audioSource, 1, 1, 1);
+
+        _diceAmountEaten++;
         
         // On Destroy dice already remove themselves from the manager, so no need to do it here.
         Destroy(die.gameObject);
