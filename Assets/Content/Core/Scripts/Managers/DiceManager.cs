@@ -51,6 +51,7 @@ public class DiceManager : MonoBehaviour
     }
 
     [SerializeField] private int diceLimit = 5;
+    [SerializeField] private int maxDieCollisionSoundsPlayingPerFrame = 6;
     public bool InteractionLocked => _rerolling || _allLocked || _returnsInFlight > 0;
     public int DiceLimit => diceLimit;
     public int DiceInPlay => _allDice.Count;
@@ -72,11 +73,13 @@ public class DiceManager : MonoBehaviour
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
     private int _returnsInFlight;
+
     private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
     private List<DiceBehaviour> _allDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _cockedDice = new List<DiceBehaviour>();
     private List<DiceBehaviour> _heldDice = new List<DiceBehaviour>();
+    private List<DiceBehaviour> _collidingDice = new List<DiceBehaviour>();
 
     private List<ScoredDie> _scoredDice = new List<ScoredDie>();
     private List<BreakdownLine> _allBreakdownLines = new List<BreakdownLine>();
@@ -100,7 +103,19 @@ public class DiceManager : MonoBehaviour
         _revolverSystem = FindFirstObjectByType<RevolverSystem>();
         _effectManager = FindFirstObjectByType<EffectManager>();
     }
-    
+
+    private void LateUpdate()
+    {
+        int soundsToPlay = Mathf.Min(_collidingDice.Count, maxDieCollisionSoundsPlayingPerFrame);
+
+        for (int i = 0; i < soundsToPlay; i++)
+        {
+            _collidingDice[i].PlayDieCollisionAudio();
+        }
+
+        _collidingDice.Clear();
+    }
+
     // CountTotal should include dice value, plus if the dice state is valid
 
     public RollResult CalculateRoll()
@@ -238,6 +253,11 @@ public class DiceManager : MonoBehaviour
         _cockedDice.Clear();
         _rerolling = false;
         RefreshRollState();
+    }
+    
+    public void ReportDiceCollision(DiceBehaviour diceBehaviour)
+    {
+        _collidingDice.Add(diceBehaviour);
     }
 
     private void ApplyEffects(List<ScoredDie> scoredDice)

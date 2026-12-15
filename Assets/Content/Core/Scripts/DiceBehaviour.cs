@@ -149,7 +149,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     private int _lockedLayer;
     private bool _countsAsReroll;
     
-    
+    private PhysicsMaterial _latestCollisionMaterial;
+    private float _latestCollisionSpeed;
 
     private DieState _dieState = DieState.Rolling;
 
@@ -214,41 +215,31 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     private void OnCollisionEnter(Collision collision)
     {
         float impactSpeed = collision.relativeVelocity.magnitude;
-        
-        // If collision speed is too low, we do nothing.
-        // THIS IS SAFE AS LONG AS COLLISIONS ARE ONLY USED FOR AUDIO
         if (impactSpeed < minImpactSpeed)
             return;
-        
-        float normalizedSpeed = Mathf.InverseLerp(minImpactSpeed, maxImpactSpeed, impactSpeed);
-        float volume = Mathf.Lerp(minVolume, maxVolume, normalizedSpeed);
-        
-        PhysicsMaterial hitMat = collision.collider.sharedMaterial;
 
-        if (hitMat == diceMaterial)
+        if (Time.time - _lastDieSoundTime < minSoundInterval)
+            return;
+
+        PhysicsMaterial hitMaterial = collision.collider.sharedMaterial;
+
+        if (hitMaterial == diceMaterial)
         {
-            if (collision.gameObject.TryGetComponent<DiceBehaviour>(out DiceBehaviour otherDie))
-            {
-                // Since we only want one die to play the audio we compare the unique instance ID's and play the sound on the higher one
-                if (GetInstanceID() < otherDie.GetInstanceID())
-                    return;
-            }
-
-            // Have less overlapping audio bits for when there is a bunch of collisions quickly
-            if (Time.time - _lastDieSoundTime < minSoundInterval)
+            // Only the die with the higher instance ID plays the shared sound
+            if (collision.gameObject.TryGetComponent(out DiceBehaviour otherDie)
+                && GetInstanceID() < otherDie.GetInstanceID())
                 return;
-
-            _lastDieSoundTime = Time.time;
-            PlayRandomClip(collisionAudioDieOnDie, volume);
         }
-        else if (hitMat == tableMaterial)
+        else if (hitMaterial != tableMaterial)
         {
-            if (Time.time - _lastDieSoundTime < minSoundInterval)
-                return;
-
-            _lastDieSoundTime = Time.time;
-            PlayRandomClip(collisionAudioDieOnTable, volume);
+            return; // something we don't make noise for
         }
+        
+        _lastDieSoundTime = Time.time;
+        _latestCollisionMaterial = hitMaterial;
+        _latestCollisionSpeed = Mathf.InverseLerp(minImpactSpeed, maxImpactSpeed, impactSpeed);
+
+        _diceManager.ReportDiceCollision(this);
     }
     private void OnDestroy()
     {
@@ -569,8 +560,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     }
     
     // Helper function to get random audio clip from an array
-    private void PlayRandomClip(AudioClip[] clips, float volume)
+    public void PlayDieCollisionAudio()
     {
+        AudioClip[] clips = _latestCollisionMaterial == diceMaterial ? collisionAudioDieOnDie : collisionAudioDieOnTable;
+        
+        float volume = Mathf.Lerp(minVolume, maxVolume, _latestCollisionSpeed);
+        
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
     }
     

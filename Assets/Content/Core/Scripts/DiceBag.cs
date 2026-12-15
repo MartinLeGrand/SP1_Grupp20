@@ -24,8 +24,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     [FormerlySerializedAs("_outline")]
     [Header("References")]
     [SerializeField] private Outline outline;
-    
-    [Header("Audio")]
+
+    [Header("Audio")] [SerializeField] private int maxSoundsPlayingPerFrame = 6;
     [SerializeField] private AudioClip[] diceIntoBagSounds;
     [SerializeField] private AudioClip[] diceOutOfBagSounds;
 
@@ -45,6 +45,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     
     private int _tutorialDiceReceived = 0;
     private bool _holdingInteract = false;
+
+    private int _dicePulledThisFrame = 0;
+    private int _diceStowedThisFrame = 0;
 
     
     public int DiceInBag => dice.Count;
@@ -66,6 +69,30 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
+    }
+
+    private void LateUpdate()
+    {
+        if (_dicePulledThisFrame > 0)
+        {
+            int soundsToPlay = Mathf.Min(_dicePulledThisFrame, maxSoundsPlayingPerFrame);
+            for (int i = 0; i < soundsToPlay; i++)
+            {
+                IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceOutOfBagSounds, _audioSource, 1, 1, 1);
+            }
+        }
+
+        if (_diceStowedThisFrame > 0)
+        {
+            int soundsToPlay = Mathf.Min(_diceStowedThisFrame, maxSoundsPlayingPerFrame);
+            for (int i = 0; i < soundsToPlay; i++)
+            {
+                IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceIntoBagSounds, _audioSource, 1, 1, 1);
+            }
+        }
+        
+        _dicePulledThisFrame = 0;
+        _diceStowedThisFrame = 0;
     }
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
@@ -139,9 +166,11 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     // Will be used later in the shop
     public void AddDie(DieInstance instance)
     {
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceIntoBagSounds, _audioSource, 1, 1, 1);
         if (instance != null)
+        {
             dice.Add(instance);
+            _diceStowedThisFrame++;
+        }
     }
 
     public BagDrawReturn DrawDieFromBag(bool overRideDiceLimit)
@@ -210,7 +239,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         switch (result)
         {
             case BagDrawReturn.Drawn:
-                IPlayRandomAudioClip.PlayRandomAudioClipOneShot(diceOutOfBagSounds, _audioSource, 1, 1, 1);
+                _dicePulledThisFrame++;
                 break;
             case BagDrawReturn.AtLimit:  /* reject sound, shake, UI hint */ 
                 

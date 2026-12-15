@@ -95,9 +95,4 @@ public class PickupScript : MonoBehaviour
             rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, desiredVelocity, lerpSpeed * Time.fixedDeltaTime);
         }
     }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
