@@ -98,7 +98,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
 
     bool IInteractable.CanInteract()
     {
-        return true;
+        return !_returningToDock;
     }
 
     void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
