@@ -76,10 +76,13 @@ public class DealerDialogue : MonoBehaviour
     
     
     // maybe better to make this a switch statement and use an enum but that is for later
-    public void SetDialogueType(int index)
+    public void SetDialogueType(int index, bool write)
     {
-        dialogueData.getToDialogueType = index;
-        DialogActive();
+        if (write)
+        {
+            dialogueData.getToDialogueType = index;
+            DialogActive();
+        }
     }
     
     void StartDialogue()

@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -15,24 +16,40 @@ public class DialogueManager : MonoBehaviour
     private DealerDialogue _DialogueData;
     private GameObject[] founds;
 
-    private enum DealerDialogueReaction
+    private Dealer retrigger = new Dealer(14);
+    
+    private struct Dealer
     {
-        Choice = 0,
-        Crooked = 95,
-        CameraUp = 101,
-        CameraDown = 107,
-        LowValue = 113,
-        TutorialSub = 119,
-        Repeat = 126,
-        FirstThrowWin = 134,
-        None = 141,
-        One = 152,
-        Two = 158,
-        Three = 163,
-        Four = 168,
-        Six = 175
-    }
+        public List<bool> trigger;
+        
+        public enum DealerDialogueReaction
+        {
+            Choice = 0,
+            Crooked = 95,
+            CameraUp = 101,
+            CameraDown = 107,
+            LowValue = 113,
+            TutorialSub = 119,
+            Repeat = 126,
+            FirstThrowWin = 134,
+            None = 141,
+            One = 152,
+            Two = 158,
+            Three = 163,
+            Four = 168,
+            Six = 175
+        }
 
+        public Dealer(int test)
+        {
+            trigger = new List<bool>();
+            for (int i = 0; i < test; i++)
+            {
+                trigger.Add(true);
+            }
+        }
+    }
+    
     private enum ShopkeeperDialogueReaction
     {
         Choice = 0,
@@ -58,10 +75,10 @@ public class DialogueManager : MonoBehaviour
     private void Start()
     {
         // such an abominaton of a fix im doing here to allow dialogue switching
-        founds = GameObject.FindGameObjectsWithTag("Dialogue");
+        founds = GameObject.FindGameObjectsWithTag("Dialogue"); // looks for object with the tag Dialogue
         foreach (GameObject found in founds)
         {
-            if (found.name == "--- Dealer ---")
+            if (found.name == "--- Dealer ---") // checks if the name is the correct one then uses its component in a variable
             {
                 _DialogueData = found.GetComponent<DealerDialogue>();
             }
@@ -70,6 +87,7 @@ public class DialogueManager : MonoBehaviour
 
     public void SwitchDialogueData(string name)
     {
+        // Does the same thing as above but as a function that can get accesed
         foreach (GameObject found in founds)
         {
             if (found.name == name)
@@ -88,47 +106,56 @@ public class DialogueManager : MonoBehaviour
         {
             switch (index)
             {
-                case 0:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Choice);
+                case 0:  
+                    // first input is to show which index the reaction comes from and the second if it should be triggered
+                    // depending if we want something to not be retriggered so set "retrigger.trigger[index] = false;"
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Choice, retrigger.trigger[index]);
                     break;
                 case 1:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Crooked);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Crooked, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 2:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.CameraUp);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.CameraUp, retrigger.trigger[index]);
                     break;
                 case 3:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.CameraDown);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.CameraDown, retrigger.trigger[index]);
                     break;
                 case 4:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.LowValue);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.LowValue, retrigger.trigger[index]);
                     break;
                 case 5:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.TutorialSub);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.TutorialSub, retrigger.trigger[index]);
                     break;
                 case 6:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Repeat);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Repeat, retrigger.trigger[index]);
                     break;
                 case 7:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.FirstThrowWin);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.FirstThrowWin, retrigger.trigger[index]);
                     break;
                 case 8:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.None);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.None, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 9:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.One);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.One, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 10:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Two);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Two, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 11:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Three);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Three, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 12:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Four);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Four, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 13:
-                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Six);
+                    _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Six, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 
             }
@@ -138,40 +165,40 @@ public class DialogueManager : MonoBehaviour
             switch (index)
             {
                 case 0:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Choice);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Choice,true);
                     break;
                 case 1:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithCheat);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithCheat, true);
                     break;
                 case 2:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithoutCheating);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithoutCheating, true);
                     break;
                 case 3:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ManyBullets);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ManyBullets, true);
                     break;
                 case 4:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Intro);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Intro, true);
                     break;
                 case 5:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Pondering);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Pondering, true);
                     break;
                 case 6:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Free);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Free, true);
                     break;
                 case 7:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Low);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Low, true);
                     break;
                 case 8:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.High);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.High, true);
                     break;
                 case 9:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Highest);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Highest, true);
                     break;
                 case 10:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Gun);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Gun, true);
                     break;
                 case 11:
-                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin);
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin, true);
                     break;
 
             }
