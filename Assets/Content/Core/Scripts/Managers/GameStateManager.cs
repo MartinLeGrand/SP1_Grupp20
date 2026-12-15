@@ -24,8 +24,7 @@ public class GameStateManager : MonoBehaviour
     private ShopManager _shopManager;
     private MusicManager _musicManager;
     private TutorialManager _tutorialManager;
-
-    public UnityEvent StartDialogue;
+    
     
     private PaperUI _paperUI;
     [SerializeField] private LoseUI loseUI;
@@ -110,6 +109,8 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowSubmit(false);
                 AnimationManager.Instance.SetTriggerAnimationState("Shop");
                 _shopManager.EnterShop();
+                DialogueManager.Instance.SwitchDialogueData("--- Shop ---");
+                DialogueManager.Instance.SetDialogueType(0);
                 break;
             case GamePhase.Dialogue:
                 AnimationManager.Instance.SetTriggerAnimationState("Dialog");
@@ -120,7 +121,8 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowSubmit(false);
                 CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up, true);
                 CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
-                StartDialogue.Invoke();
+                DialogueManager.Instance.SwitchDialogueData("--- Dealer ---");
+                DialogueManager.Instance.SetDialogueType(0);
                 break;
             case GamePhase.Menu:
                 _musicManager.SetState(MusicManager.MusicState.Menu);

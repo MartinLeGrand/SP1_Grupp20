@@ -47,6 +47,11 @@ public class ShopManager : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
     }
 
+    void Start()
+    {
+        shop.SetActive(false);
+    }
+    
     public bool TrySpend(int cost, bool isDie)
     {
         if (cost <= _money)

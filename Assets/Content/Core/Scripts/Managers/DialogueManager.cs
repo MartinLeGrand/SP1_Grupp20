@@ -12,10 +12,12 @@ public class DialogueManager : MonoBehaviour
     public Transform choiceContainer;
     public GameObject choiceButtonPrefab;
 
-    private DealerDialogue _dealerDialogue;
+    private DealerDialogue _DialogueData;
+    private GameObject[] founds;
 
     private enum DealerDialogueReaction
     {
+        Choice = 0,
         Crooked = 95,
         CameraUp = 101,
         CameraDown = 107,
@@ -33,6 +35,7 @@ public class DialogueManager : MonoBehaviour
 
     private enum ShopkeeperDialogueReaction
     {
+        Choice = 0,
         ClearWithCheat = 160,
         ClearWithoutCheating = 170,
         ManyBullets = 180,
@@ -46,98 +49,6 @@ public class DialogueManager : MonoBehaviour
         GuranteWin = 235
     }
     
-    // to sue for dialogue reactions
-    public void SetDialogueType(int index)
-    {   
-        // if the dialogueData is the dealer dialogue
-        if (_dealerDialogue.dialogueData.name == "DealerDialogue")
-        {
-            switch (index)
-            {
-                case 1:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Crooked);
-                    break;
-                case 2:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.CameraUp);
-                    break;
-                case 3:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.CameraDown);
-                    break;
-                case 4:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.LowValue);
-                    break;
-                case 5:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.TutorialSub);
-                    break;
-                case 6:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Repeat);
-                    break;
-                case 7:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.FirstThrowWin);
-                    break;
-                case 8:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.None);
-                    break;
-                case 9:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.One);
-                    break;
-                case 10:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Two);
-                    break;
-                case 11:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Three);
-                    break;
-                case 12:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Four);
-                    break;
-                case 13:
-                    _dealerDialogue.SetDialogueType((int)DealerDialogueReaction.Six);
-                    break;
-                
-            }
-        }
-        else // anything else, aka just the shopkeeper dialogue
-        {
-            switch (index)
-            {
-                case 1:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithCheat);
-                    break;
-                case 2:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithoutCheating);
-                    break;
-                case 3:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.ManyBullets);
-                    break;
-                case 4:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Intro);
-                    break;
-                case 5:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Pondering);
-                    break;
-                case 6:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Free);
-                    break;
-                case 7:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Low);
-                    break;
-                case 8:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.High);
-                    break;
-                case 9:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Highest);
-                    break;
-                case 10:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.Gun);
-                    break;
-                case 11:
-                    _dealerDialogue.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin);
-                    break;
-
-            }
-        }
-    }
-    
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -146,8 +57,127 @@ public class DialogueManager : MonoBehaviour
 
     private void Start()
     {
-        _dealerDialogue = FindFirstObjectByType<DealerDialogue>();
+        // such an abominaton of a fix im doing here to allow dialogue switching
+        founds = GameObject.FindGameObjectsWithTag("Dialogue");
+        foreach (GameObject found in founds)
+        {
+            if (found.name == "--- Dealer ---")
+            {
+                _DialogueData = found.GetComponent<DealerDialogue>();
+            }
+        }
     }
+
+    public void SwitchDialogueData(string name)
+    {
+        foreach (GameObject found in founds)
+        {
+            if (found.name == name)
+            {   
+                Debug.Log("active: " + found.name);
+                _DialogueData = found.GetComponent<DealerDialogue>();
+            }
+        }
+    }
+    
+    // to sue for dialogue reactions
+    public void SetDialogueType(int index)
+    {   
+        // if the dialogueData is the dealer dialogue
+        if (_DialogueData.dialogueData.name == "DealerDialogue")
+        {
+            switch (index)
+            {
+                case 0:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Choice);
+                    break;
+                case 1:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Crooked);
+                    break;
+                case 2:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.CameraUp);
+                    break;
+                case 3:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.CameraDown);
+                    break;
+                case 4:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.LowValue);
+                    break;
+                case 5:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.TutorialSub);
+                    break;
+                case 6:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Repeat);
+                    break;
+                case 7:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.FirstThrowWin);
+                    break;
+                case 8:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.None);
+                    break;
+                case 9:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.One);
+                    break;
+                case 10:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Two);
+                    break;
+                case 11:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Three);
+                    break;
+                case 12:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Four);
+                    break;
+                case 13:
+                    _DialogueData.SetDialogueType((int)DealerDialogueReaction.Six);
+                    break;
+                
+            }
+        }
+        else // anything else, aka just the shopkeeper dialogue
+        {
+            switch (index)
+            {
+                case 0:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Choice);
+                    break;
+                case 1:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithCheat);
+                    break;
+                case 2:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ClearWithoutCheating);
+                    break;
+                case 3:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.ManyBullets);
+                    break;
+                case 4:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Intro);
+                    break;
+                case 5:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Pondering);
+                    break;
+                case 6:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Free);
+                    break;
+                case 7:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Low);
+                    break;
+                case 8:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.High);
+                    break;
+                case 9:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Highest);
+                    break;
+                case 10:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.Gun);
+                    break;
+                case 11:
+                    _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin);
+                    break;
+
+            }
+        }
+    }
+    
 
     public void ShowDialogue(bool active)
     {

@@ -9,8 +9,6 @@ using Random = UnityEngine.Random;
 
 public class DealerDialogue : MonoBehaviour
 {
-    public static DealerDialogue Instance;
-    
     public Dialogue dialogueData;
     
     private DialogueManager _dialogueUI;
@@ -31,8 +29,6 @@ public class DealerDialogue : MonoBehaviour
     
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject); // makes sure only once instance exists
         newChoices = new List<string>();
         newDialogueIndex = new List<int>();
         newSkipChoiceIndex = new List<bool>();
