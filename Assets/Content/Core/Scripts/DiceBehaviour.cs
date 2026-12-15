@@ -96,7 +96,6 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     [SerializeField] private AudioClip[] collisionAudioDieOnDie;
     [SerializeField] private AudioClip[] collisionAudioDieOnTable;
     [SerializeField] private AudioClip[] throwAudioClips;
-    [SerializeField] private AudioClip[] acceptCardSounds;
     
     [Range(0f, 3f)]
     [SerializeField] private float minPitch =  0.5f;
@@ -263,12 +262,17 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     { 
         if (context.performed)
         {
-            if (State == DieState.NeedsReroll)
+            switch (State)
             {
-                _diceManager.PickUpAllCockedDice();
-                return;
+                case DieState.Locked:
+                    return;
+                case DieState.NeedsReroll:
+                    _diceManager.PickUpAllCockedDice();
+                    return;
+                default:
+                    _pickupScript.Pickup(gameObject);
+                    break;
             }
-            _pickupScript.Pickup(gameObject);
         }
 
         if (context.canceled)
@@ -279,6 +283,13 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
 
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
+        if (_dieState == DieState.Locked) return;
+        
+        // because dice need to be interactable to drop cards on them, we have to check if the player
+        // is holding a card and specifically not allow picking up the die. Since cards only exist
+        // in the shop, this is needed so you cant pick up dice in the shop.
+        if(_pickupScript.IsHoldingType<TarotCardObject>()) return;
+        
         if (context.performed && _pickupScript.IsHolding)
         {
             _pickupScript.Pickup(gameObject);
@@ -298,7 +309,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             case DieState.Held:
                 return false;
             case DieState.Locked:
-                return false;
+                return IsCardDropAvailable();
             case DieState.NeedsReroll:
                 return true;
             case DieState.Rolling:
@@ -358,9 +369,10 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
 
         // Create a per-die runtime copy of the effect and store it on the die's persistent data
         Instance.Effects.Add(new EffectInstance(card.Effect));
-
-        IPlayRandomAudioClip.PlayRandomAudioClip(acceptCardSounds, _audioSource, 1, 1, 1);
-        Destroy(card.gameObject);
+        
+        // card is going to set itself to invisible, so it can next in the next shopping
+        // spree change its card and become visible again
+        // Destroy(card.gameObject);
 
         return true;
     }
@@ -549,8 +561,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
                 break;
         }
     }
-    
-    
+
+    private bool IsCardDropAvailable()
+    {
+        return _gameStateManager.Phase == GameStateManager.GamePhase.Shop &&
+               _pickupScript.IsHoldingType<TarotCardObject>();
+    }
     
     // Helper function to get random audio clip from an array
     private void PlayRandomClip(AudioClip[] clips, float volume)

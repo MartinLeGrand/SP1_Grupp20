@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2335263282277815908, guid: 50a8ce48567e6dc418827f7c0d9eb7f9, type: 3}
       propertyPath: m_Name
-      value: TarotPivot
+      value: TarotCard
       objectReference: {fileID: 0}
     - target: {fileID: 4389242408022668736, guid: 50a8ce48567e6dc418827f7c0d9eb7f9, type: 3}
       propertyPath: tarotDock

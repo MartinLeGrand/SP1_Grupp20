@@ -24,6 +24,11 @@ public class PickupScript : MonoBehaviour
         _holdTarget = GameObject.Find("HoldTarget");
     }
 
+    private void FixedUpdate()
+    {
+        LerpObjectsToTarget();
+    }
+    
     public void Pickup(GameObject heldObject)
     {
         if (heldObject == null || heldObjects.Contains(heldObject))
@@ -62,10 +67,15 @@ public class PickupScript : MonoBehaviour
         heldObjects.Clear();
         heldObjectRigidbodies.Clear();
     }
-    
-    private void FixedUpdate()
+
+    public bool IsHoldingType<T>() where T : Component
     {
-        LerpObjectsToTarget();
+        foreach (GameObject obj in heldObjects)
+        {
+            if (obj != null && obj.TryGetComponent<T>(out _)) // out _ discards the result, very nifty
+                return true;
+        }
+        return false;
     }
 
     private void LerpObjectsToTarget()

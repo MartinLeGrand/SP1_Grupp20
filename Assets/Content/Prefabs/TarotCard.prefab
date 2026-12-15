@@ -9,12 +9,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 839727988282737071}
-  - component: {fileID: 3722041473415288283}
-  - component: {fileID: 4703008941229247440}
   - component: {fileID: 4389242408022668736}
   - component: {fileID: 8938755784629217114}
+  - component: {fileID: 4960237958445702107}
+  - component: {fileID: 3722041473415288283}
+  - component: {fileID: 4703008941229247440}
   m_Layer: 0
-  m_Name: TarotPivot
+  m_Name: TarotCard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,6 +37,60 @@ Transform:
   - {fileID: 4452011584970133597}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4389242408022668736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2335263282277815908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
+  tarotCardEffect: {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
+  tarotDock: {fileID: 0}
+  tarotCardRenderer: {fileID: 5936137073913009246}
+  _outline: {fileID: 3954588684801795284}
+  audioSource: {fileID: 6063202139572487813}
+  returnSpeed: 6
+  snapDistance: 0.01
+  pickupCardSounds: []
+  dropCardSounds: []
+  acceptCardSounds: []
+  minPitch: 0.8
+  maxPitch: 1.2
+  minVolume: 0.8
+  maxVolume: 1
+--- !u!114 &8938755784629217114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2335263282277815908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
+  tooltipText: Default TarotCard Tooltip
+--- !u!114 &4960237958445702107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2335263282277815908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35248ddb58ff2c64ea601fbe84a4a8f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
+  _meshRenderers:
+  - {fileID: 5936137073913009246}
+  isVisible: 1
 --- !u!54 &3722041473415288283
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -84,37 +139,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.27560356, y: 0.0046855286, z: 0.5049115}
   m_Center: {x: -0.13235365, y: 0.010228809, z: 0.2723857}
---- !u!114 &4389242408022668736
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2335263282277815908}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
-  tarotCardEffect: {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
-  tarotDock: {fileID: 0}
-  returnSpeed: 6
-  snapDistance: 0.01
-  tarotCardRenderer: {fileID: 5936137073913009246}
-  _outline: {fileID: 3954588684801795284}
---- !u!114 &8938755784629217114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2335263282277815908}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: Default TarotCard Tooltip
 --- !u!1 &7290105305354968913
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,6 +150,7 @@ GameObject:
   - component: {fileID: 4452011584970133597}
   - component: {fileID: 6540210314541418431}
   - component: {fileID: 5936137073913009246}
+  - component: {fileID: 6063202139572487813}
   - component: {fileID: 3954588684801795284}
   m_Layer: 0
   m_Name: TarotCard
@@ -206,6 +231,103 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!82 &6063202139572487813
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7290105305354968913}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 4208841184408168141, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &3954588684801795284
 MonoBehaviour:
   m_ObjectHideFlags: 0

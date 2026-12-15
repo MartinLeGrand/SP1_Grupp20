@@ -194,6 +194,10 @@ public class MouseInteractor : MonoBehaviour
         foreach (var candidate in interactionCandidates)
         {
             if (!candidate.TryGetComponent<IInteractable>(out var interactable)) continue;
+            
+            // held objects cant be interaction candidates
+            if (_pickupScript.IsHeld(candidate)) continue;
+            
             if (!interactable.CanInteract()) continue;
 
             // Skip anything that is currently hidden

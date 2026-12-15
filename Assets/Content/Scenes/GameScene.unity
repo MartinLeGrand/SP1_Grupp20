@@ -843,63 +843,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7155175493035270126, guid: 8b29b25a236d13a43aacbb9da67c00d6, type: 3}
   m_PrefabInstance: {fileID: 296782594}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &298921902
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.697
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.000012025235
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -179.999
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_Name
-      value: TarotDock (2)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
 --- !u!1 &355319825
 GameObject:
   m_ObjectHideFlags: 0
@@ -3314,63 +3257,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d694ec5dc39824e91f59d79c752793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadialProgress
---- !u!1001 &1411363350
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.000012025235
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -179.999
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_Name
-      value: TarotDock
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
 --- !u!1 &1462761226
 GameObject:
   m_ObjectHideFlags: 0
@@ -3658,63 +3544,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7320940617192733056, guid: 09cbe9302f31311479310b345264fa93, type: 3}
   m_PrefabInstance: {fileID: 1628621180}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1654405173
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.348
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.000012025235
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -179.999
-      objectReference: {fileID: 0}
-    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
-      propertyPath: m_Name
-      value: TarotDock (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
 --- !u!1 &1656745571
 GameObject:
   m_ObjectHideFlags: 0
@@ -4708,11 +4537,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[3].Effects.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[4].Effects.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1689379306318713949, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: dice.Array.data[5].Effects.Array.size
@@ -6192,6 +6021,3 @@ SceneRoots:
   - {fileID: 608758017}
   - {fileID: 175150774}
   - {fileID: 1108272645}
-  - {fileID: 1411363350}
-  - {fileID: 1654405173}
-  - {fileID: 298921902}
