@@ -461,9 +461,7 @@ MonoBehaviour:
     Effects: []
   - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     Effects: []
-  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-    Effects: []
-  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+  - DieDefinition: {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
     Effects: []
   outline: {fileID: 3820048349324396523}
   diceIntoBagSounds:
@@ -529,7 +527,7 @@ AudioSource:
   m_GameObject: {fileID: 5207035089365905444}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 4208841184408168141, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
+  OutputAudioMixerGroup: {fileID: -2736597691294581619, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -577,7 +575,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
