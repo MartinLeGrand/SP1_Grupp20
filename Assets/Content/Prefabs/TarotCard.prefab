@@ -56,9 +56,12 @@ MonoBehaviour:
   audioSource: {fileID: 6063202139572487813}
   returnSpeed: 6
   snapDistance: 0.01
-  pickupCardSounds: []
-  dropCardSounds: []
-  acceptCardSounds: []
+  pickupCardSounds:
+  - {fileID: 8300000, guid: d88bf6004ac1cb340883e2e753edb58f, type: 3}
+  dropCardSounds:
+  - {fileID: 8300000, guid: 97ec819b186605a4fad60cc213b00fef, type: 3}
+  acceptCardSounds:
+  - {fileID: 8300000, guid: 5ee6d758c1121344496680c038db25e5, type: 3}
   minPitch: 0.8
   maxPitch: 1.2
   minVolume: 0.8
