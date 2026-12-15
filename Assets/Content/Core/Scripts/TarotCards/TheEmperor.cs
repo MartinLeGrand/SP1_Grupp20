@@ -9,24 +9,19 @@ public class TheEmperorEffect : EffectDefinition, IEffectFlatBonus
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         List<int> values = new List<int>();
+        // sets all the values of the dice in a list to use
         foreach (ScoredDie die in dice)
         {
             values.Add(die.Value);
         }
+        // sorts it from lowest to highest value
         values.Sort();
-        for (int i = 0; i < values.Count; i++)
-        {
-            Debug.Log($"Value {i}: {values[i]}");
-        }
-        
         int previousValue = values[0];
         int currentChain = 1;
         int maxChain = 0;
         for (int i = 0; i < values.Count; i++)
         {
-            Debug.Log("previous value: " + previousValue);
-            Debug.Log("current value: " + values[i]);
-            Debug.Log("current chain: " + currentChain);
+            
             if (values[i] == previousValue+1) // if the next value is one more than the previous
             {
                 currentChain++;
@@ -35,7 +30,6 @@ public class TheEmperorEffect : EffectDefinition, IEffectFlatBonus
             else if (values[i] == previousValue)
             {
                // just here to do nothing if the next value is the same as the previous one
-               Debug.Log("skipped cuz equal");
             }
             else
             {
@@ -56,8 +50,7 @@ public class TheEmperorEffect : EffectDefinition, IEffectFlatBonus
         {
             maxChain = currentChain; 
         }
-        
-        Debug.Log("max chain: " + maxChain);
+        // if the chan was 1 it gives out a 0, in another case it gives the maxchain * 2
         return maxChain == 1 ? 0 : maxChain * 2;
     }
 }

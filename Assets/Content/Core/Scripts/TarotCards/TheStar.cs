@@ -5,7 +5,8 @@ using UnityEngine;
 public class TheStarEffect : EffectDefinition, IEffectFlatBonus
 {
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
-    {
+    {   
+        // if dice in bag is equal to 0 it gives +5 points
         return context.DiceInBag == 0 ? 5 : 0;
     }
 }

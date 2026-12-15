@@ -7,11 +7,13 @@ public class TheHierophantEffect : EffectDefinition, IEffectFlatBonus
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         HashSet<int> unique = new HashSet<int>();
+        // makes a unique list with numbers
         foreach (ScoredDie die in dice)
         {
             unique.Add(die.Value);
         }
-
+    
+        // gives +2 for how long the hashset is
         return unique.Count * 2;
 
     }
