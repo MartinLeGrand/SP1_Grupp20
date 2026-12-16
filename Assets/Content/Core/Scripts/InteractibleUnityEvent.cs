@@ -27,13 +27,13 @@ public class InteractibleUnityEvent : MonoBehaviour, IInteractable
 
     void IInteractable.OnInteract(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.started)
             onInteract.Invoke();
     }
 
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.started)
             onSecondaryInteract.Invoke();
     }
     

@@ -125,8 +125,10 @@ public class ShopManager : MonoBehaviour
     
     public void LeaveShop()
     {
-        shop.SetActive(false);
+        if (_gameStateManager.Phase != GameStateManager.GamePhase.Shop) return;
         if (_diceManager.State != DiceManager.RollState.Finished) return;
+        if (_startingMoneyDecided == false) return;
+        shop.SetActive(false);
         _diceManager.ReturnAllDiceToBag();
         _diceManager.SetAllLocked(false);
         _startingMoneyDecided = false;
