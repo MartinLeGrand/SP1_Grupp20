@@ -49,11 +49,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
-  tarotCardEffect: {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
   tarotDock: {fileID: 0}
   tarotCardRenderer: {fileID: 5936137073913009246}
   _outline: {fileID: 3954588684801795284}
   audioSource: {fileID: 6063202139572487813}
+  priceText: {fileID: 0}
   returnSpeed: 16
   snapDistance: 0.01
   pickupCardSounds:
@@ -93,6 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
   _meshRenderers:
   - {fileID: 5936137073913009246}
+  - {fileID: 0}
   isVisible: 1
 --- !u!54 &3722041473415288283
 Rigidbody:

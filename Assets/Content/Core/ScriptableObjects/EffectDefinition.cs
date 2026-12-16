@@ -27,4 +27,5 @@ public abstract class EffectDefinition : ScriptableObject
     public Texture CardSprite;
     public EffectContext EffectContext;
     public EffectScope EffectScope;
+    public int Price;
 }

@@ -59,6 +59,8 @@ public class DiceManager : MonoBehaviour
     public int DiceInPlay => _allDice.Count;
     public bool HasRoomForDie => _allDice.Count < diceLimit;
     public RollState State => _rollState;
+    public RollResult CurrentRollResult => _rollResult;
+    public IReadOnlyList<DiceBehaviour> AllDice => _allDice;
     
     private DiceBehaviour _diceBehaviour;
     private DiceBag _diceBag;
@@ -72,6 +74,8 @@ public class DiceManager : MonoBehaviour
     private RevolverSystem _revolverSystem;
     private EffectManager _effectManager;
     
+    private RollResult _rollResult;
+    private ScoringContext _scoringContext;
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
     private int _returnsInFlight;
@@ -86,10 +90,8 @@ public class DiceManager : MonoBehaviour
     private List<ScoredDie> _scoredDice = new List<ScoredDie>();
     private List<BreakdownLine> _allBreakdownLines = new List<BreakdownLine>();
     
-    private RollResult _rollResult;
-    public RollResult CurrentRollResult => _rollResult;
     
-    private ScoringContext _scoringContext;
+    
     
 
     void Awake()

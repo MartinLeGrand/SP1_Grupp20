@@ -54,6 +54,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
 
     public Vector3 ReturnTarget => _diceSpawnPoint.transform.position;
     
+    // used by the tarot shop to check if tarots are owned
+    public IReadOnlyList<DieInstance> Dice => dice;
+    
     void Awake()
     {
         _diceSpawnPoint = GameObject.Find("DiceSpawnPoint");

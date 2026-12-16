@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2568756862267626522}
   - component: {fileID: 4081238979722908564}
   - component: {fileID: 4507123461124382690}
+  - component: {fileID: 519660081103166278}
   m_Layer: 0
   m_Name: --- Shop ---
   m_TagString: Dialogue
@@ -39,6 +40,10 @@ Transform:
   - {fileID: 6642338662543026317}
   - {fileID: 6926051295734631856}
   - {fileID: 5846169479234292833}
+  - {fileID: 9138225492948940003}
+  - {fileID: 6389509053896088479}
+  - {fileID: 2607426806764976619}
+  - {fileID: 2520509871495661757}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4081238979722908564
@@ -164,6 +169,41 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &519660081103166278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602980694854784546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8c63245c82d54b439c9b6b59c4b984d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotShop
+  slots:
+  - {fileID: 7309369522498596506}
+  - {fileID: 4831658508290474470}
+  - {fileID: 4579623900517049234}
+  - {fileID: 4133109488358445764}
+  allCards:
+  - {fileID: 11400000, guid: 75ef8a89608a952448801b50242f87a7, type: 2}
+  - {fileID: 11400000, guid: 123b5ffe08ff37c4f8715e3b37c40eec, type: 2}
+  - {fileID: 11400000, guid: 36ee691d95ae47d438f2f71b8e0760aa, type: 2}
+  - {fileID: 11400000, guid: 48eb9872e6f4e204bac225421efdc351, type: 2}
+  - {fileID: 11400000, guid: 7b572dc01336bf3449bcd4b43d466ca7, type: 2}
+  - {fileID: 11400000, guid: 3ec3ceeb6e0beaf45b8a5a30ff444471, type: 2}
+  - {fileID: 11400000, guid: a7e198672b6606942ad6c7e59068abc8, type: 2}
+  - {fileID: 11400000, guid: db5a1fc122ceb584f9af89a831caffbf, type: 2}
+  - {fileID: 11400000, guid: 25420a19649dec64abfae327c66eb849, type: 2}
+  - {fileID: 11400000, guid: fd977b2d74d76bf4e9ef6eecefc0f5a0, type: 2}
+  - {fileID: 11400000, guid: 859ee04db84017d499cf32ee39fcb011, type: 2}
+  - {fileID: 11400000, guid: fe29255fb25907a4abd660432e2d43e8, type: 2}
+  - {fileID: 11400000, guid: 5e7a5ddac0079d84ea15a54306963c3f, type: 2}
+  - {fileID: 11400000, guid: d4ad6c794c8cede42b59bd9e3224bb9c, type: 2}
+  - {fileID: 11400000, guid: 6db526bf99404974490741f7e41d4d8d, type: 2}
+  - {fileID: 11400000, guid: fc5b215ddb8547b408017b16147f2cb6, type: 2}
+  - {fileID: 11400000, guid: e57bd214952c27449804906bfe51bdbb, type: 2}
 --- !u!1 &5120587493707012161
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,6 +316,152 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &9430876766095299
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2568756862267626522}
+    m_Modifications:
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.09999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00000240505
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000012025235
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -179.999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_Name
+      value: TarotDock (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+--- !u!4 &2520509871495661757 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 9430876766095299}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4133109488358445764 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4141693706173846791, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 9430876766095299}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
+--- !u!1001 &501122040007472789
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2568756862267626522}
+    m_Modifications:
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.39999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000009620191
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000012025235
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -179.999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_Name
+      value: TarotDock (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+--- !u!4 &2607426806764976619 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 501122040007472789}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4579623900517049234 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4141693706173846791, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 501122040007472789}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
 --- !u!1001 &554101036254088601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -294,7 +480,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.092999995
+      value: -0.407
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalRotation.w
@@ -356,7 +542,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.093
+      value: -0.407
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalRotation.w
@@ -442,7 +628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: c6e703730990cc64cae755c2ba53a1e3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.25
+      value: -0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: c6e703730990cc64cae755c2ba53a1e3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -504,7 +690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 0b05ac19992c6024f973a5e53f0b9079, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.25
+      value: -0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 0b05ac19992c6024f973a5e53f0b9079, type: 3}
       propertyPath: m_LocalRotation.w
@@ -566,7 +752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.092999995
+      value: -0.407
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
       propertyPath: m_LocalRotation.w
@@ -610,6 +796,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6601956162778801428, guid: 6ef01bd4401d82844b439254d2cb8d39, type: 3}
   m_PrefabInstance: {fileID: 5327577032356862299}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6632210853199281053
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2568756862267626522}
+    m_Modifications:
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000024050474
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000012025235
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -179.999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_Name
+      value: TarotDock
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+--- !u!114 &7309369522498596506 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4141693706173846791, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 6632210853199281053}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
+--- !u!4 &9138225492948940003 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 6632210853199281053}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6997356889954845149
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628,7 +887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 2985a333d9cbb0043a6fa25e8188d456, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.25
+      value: -0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6601956162778801428, guid: 2985a333d9cbb0043a6fa25e8188d456, type: 3}
       propertyPath: m_LocalRotation.w
@@ -690,7 +949,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 975118425436310352, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.412
+      value: -0.088
       objectReference: {fileID: 0}
     - target: {fileID: 975118425436310352, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -769,4 +1028,77 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 975118425436310352, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
   m_PrefabInstance: {fileID: 7896525382914164448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8824591998700967137
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2568756862267626522}
+    m_Modifications:
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.000016835333
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000012025235
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -179.999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8577258207394436500, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+      propertyPath: m_Name
+      value: TarotDock (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+--- !u!114 &4831658508290474470 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4141693706173846791, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 8824591998700967137}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b686913c8dcfa140b0971d4846e5b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TarotCardObject
+--- !u!4 &6389509053896088479 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2511644143991459710, guid: 9f606ac55c319a84183b1c7cdcdd8d7f, type: 3}
+  m_PrefabInstance: {fileID: 8824591998700967137}
   m_PrefabAsset: {fileID: 0}

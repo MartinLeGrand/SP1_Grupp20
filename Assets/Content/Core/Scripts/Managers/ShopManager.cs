@@ -20,7 +20,7 @@ public class ShopManager : MonoBehaviour
 
     [SerializeField] private int costToRemoveBullet = 10;
     
-    
+    [SerializeField] private TarotShop tarotShop;
     
     [SerializeField] private int cheapThreshold = 1;
     [SerializeField] AudioClip[] cheapBuySounds;
@@ -128,13 +128,16 @@ public class ShopManager : MonoBehaviour
         
         _pickupScript.DropAll();
         _diceManager.ReturnAllDiceToBag();
+        
+        tarotShop.Restock();
     }
     
     public void LeaveShop()
     {
         if (_gameStateManager.Phase != GameStateManager.GamePhase.Shop) return;
         if (_diceManager.State != DiceManager.RollState.Finished) return;
-        if (_startingMoneyDecided == false) return;
+        if (!_startingMoneyDecided) return;
+        if (tarotShop.CheckForForgottenCards()) return;
         shop.SetActive(false);
         _diceManager.ReturnAllDiceToBag();
         _diceManager.SetAllLocked(false);

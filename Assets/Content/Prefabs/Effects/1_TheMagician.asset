@@ -18,4 +18,6 @@ MonoBehaviour:
   CardSprite: {fileID: 2800000, guid: 8f8ea020321560e42a5a2cf1b75cd0e0, type: 3}
   EffectContext: -1
   EffectScope: 0
+  Price: 25
   StandardDie: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+  PointBonus: 1
