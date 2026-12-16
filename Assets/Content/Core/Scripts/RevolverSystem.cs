@@ -22,8 +22,13 @@ public class RevolverSystem : MonoBehaviour
     
     private PaperUI _paperUI;
     private bool _gotShot;
+    private int _survived;
+    
     public bool GotShot => _gotShot;
     public int TotalBullets => _totalBullets;
+    public int SurvivedShots => _survived;
+
+    private ScoringContext _scoringContext;
     
     private void Awake()
     {
@@ -41,9 +46,8 @@ public class RevolverSystem : MonoBehaviour
         _totalBullets++;
         _totalBullets = Math.Min(6, _totalBullets);
         _paperUI.SetRevolverBullets(_totalBullets);
-        Debug.Log("total bullets: " + _totalBullets);
     }
-
+    
     public bool Cheating()
     {
         bool shot = GetShotResult();
@@ -74,6 +78,11 @@ public class RevolverSystem : MonoBehaviour
         AnimationManager.Instance.SetBoolAnimationState("GotShot", _gotShot);
         return false;
     }
+
+    public void ResetSurvivedRound()
+    {
+        _survived = 0;
+    }
     
     public void Shoot(bool shoot)
     {
@@ -88,6 +97,8 @@ public class RevolverSystem : MonoBehaviour
             return;
         }
         OnBlank.Invoke();
+        _survived++;
+        Debug.Log(_survived);
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
         _musicManager.SetState(MusicManager.MusicState.Game);
     }

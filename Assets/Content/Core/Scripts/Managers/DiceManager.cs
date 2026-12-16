@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class DiceManager : MonoBehaviour
-{   
+{
+    public static DiceManager Instance;
+    
     public struct DieState
     {
         public DiceBehaviour die;
@@ -92,6 +94,9 @@ public class DiceManager : MonoBehaviour
 
     void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
+        
         _shopManager = FindFirstObjectByType<ShopManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _targetManager = FindFirstObjectByType<TargetManager>();
