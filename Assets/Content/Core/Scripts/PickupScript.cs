@@ -77,6 +77,16 @@ public class PickupScript : MonoBehaviour
         }
         return false;
     }
+    
+    public bool IsHoldingAny<T>(Predicate<T> condition) where T : Component
+    {
+        foreach (GameObject obj in heldObjects)
+        {
+            if (obj != null && obj.TryGetComponent<T>(out var component) && condition(component))
+                return true;
+        }
+        return false;
+    }
 
     private void LerpObjectsToTarget()
     {

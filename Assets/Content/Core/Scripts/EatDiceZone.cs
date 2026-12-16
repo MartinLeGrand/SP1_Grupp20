@@ -7,6 +7,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
     private CameraManager _cameraManager;
+    private PickupScript _pickupScript;
     
 
     [SerializeField] private AudioClip[] eat1DieSounds;
@@ -15,6 +16,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     [SerializeField] private AudioClip[] eat4DieSounds;
     [SerializeField] private AudioClip[] eat5DieSounds;
     private AudioSource _audioSource;
+    private Outline _outline;
     
     private int _diceAmountEaten;
 
@@ -23,8 +25,10 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
         _cameraManager = FindFirstObjectByType<CameraManager>();
         _diceManager = FindFirstObjectByType<DiceManager>();
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
+        _pickupScript = FindFirstObjectByType<PickupScript>();
         
         _audioSource = GetComponent<AudioSource>();
+        _outline = GetComponent<Outline>();
     }
 
     private void LateUpdate()
@@ -59,26 +63,23 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     // We only need the CanInteract from the IInteractable so everything else just returns immediately
     void IInteractable.OnInteract(InputAction.CallbackContext context){return;}
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context){return;}
-    void IInteractable.OnBecomeCurrentInteractable(bool isInteractable){return;}
+
+    void IInteractable.OnBecomeCurrentInteractable(bool isInteractable)
+    {
+        _outline.enabled = isInteractable;
+    }
 
     bool IInteractable.CanInteract()
     {
-        return _cameraManager.LookDirection == CameraManager.ELookDirection.Down;}
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
+
+        return IsDiceDropAvailable();
+    }
 
     bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
     {
-        if (droppedObject.TryGetComponent<DiceBehaviour>(out var die))
-        {
-            if (_gameStateManager.Phase != GameStateManager.GamePhase.Game)
-                return false;
-            
-            if (die.IsFresh || die.IsCocked || die.Instance == null)
-                return false;
-            
-            return true;
-        }
-        // dropped item was not a die, so we dont want it
-        return false;
+        // && stops early, so CanEat only runs if a die was actually found
+        return droppedObject.TryGetComponent<DiceBehaviour>(out var die) && CanEat(die);
     }
     
     bool IDropReceiver.ReceiveDrop(GameObject droppedObject)
@@ -92,6 +93,21 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
         
         Debug.Log("Die eaten");
         return true;
+    }
+    
+    private bool CanEat(DiceBehaviour die)
+    {
+        return _gameStateManager.Phase == GameStateManager.GamePhase.Game
+               && !die.IsFresh
+               && !die.IsCocked
+               && die.Instance != null;
+    }
+
+
+    private bool IsDiceDropAvailable()
+    {
+        // Passes CanEat itself (no parentheses), to be called for each held die
+        return _pickupScript.IsHoldingAny<DiceBehaviour>(CanEat);
     }
     // OnDropReceived starts a counter, then the counter adds up all the dice for a frame, then next frame we count how many dice are dropped and do shit from there
 }
