@@ -19,7 +19,11 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
     private Outline _outline;
     
     private int _diceAmountEaten;
+    private static int _nomNomsRound;
 
+    // public variable for other to see how many dice have been eaten this round
+    public static int NomNomCount => _nomNomsRound;
+    
     private void Awake()
     {
         _cameraManager = FindFirstObjectByType<CameraManager>();
@@ -60,6 +64,12 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
         _diceAmountEaten = 0;
     }
 
+    // resets it for the next round
+    public static void NomNomReset()
+    {
+        _nomNomsRound = 0;
+    }
+    
     // We only need the CanInteract from the IInteractable so everything else just returns immediately
     void IInteractable.OnInteract(InputAction.CallbackContext context){return;}
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context){return;}
@@ -87,7 +97,7 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
         droppedObject.TryGetComponent<DiceBehaviour>(out var die);
 
         _diceAmountEaten++;
-        
+        _nomNomsRound++;
         // On Destroy dice already remove themselves from the manager, so no need to do it here.
         Destroy(die.gameObject);
         

@@ -80,7 +80,6 @@ public class RoundManager : MonoBehaviour
                 _targetManager.SubmitDiceTotal(0);
                 Load();// enable needed elements?
                 _round++;
-                RevolverSystem.Instance.ResetSurvivedRound();
                 if (_round % 3 == 1)
                 {
                     _difficulty++;
@@ -135,6 +134,7 @@ public class RoundManager : MonoBehaviour
 
     private void Load()
     {
-        // ButtonPanel.SetActive(true);
+        RevolverSystem.Instance.ResetSurvivedRound();
+        EatDiceZone.NomNomReset();
     }
 }
