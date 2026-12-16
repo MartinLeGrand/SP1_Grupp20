@@ -66,6 +66,7 @@ public class DialogueManager : MonoBehaviour
         GuranteWin = 235
     }
     
+    
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -103,7 +104,8 @@ public class DialogueManager : MonoBehaviour
     {   
         // if the dialogueData is the dealer dialogue
         if (_DialogueData.dialogueData.name == "DealerDialogue")
-        {
+        {   
+            // undertale dialogue looking ass code, not happy but only way i though of being able to add reactions when all dialogue lines are on the same list.
             switch (index)
             {
                 case 0:  
@@ -158,6 +160,9 @@ public class DialogueManager : MonoBehaviour
                     _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.Six, retrigger.trigger[index]);
                     retrigger.trigger[index] = false;
                     break;
+                default:
+                    Debug.LogError("case: " + index + " does not exist for: " + _DialogueData.dialogueData.name);
+                    break;
                 
             }
         }
@@ -200,6 +205,9 @@ public class DialogueManager : MonoBehaviour
                     break;
                 case 11:
                     _DialogueData.SetDialogueType((int)ShopkeeperDialogueReaction.GuranteWin, true);
+                    break;
+                default:
+                    Debug.LogError("case: " + index + " does not exist for: " + _DialogueData.dialogueData.name);
                     break;
 
             }
