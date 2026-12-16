@@ -511,6 +511,9 @@ MonoBehaviour:
   snapDistance: 0.0025
   lookTargetRange: 0.15
   tooltipShowDelay: 0.75
+  lensRayMask:
+    serializedVersion: 2
+    m_Bits: 2039
   textSideOffset: 0.3
   screenMargin: 0.03
 --- !u!114 &545016437297913209

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 839727988282737071}
   - component: {fileID: 4389242408022668736}
-  - component: {fileID: 8938755784629217114}
   - component: {fileID: 4960237958445702107}
   - component: {fileID: 3722041473415288283}
   - component: {fileID: 4703008941229247440}
@@ -66,19 +65,7 @@ MonoBehaviour:
   maxPitch: 1.2
   minVolume: 0.8
   maxVolume: 1
---- !u!114 &8938755784629217114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2335263282277815908}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: Default TarotCard Tooltip
+  tooltip: {fileID: 7834596014058214591}
 --- !u!114 &4960237958445702107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,6 +143,8 @@ GameObject:
   - component: {fileID: 5936137073913009246}
   - component: {fileID: 6063202139572487813}
   - component: {fileID: 3954588684801795284}
+  - component: {fileID: 7834596014058214591}
+  - component: {fileID: 15342920044186014}
   m_Layer: 0
   m_Name: TarotCard
   m_TagString: Untagged
@@ -350,3 +339,37 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &7834596014058214591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7290105305354968913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
+  tooltipText: Default TarotCard Tooltip
+--- !u!65 &15342920044186014
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7290105305354968913}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.000001, y: 2.220446e-16, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}

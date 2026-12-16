@@ -11,6 +11,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     [SerializeField] private Outline _outline;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private TextMeshPro priceText;
+    [SerializeField] private TooltipMagnifyingGlass tooltip;
     
     [Header("Return Settings")]
     [Tooltip("Higher = snappier return")]
@@ -34,7 +35,6 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     [Range(0f, 3f)]
     [SerializeField] private float maxVolume = 1f;
     
-    private TooltipMagnifyingGlass _tooltip;
     
     private PickupScript _pickupScript;
     private MouseInteractor _mouseInteractor;
@@ -64,7 +64,6 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
         _shopManager = FindFirstObjectByType<ShopManager>();
         
-        _tooltip = GetComponent<TooltipMagnifyingGlass>();
         _rigidbody = GetComponent<Rigidbody>();
         _toggleVisibility = GetComponent<ToggleVisibility>();
  
@@ -78,7 +77,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _bought = false;
         _applied = false;
         
-        _tooltip.tooltipText = effect.MagnifyingGlassTooltip;
+        tooltip.tooltipText = effect.MagnifyingGlassTooltip;
         tarotCardRenderer.material.mainTexture = effect.CardSprite;
         
         // The card may still have been flying home when the shop was closed
