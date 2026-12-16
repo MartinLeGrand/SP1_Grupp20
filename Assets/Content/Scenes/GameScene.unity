@@ -1004,7 +1004,15 @@ PrefabInstance:
       value: Submit
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
@@ -1012,15 +1020,35 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1294562997}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1904459382}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: GetToSubmitState
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: LeaveShop
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: TargetManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ShopManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434681395380557404, guid: bf0351d2a4e5d3442b899b932774456c, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
