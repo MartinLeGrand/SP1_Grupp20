@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 477a6a259c04cdc4a9b5a5cdae251fb4, type: 3}
   m_Name: ShopkeeperDialogue
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  dialogueName: 
+  dialogueName: Shopkeeper
   dialogueLines:
   - 
   - Where we are?
@@ -293,23 +293,23 @@ MonoBehaviour:
   choices:
   - dialogueIndex: 0
     choices:
-    - Who am I?
     - How do I get out of here?
     - Who are you?
     - How long have you been here?
-    - Where am I?
-    - What happens if I win?
-    - What is the point of this game?
     - How long have I been here?
     - Why are you here?
     - How did you end up here?
-    - Has anyone ever won before?
     - Am I dead?
     - Who made the game?
-    - Where did you come from?
     - Why am I here?
-    nextDialogueIndexes: 0b0000004f0000002f0000007700000001000000820000001a0000006e0000005f000000010100008b0000005700000029000000f300000012000000
-    skipChoiceIndex: 000000000000000000010000000100
+    - Where did you come from?
+    - Where am I?
+    - Has anyone ever won before?
+    - What happens if I win?
+    - Who am I?
+    - What is the point of this game?
+    nextDialogueIndexes: 4f0000002f000000770000006e0000005f00000001010000570000002900000012000000f3000000010000008b000000820000000b0000001a000000
+    skipChoiceIndex: 000000000000000000000000
     randomChoice: 1
   - dialogueIndex: 0
     choices: []
