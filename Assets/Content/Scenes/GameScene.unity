@@ -3627,129 +3627,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2568756862267626522, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
   m_PrefabInstance: {fileID: 61398544115901786}
   m_PrefabAsset: {fileID: 0}
---- !u!82 &1673693708
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1056439029}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -563669776957957708, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 0.65
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &1673693709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1056439029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b90e410696165641b5c4344da7f1a32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DealerDialogue
-  dialogueData: {fileID: 11400000, guid: 3b13b06803e8d284abd6665a0f615bec, type: 2}
-  talkSound:
-  - {fileID: 8300000, guid: 27a38974079333d4fb360d5294f7e8ee, type: 3}
-  - {fileID: 8300000, guid: c6de82bdf62a6db4fb931a78d9681cf2, type: 3}
-  - {fileID: 8300000, guid: 265479d0081eb884d91b767bab23bc6c, type: 3}
-  - {fileID: 8300000, guid: ae1073d2dcfa8514795e45983cc3d78a, type: 3}
-  - {fileID: 8300000, guid: 57ba10108b4b5ee49aed65ce9f72f5c7, type: 3}
-  - {fileID: 8300000, guid: 957f6c3c8dda82d43948a33f1badd603, type: 3}
-  - {fileID: 8300000, guid: 707a2c2f3cd3ffe4e9d4c12346cba93e, type: 3}
-  - {fileID: 8300000, guid: 34604b739fad3ed469631d54a658c8a7, type: 3}
-  - {fileID: 8300000, guid: aef0c0b3a801f17479b332c91684d8e0, type: 3}
-  - {fileID: 8300000, guid: a16cdbc773190f94a915ee3f074931a3, type: 3}
-  - {fileID: 8300000, guid: cb676fe2562762d459288125e2463d32, type: 3}
-  - {fileID: 8300000, guid: bd8ac3b745c7aed4e96f949d3ab9a15b, type: 3}
 --- !u!4 &1690110224 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3391625172021887654, guid: bd7e0b78198ca894580ae2a8a30f3a67, type: 3}
@@ -4171,22 +4048,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Shop ---
       objectReference: {fileID: 0}
-    - target: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_TagString
-      value: Dialogue
-      objectReference: {fileID: 0}
-    - target: {fileID: 1772190598690066620, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1904459382}
-    - target: {fileID: 1772190598690066620, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: RemoveBullet
-      objectReference: {fileID: 0}
     - target: {fileID: 2568756862267626522, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4227,24 +4088,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6385794382341899441, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: lookDirectionToInteract
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6385794382341899441, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1904459382}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1673693709}
-    - targetCorrespondingSourceObject: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1673693708}
     - targetCorrespondingSourceObject: {fileID: 5878433037507521056, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
