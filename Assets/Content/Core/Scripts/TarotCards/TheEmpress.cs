@@ -9,6 +9,7 @@ public class TheEmpress : EffectDefinition, IEffectFlatBonus
     [SerializeField] private DieDefinition LowDie;
     [SerializeField] private DieDefinition HighDie;
     
+    public int PointBonus;
     
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
@@ -36,14 +37,14 @@ public class TheEmpress : EffectDefinition, IEffectFlatBonus
         }
 
         if (normalDiceCount == 1)
-            result += 2;
+            result += 1;
         if (highLowCount == 1)
-            result += 2;
+            result += 1;
         if (lowCount == 1)
-            result += 2;
+            result += 1;
         if (highCount == 1)
-            result += 2;
+            result += 1;
 
-        return result;
+        return result * PointBonus;
     }
 }

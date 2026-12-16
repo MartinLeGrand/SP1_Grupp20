@@ -6,6 +6,8 @@ public class TheMagicianEffect : EffectDefinition, IEffectFlatBonus
 {
     [SerializeField] private DieDefinition StandardDie;
     
+    public int PointBonus;
+    
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         int normalDiceCounted = 0;
@@ -14,6 +16,6 @@ public class TheMagicianEffect : EffectDefinition, IEffectFlatBonus
             if (die.Definition == StandardDie)
                 normalDiceCounted++;
         }
-        return normalDiceCounted;
+        return normalDiceCounted * PointBonus;
     }
 }

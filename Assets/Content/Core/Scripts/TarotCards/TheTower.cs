@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "16_TheTower", menuName = "Dice/Effects/16 The Tower")]
 public class TheTowerEffect : EffectDefinition, IEffectWholeRollEffect
 {
+    public int WeightBonus;
     void IEffectWholeRollEffect.ModifyRoll(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {   
         int highestValue = 0;
@@ -26,6 +27,6 @@ public class TheTowerEffect : EffectDefinition, IEffectWholeRollEffect
             }
         }
         if (previousHighestDie != null) 
-            previousHighestDie.Weight = 3;
+            previousHighestDie.Weight = WeightBonus;
     }
 }

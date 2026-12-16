@@ -4,6 +4,7 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "5_TheHierophant", menuName = "Dice/Effects/5 The Hierophant")]
 public class TheHierophantEffect : EffectDefinition, IEffectFlatBonus
 {
+    public int PointBonus;
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         HashSet<int> unique = new HashSet<int>();
@@ -14,7 +15,7 @@ public class TheHierophantEffect : EffectDefinition, IEffectFlatBonus
         }
     
         // gives +2 for how long the hashset is
-        return unique.Count * 2;
+        return unique.Count * PointBonus;
 
     }
 }

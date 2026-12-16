@@ -4,6 +4,7 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "6_TheLovers", menuName = "Dice/Effects/6 The Lovers")]
 public class TheLoversEffect : EffectDefinition ,IEffectFlatBonus
 {
+    public int PointBonus;
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         Dictionary<int, int> duplicates = new Dictionary<int, int>();
@@ -27,7 +28,7 @@ public class TheLoversEffect : EffectDefinition ,IEffectFlatBonus
             }
         }
         // return the total
-        return total;
+        return total * PointBonus;
     }
     
 }

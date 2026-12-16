@@ -6,6 +6,7 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "4_TheEmperor", menuName = "Dice/Effects/4 The Emperor")]
 public class TheEmperorEffect : EffectDefinition, IEffectFlatBonus
 {
+    public int PointBonus;
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         List<int> values = new List<int>();
@@ -51,6 +52,6 @@ public class TheEmperorEffect : EffectDefinition, IEffectFlatBonus
             maxChain = currentChain; 
         }
         // if the chan was 1 it gives out a 0, in another case it gives the maxchain * 2
-        return maxChain == 1 ? 0 : maxChain * 2;
+        return maxChain == 1 ? 0 : maxChain * PointBonus;
     }
 }

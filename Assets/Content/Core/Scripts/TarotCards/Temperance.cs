@@ -4,6 +4,7 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "14_Temperance", menuName = "Dice/Effects/14 Temperance")]
 public class TemperanceEffect : EffectDefinition, IEffectFlatBonus
 {
+    public int PointBonus;
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
         HashSet<int> unique = new HashSet<int>();
@@ -13,8 +14,8 @@ public class TemperanceEffect : EffectDefinition, IEffectFlatBonus
             unique.Add(die.Value);
         }
         
-        // if the count is equal to 5 it gives +10, in other cases it gives 0
-        return unique.Count == 5 ? 10 : 0;
+        // if the count is equal to dice in play it gives points, in other cases it gives 0
+        return unique.Count == context.DiceInPlay ? PointBonus : 0;
 
     }
 }
