@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -17,6 +19,14 @@ public class ShopDie : MonoBehaviour, IInteractable
     [SerializeField] private float returnSpeedDegrees = 540f;
     [Tooltip("When the remaining angle is below this, snap to rest orientation instead of creeping.")]
     [SerializeField] private float snapAngleDegrees = 0.5f;
+    
+    [Header("Bag Return Animation")]
+    [SerializeField] private AnimationCurve xzPositionCurve;
+    [SerializeField] private AnimationCurve yPositionCurve;
+    [SerializeField] private AnimationCurve scaleCurve;
+    [Tooltip("Final scale as a multiplier of the starting scale.")]
+    [SerializeField] private float returnEndScale = 0.2f;
+    [SerializeField] private float longReturnDuration = 0.6f;
 
     private DiceBag _diceBag;
     private ShopManager _shopManager;
@@ -30,6 +40,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     [SerializeField] private TextMeshPro _priceText;
 
     private bool _isInspected = false;
+    private bool _bought = false;
 
     private Vector3 _startPosition;
     private Quaternion _startRotation;
@@ -96,7 +107,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     bool IInteractable.CanInteract()
     {
         // Implement money implementation here?
-        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
+        if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up || _bought) return false;
         return true;
     }
 
@@ -113,6 +124,15 @@ public class ShopDie : MonoBehaviour, IInteractable
         
         // Implement effects adding later.
         _diceBag.AddDie(new DieInstance(definition: Definition, effects: new List<EffectInstance>()));
+        _bought = true;
+
+        _priceText.text = String.Empty;
+        // stolen from DiceBehaviour.cs
+        _rigidbody.linearVelocity = Vector3.zero;
+        _rigidbody.angularVelocity = Vector3.zero;
+        _rigidbody.isKinematic = true;
+
+        StartCoroutine(ReturnLongRoutine(_diceBag.ReturnTarget, null));
     }
 
     private void Inspect(bool active)
@@ -166,4 +186,37 @@ public class ShopDie : MonoBehaviour, IInteractable
 
         _rigidbody.MoveRotation(next);
     }
+    
+    private IEnumerator ReturnLongRoutine(Vector3 bagTarget, Action onFinished)
+    {
+        Vector3 startPos = _dieVisual.transform.position;
+        Vector3 startScale = _dieVisual.transform.localScale;
+        Vector3 endScale = startScale * returnEndScale;
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(longReturnDuration, 0.01f))
+        {
+            float xz = EvalCurve(xzPositionCurve, t);
+            float y  = EvalCurve(yPositionCurve, t);
+
+            // Unclamped so animation curves can overshoot
+            _dieVisual.transform.position = new Vector3(
+                Mathf.LerpUnclamped(startPos.x, bagTarget.x, xz),
+                Mathf.LerpUnclamped(startPos.y, bagTarget.y, y),
+                Mathf.LerpUnclamped(startPos.z, bagTarget.z, xz));
+            _dieVisual.transform.localScale = Vector3.LerpUnclamped(startScale, endScale, EvalCurve(scaleCurve, t));
+
+            yield return null;
+        }
+
+        FinishReturn(onFinished);
+    }
+    
+    private void FinishReturn(Action onFinished)
+    {
+        onFinished?.Invoke();
+        Destroy(gameObject);
+    }
+    
+    private static float EvalCurve(AnimationCurve curve, float t)
+        => curve == null || curve.length == 0 ? t : curve.Evaluate(t);
 }

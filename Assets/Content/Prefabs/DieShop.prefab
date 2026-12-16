@@ -190,6 +190,89 @@ MonoBehaviour:
   lerpSpeed: 10
   returnSpeedDegrees: 540
   snapAngleDegrees: 0.5
+  xzPositionCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  yPositionCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1.3301567
+      outSlope: 1.3301567
+      tangentMode: 0
+      weightedMode: 2
+      inWeight: 0
+      outWeight: 0.37083334
+    - serializedVersion: 3
+      time: 1
+      value: 0.75
+      inSlope: -2.7710874
+      outSlope: -2.7710874
+      tangentMode: 0
+      weightedMode: 1
+      inWeight: 0.38750464
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  scaleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 2
+      inWeight: 0.33333334
+      outWeight: 0.4625989
+    - serializedVersion: 3
+      time: 0.61804354
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.21950832
+      outWeight: 0.9688434
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 11.047625
+      outSlope: 11.047625
+      tangentMode: 0
+      weightedMode: 1
+      inWeight: 0.12586704
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  returnEndScale: 0.2
+  longReturnDuration: 0.6
   _dieVisual: {fileID: 3326456924699844903}
   _rigidbody: {fileID: 2214658340835718885}
   _priceText: {fileID: 7130426109070017744}
