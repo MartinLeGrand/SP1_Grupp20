@@ -156,7 +156,7 @@ public class CheatingManager : MonoBehaviour
         // Apparently this is where we could hook OnCheatDetected, but maybe replace this with UnityEvents.
         OnCheatDetected?.Invoke(cheat);
         
-        switch (_revolverSystem.totalBullets)
+        switch (_revolverSystem.TotalBullets)
         {
             case 0:
                DialogueManager.Instance.SetDialogueType(8);

@@ -5,11 +5,11 @@ using UnityEngine.Events;
 using Random = UnityEngine.Random;
 public class RevolverSystem : MonoBehaviour
 {
+    public static RevolverSystem Instance;
     
     private GameStateManager  _gameStateManager;
     private MusicManager _musicManager;
-    [Header("ONLY PUBLIC FOR, WILL BECOME PRIVATE")]
-    public int totalBullets;
+    private int _totalBullets;
     
     private AudioSource _audioSource;
     [Header("Audio")]
@@ -23,9 +23,13 @@ public class RevolverSystem : MonoBehaviour
     private PaperUI _paperUI;
     private bool _gotShot;
     public bool GotShot => _gotShot;
+    public int TotalBullets => _totalBullets;
     
     private void Awake()
     {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject); // makes sure only once instance exists
+        
         _audioSource = GetComponent<AudioSource>();
         _gameStateManager =  FindFirstObjectByType<GameStateManager>();
         _paperUI = FindFirstObjectByType<PaperUI>();
@@ -34,10 +38,10 @@ public class RevolverSystem : MonoBehaviour
 
     public void LoadRevolver() // loads the revolver with a shot
     {
-        totalBullets++;
-        totalBullets = Math.Min(6, totalBullets);
-        _paperUI.SetRevolverBullets(totalBullets);
-        Debug.Log("total bullets: " + totalBullets);
+        _totalBullets++;
+        _totalBullets = Math.Min(6, _totalBullets);
+        _paperUI.SetRevolverBullets(_totalBullets);
+        Debug.Log("total bullets: " + _totalBullets);
     }
 
     public bool Cheating()
@@ -49,17 +53,17 @@ public class RevolverSystem : MonoBehaviour
 
     public void RemoveShot() // removes a shot from the revolver
     {
-        totalBullets--;
-        totalBullets = Math.Max(0, totalBullets);
-        _paperUI.SetRevolverBullets(totalBullets);
-        Debug.Log("total bullets: " + totalBullets);
+        _totalBullets--;
+        _totalBullets = Math.Max(0, _totalBullets);
+        _paperUI.SetRevolverBullets(_totalBullets);
+        Debug.Log("total bullets: " + _totalBullets);
     }
 
     public bool GetShotResult()
     {
         int roll = Random.Range(0, 6);
 
-        if (roll < totalBullets)
+        if (roll < _totalBullets)
         {
             Debug.Log("Lost Roulette");
             _gotShot = true;

@@ -336,13 +336,13 @@ public class DiceManager : MonoBehaviour
     private ScoringContext BuildContext()
     {
         if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
-            _scoringContext = new ScoringContext(EffectContext.None, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+            _scoringContext = new ScoringContext(EffectContext.None, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.TotalBullets);
         
         if (_gameStateManager.Phase == GameStateManager.GamePhase.Game)
-            _scoringContext = new ScoringContext(EffectContext.Game, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+            _scoringContext = new ScoringContext(EffectContext.Game, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.TotalBullets);
         
         if (_gameStateManager.Phase == GameStateManager.GamePhase.Shop)
-            _scoringContext = new ScoringContext(EffectContext.Shop, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.totalBullets);
+            _scoringContext = new ScoringContext(EffectContext.Shop, _diceBag.DiceInBag, _allDice.Count, _revolverSystem.TotalBullets);
 
         return  _scoringContext;
     }
