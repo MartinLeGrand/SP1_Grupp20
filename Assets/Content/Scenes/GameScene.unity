@@ -4110,9 +4110,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7698278470956080092, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 4927102308012797627, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 317053713569413814, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -4225,6 +4222,12 @@ PrefabInstance:
     - target: {fileID: 3739199016887298741, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6791336336543561393, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
+      propertyPath: tooltipText
+      value: "A dinner plate. Nothing is served upon it.\nPlace dice on it to have
+        a snack.\n\n<i>They might hurt to swallow.\n\nAtleast he won\xB4t notice
+        you eating them though.\n"
       objectReference: {fileID: 0}
     - target: {fileID: 7231144293133948154, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
       propertyPath: m_Name
