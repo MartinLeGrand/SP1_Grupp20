@@ -45,8 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 303470e63c49f0441a9107734ca9eaf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
-  audioSource: {fileID: 844742339085107481}
+  shop: {fileID: 0}
   dieBuyLimit: 3
+  costToRemoveBullet: 10
+  cheapThreshold: 1
   cheapBuySounds:
   - {fileID: 8300000, guid: 31184977200ea63488846e5c4c8c305e, type: 3}
   - {fileID: 8300000, guid: 9284b6fd15869d644981fd61c45a14bf, type: 3}
@@ -70,7 +72,7 @@ AudioSource:
   m_GameObject: {fileID: 3133203027927660721}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -1282479267201736664, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
+  OutputAudioMixerGroup: {fileID: -950038625617924391, guid: 2b8b2eeedee1a6044904c4f11c7431b0, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -118,7 +120,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0

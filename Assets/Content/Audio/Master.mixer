@@ -86,6 +86,20 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!244 &-3622939670681989978
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 7a8662a7a838a3e469bc60271961caf8
+  m_EffectName: Attenuation
+  m_MixLevel: f9a7c91f7dba6e7478fc0e39d9f93091
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &-3222889401019844116
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -99,6 +113,7 @@ AudioMixerGroupController:
   - {fileID: 8870755124424325080}
   - {fileID: -2736597691294581619}
   - {fileID: 203012941055655409}
+  - {fileID: -950038625617924391}
   m_Volume: 62c109afe3bd15246967e0aab6bc71ea
   m_Pitch: 55cf99963db49e64a8b27063f6243101
   m_Send: 00000000000000000000000000000000
@@ -222,6 +237,25 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!243 &-950038625617924391
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Shop Money
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 7ee243d4455c12b4ea58ba86fbaa2a65
+  m_Children: []
+  m_Volume: dca9902260ec25c40aead89f3ed079a8
+  m_Pitch: d792e53277ff26f4dae13a0685e46e23
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -3622939670681989978}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &-563669776957957708
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -304,6 +338,7 @@ AudioMixerController:
     - df460fad343d1a944900cd3d16b5d685
     - febc83724ae301249bc6b7d6d3379249
     - 1e80b6e2a2f43254499b6fda7e961dff
+    - 7ee243d4455c12b4ea58ba86fbaa2a65
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -354,6 +389,7 @@ AudioMixerSnapshotController:
   m_FloatValues:
     e6363f0030fca5b45b393cf6bb19aa33: 7.3797894
     1b29d910019620c4a8dd969c2a76159e: 13.532475
+    dca9902260ec25c40aead89f3ed079a8: 6.2251854
     8d2896b3ed73f694a98a04f611a3ea6d: 7.9871106
     c18830251bac0c3458e33b133fb8e775: 0
     bd81d2176a85468429b93bdf5be558b4: 12.774612
