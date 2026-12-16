@@ -4223,12 +4223,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6791336336543561393, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
-      propertyPath: tooltipText
-      value: "A dinner plate. Nothing is served upon it.\nPlace dice on it to have
-        a snack.\n\n<i>They might hurt to swallow.\n\nAtleast he won\xB4t notice
-        you eating them though.\n"
-      objectReference: {fileID: 0}
     - target: {fileID: 7231144293133948154, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
       propertyPath: m_Name
       value: EatDiceZone
@@ -4910,32 +4904,44 @@ PrefabInstance:
     m_TransformParent: {fileID: 1572055807}
     m_Modifications:
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.089
+      value: 1.253
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.034
+      value: -0.001
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.148
+      value: -1.165
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.41899475
+      value: 0.579228
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.41899475
+      value: 0.579228
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.56959933
+      value: -0.40557975
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.56959933
+      value: 0.40557975
       objectReference: {fileID: 0}
     - target: {fileID: 4500183449717321898, guid: 668050084d8449047960431c4c87a5d4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

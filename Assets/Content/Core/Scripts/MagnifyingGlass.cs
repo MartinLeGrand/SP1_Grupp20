@@ -20,12 +20,15 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     [Tooltip("Seconds the glass must stay on a new target before its text is shown")]
     [SerializeField] private float lookTargetRange = 0.15f;
     [SerializeField] private float tooltipShowDelay = 0.75f;
+    [Tooltip("Layers the lens ray can hit")]
+    [SerializeField] private LayerMask lensRayMask = ~0;
 
     [Header("Tooltip Placement")]
     [Tooltip("World-space distance from the glass centre to the text edge")]
     [SerializeField] private float textSideOffset = 1.5f;
     [Tooltip("Viewport fraction (0-1) kept free at each screen edge")]
     [SerializeField] private float screenMargin = 0.03f;
+    
     
     private bool _hasTarget;
     private bool _tooltipVisible;
@@ -229,11 +232,22 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     
     private bool TryGetSphereCastCentre(out Vector3 centre)
     {
-        if (Physics.Raycast(raycastOrigin.transform.position, Vector3.down, out RaycastHit hit))
+        Vector3 lensCentre = raycastOrigin.transform.position;
+
+        // Direction of the line of sight: from the camera towards the lens
+        Vector3 viewDirection = (lensCentre - _cam.transform.position).normalized;
+
+        // Shows the ray in the Scene view while playing
+        Debug.DrawRay(lensCentre, viewDirection * 5f, Color.red);
+
+        // Start at the lens and carry on along the same line
+        if (Physics.Raycast(lensCentre, viewDirection, out RaycastHit hit,
+                Mathf.Infinity, lensRayMask))
         {
             centre = hit.point;
             return true;
         }
+
         centre = default;
         return false;
     }
