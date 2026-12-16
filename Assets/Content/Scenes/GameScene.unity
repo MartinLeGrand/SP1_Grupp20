@@ -254,7 +254,7 @@ GameObject:
   - component: {fileID: 63079131}
   - component: {fileID: 63079130}
   - component: {fileID: 63079129}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -671,7 +671,7 @@ GameObject:
   - component: {fileID: 209846063}
   - component: {fileID: 209846062}
   - component: {fileID: 209846061}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1802,7 +1802,7 @@ GameObject:
   - component: {fileID: 769870895}
   - component: {fileID: 769870894}
   - component: {fileID: 769870893}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2098,7 +2098,7 @@ GameObject:
   - component: {fileID: 945885976}
   - component: {fileID: 945885975}
   - component: {fileID: 945885974}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2676,7 +2676,7 @@ GameObject:
   - component: {fileID: 1173783811}
   - component: {fileID: 1173783810}
   - component: {fileID: 1173783809}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3148,7 +3148,7 @@ GameObject:
   - component: {fileID: 1324862994}
   - component: {fileID: 1324862993}
   - component: {fileID: 1324862992}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleWall (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4030,7 +4030,7 @@ GameObject:
   - component: {fileID: 2105884669}
   - component: {fileID: 2105884668}
   - component: {fileID: 2105884667}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: InvisibleRoof
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4142,14 +4142,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Shop ---
       objectReference: {fileID: 0}
-    - target: {fileID: 2520509871495661757, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.215
-      objectReference: {fileID: 0}
-    - target: {fileID: 2520509871495661757, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2568756862267626522, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4189,34 +4181,6 @@ PrefabInstance:
     - target: {fileID: 2568756862267626522, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607426806764976619, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.515
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607426806764976619, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.000007215141
-      objectReference: {fileID: 0}
-    - target: {fileID: 6389509053896088479, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.815
-      objectReference: {fileID: 0}
-    - target: {fileID: 6389509053896088479, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.000014430283
-      objectReference: {fileID: 0}
-    - target: {fileID: 6926051295734631856, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.238
-      objectReference: {fileID: 0}
-    - target: {fileID: 9138225492948940003, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.115
-      objectReference: {fileID: 0}
-    - target: {fileID: 9138225492948940003, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.000021645425
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
