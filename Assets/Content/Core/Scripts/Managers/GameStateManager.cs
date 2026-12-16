@@ -109,8 +109,8 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowSubmit(false);
                 AnimationManager.Instance.SetTriggerAnimationState("Shop");
                 _shopManager.EnterShop();
-                DialogueManager.Instance.SwitchDialogueData("--- Shop ---");
-                DialogueManager.Instance.SetDialogueType(0);
+                //DialogueManager.Instance.SwitchDialogueData("--- Shop ---");
+                //DialogueManager.Instance.SetDialogueType(0);
                 break;
             case GamePhase.Dialogue:
                 AnimationManager.Instance.SetTriggerAnimationState("Dialog");
