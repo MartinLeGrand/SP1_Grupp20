@@ -54,21 +54,27 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4acca519809cffb42a726277896ec01f, type: 2}
     - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: tooltipText
-      value: 'This is a low numbered die.
+      value: 'This is an extreme die.
 
 
-        It has only the numbers 1, 2,
-        and 3.
+        It has the number 21 once and 0 five
+        times.
 
 
-        Slightly less random.
+        Very risky.
 
 
-        <i>It has to be useful
+        <i>Only one side of value.
 
 
-        Somehow,
-        right?'
+        Great
+        reward.
+
+
+        Although punishing.
+
+
+        Is it worth the risk?'
       objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x

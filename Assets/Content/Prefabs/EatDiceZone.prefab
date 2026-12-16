@@ -51,10 +51,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: 'Release dice above the plate to eat them.
+  tooltipText: 'A dinner plate. Nothing is served upon it.
 
-    This does not count
-    as cheating, unlike rerolling and putting dice back in the bag.'
+    Place dice on it
+    to have a snack.
+
+
+    <i>They might hurt to swallow.
+
+
+    Atleast he won''t
+    notice you eating them though.'
 --- !u!114 &8041986202561799834
 MonoBehaviour:
   m_ObjectHideFlags: 0

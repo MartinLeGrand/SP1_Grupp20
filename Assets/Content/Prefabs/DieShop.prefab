@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 5559488475379337987}
   - component: {fileID: 1572379161967931725}
   - component: {fileID: 1978209833895133730}
+  - component: {fileID: 4861250439182067140}
   m_Layer: 0
   m_Name: DieShop
   m_TagString: Untagged
@@ -299,6 +300,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.099999994, y: 0.099999994, z: 0.099999994}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4861250439182067140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8592630332724351163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35248ddb58ff2c64ea601fbe84a4a8f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleVisibility
+  _meshRenderers:
+  - {fileID: 8022972305133509491}
+  - {fileID: 1139499703900537201}
+  isVisible: 1
 --- !u!1 &8925239430432340050
 GameObject:
   m_ObjectHideFlags: 0

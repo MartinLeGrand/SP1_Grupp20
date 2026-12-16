@@ -31,6 +31,8 @@ public class TargetManager : MonoBehaviour
         Between,
         On
     }
+    private GameStateManager _gameStateManager;
+    private DiceManager _diceManager;
     private RoundManager  _roundManager;
     private PaperUI _paperUI;
 
@@ -49,6 +51,8 @@ public class TargetManager : MonoBehaviour
         else Destroy(gameObject); // makes sure only once instance exists
         _roundManager = FindFirstObjectByType<RoundManager>();
         _paperUI = FindFirstObjectByType<PaperUI>();
+        _gameStateManager = FindFirstObjectByType<GameStateManager>();
+        _diceManager = FindFirstObjectByType<DiceManager>();
         blinds = new List<Round>();
     }
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
@@ -63,6 +67,8 @@ public class TargetManager : MonoBehaviour
     
     public void GetToSubmitState()
     {
+        if (_gameStateManager.Phase != GameStateManager.GamePhase.Game) return;
+        if (_diceManager.State != DiceManager.RollState.Finished) return;
         _roundManager.SetPhase(RoundManager.RoundPhase.Submit);
     }
 

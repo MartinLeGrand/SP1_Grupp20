@@ -11,12 +11,15 @@ public class ShopManager : MonoBehaviour
     private RevolverSystem _revolverSystem;
     
     private AudioSource _audioSource;
+    
+    [SerializeField] private List<ShopDie> _shopDice;
 
     [SerializeField] private GameObject shop; 
     
     [SerializeField] private int dieBuyLimit = 3;
 
     [SerializeField] private int costToRemoveBullet = 10;
+    
     
     
     [SerializeField] private int cheapThreshold = 1;
@@ -114,6 +117,10 @@ public class ShopManager : MonoBehaviour
     public void EnterShop()
     {
         shop.SetActive(true);
+        foreach (ShopDie die in _shopDice)
+        {
+            die.ResetDie();
+        }
         SetMoney(0);
         _startingMoneyDecided = false;
         _diceBought = 0;
@@ -125,8 +132,10 @@ public class ShopManager : MonoBehaviour
     
     public void LeaveShop()
     {
-        shop.SetActive(false);
+        if (_gameStateManager.Phase != GameStateManager.GamePhase.Shop) return;
         if (_diceManager.State != DiceManager.RollState.Finished) return;
+        if (_startingMoneyDecided == false) return;
+        shop.SetActive(false);
         _diceManager.ReturnAllDiceToBag();
         _diceManager.SetAllLocked(false);
         _startingMoneyDecided = false;

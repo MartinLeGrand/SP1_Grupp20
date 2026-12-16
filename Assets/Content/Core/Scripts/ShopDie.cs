@@ -32,6 +32,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     private ShopManager _shopManager;
     private MouseInteractor _mouseInteractor;
     private CameraManager _cameraManager;
+    private ToggleVisibility _toggleVisibility;
     
     private Rigidbody _mouseRigidbody;
 
@@ -45,6 +46,7 @@ public class ShopDie : MonoBehaviour, IInteractable
     private Vector3 _startPosition;
     private Quaternion _startRotation;
     private Vector3 _targetPosition;
+    private Vector3 _startScale;
 
     [Header("Interaction rotation settings")]
     [SerializeField] private float torqueOnMove = 0.25f;
@@ -60,15 +62,18 @@ public class ShopDie : MonoBehaviour, IInteractable
         // Cache once instead of TryGetComponent every frame in AddSpin.
         if (_mouseInteractor != null)
             _mouseInteractor.TryGetComponent<Rigidbody>(out _mouseRigidbody);
-
+        
+        _toggleVisibility = GetComponent<ToggleVisibility>();
+        
         _startPosition = _dieVisual.transform.position;
         _startRotation = _dieVisual.transform.rotation;
+        _startScale = _dieVisual.transform.localScale;
         _targetPosition = _startPosition + lerpVector;
     }
 
     private void Start()
     {
-        _priceText.text = Definition.price.ToString();
+        ResetDie();
     }
     
     private void Update()
@@ -78,6 +83,8 @@ public class ShopDie : MonoBehaviour, IInteractable
 
     private void FixedUpdate()
     {
+        if (_rigidbody.isKinematic) return;
+
         if (_isInspected)
             AddSpin();
         else
@@ -214,7 +221,21 @@ public class ShopDie : MonoBehaviour, IInteractable
     private void FinishReturn(Action onFinished)
     {
         onFinished?.Invoke();
-        Destroy(gameObject);
+        _toggleVisibility.SetVisibility(false);
+    }
+    
+    public void ResetDie()
+    {
+        StopAllCoroutines();
+        _isInspected = false;
+        _bought = false;
+        _rigidbody.isKinematic = false;
+
+        _priceText.text = Definition.price.ToString();
+        _dieVisual.transform.position = _startPosition;
+        _dieVisual.transform.rotation = _startRotation;
+        _dieVisual.transform.localScale = _startScale;
+        _toggleVisibility.SetVisibility(true);
     }
     
     private static float EvalCurve(AnimationCurve curve, float t)

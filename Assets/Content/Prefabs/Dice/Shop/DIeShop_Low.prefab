@@ -89,17 +89,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: 'This is a low numbered die.
+  tooltipText: 'This is an extreme die.
 
 
-    It has only the numbers 1, 2, and
-    3.
+    It has the number 21 once and 0 five
+    times.
 
 
-    Slightly less random.
+    Very risky.
 
 
-    <i>It has to be useful
+    <i>Only one side of value.
 
 
-    Somehow, right?'
+    Great reward.
+
+
+    Although
+    punishing.
+
+
+    Is it worth the risk?'
