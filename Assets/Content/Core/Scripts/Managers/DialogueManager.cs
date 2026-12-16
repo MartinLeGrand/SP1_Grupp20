@@ -123,6 +123,7 @@ public class DialogueManager : MonoBehaviour
                     break;
                 case 4:
                     _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.LowValue, retrigger.trigger[index]);
+                    retrigger.trigger[index] = false;
                     break;
                 case 5:
                     _DialogueData.SetDialogueType((int)Dealer.DealerDialogueReaction.TutorialSub, retrigger.trigger[index]);

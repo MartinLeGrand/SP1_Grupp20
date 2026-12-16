@@ -37,7 +37,9 @@ public class TargetManager : MonoBehaviour
     private PaperUI _paperUI;
 
     public List<Round> blinds;
-    
+
+    [SerializeField]
+    private int[] blind;
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
     private TargetType _targetType;
@@ -73,17 +75,36 @@ public class TargetManager : MonoBehaviour
     }
 
     public void GenerateNewBlind(int difficulty)
-    {   
+    {
+        // using the method that is being used for balatro to calculate "blinds"
+        // have some hard coded ones (we got 4, can add more)
+        // and from there on they start scalling fast
         blinds.Clear();
-        for (int i = 0; i < 3; i++)
+        int target;
+        bool isBoss;
+        for (int i = 0; i <= 3; i++)
         {
-            int target = 5 * difficulty * (i + 1);
-            bool isBoss = false;
+            isBoss = false;
+            if (difficulty <= blind.Length)
+            {
+                target = blind[difficulty-1];
+            }
+            else
+            {
+                target = (int)(blind[3] * Math.Pow(1.6f + Math.Pow(0.75 * (difficulty - 3), 1+0.2*(difficulty - 3)), difficulty - 3)); // the endless scalling balatro uses
+            }
+            
             if (i == 2)
             {
                 isBoss = true;
+                target += target;
+            }
+            else if (i == 1)
+            {
+                target = (int)(target * 1.5f);
             }
             blinds.Add(new Round(target, isBoss));
+            
         }
     }
 

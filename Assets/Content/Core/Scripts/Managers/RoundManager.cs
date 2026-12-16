@@ -108,6 +108,7 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Incorrect: // disables interaction with dice and bag, shoots and sets back the phase to game
                 _diceManager.SetAllLocked(true); 
+                DialogueManager.Instance.SetDialogueType(4);
                 SetPhase(RoundPhase.Game);
                 break;
             case RoundPhase.Correct: // disables interaction with dice and bag, sends you to gamephase shop

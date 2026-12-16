@@ -28,3 +28,6 @@ https://www.youtube.com/watch?v=zbYuLu_8spI
 
 Resolution and FullScreen
 https://www.youtube.com/watch?v=7GnBU0sPW0M
+
+Target Calculation
+Used Balatro's formula for "endless mode" and do as balatro have a preset of standard "antes" with the "blinds" scalling 1.5 than 2 from the current "ante"
