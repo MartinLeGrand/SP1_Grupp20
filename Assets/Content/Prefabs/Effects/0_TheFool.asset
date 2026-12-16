@@ -19,4 +19,4 @@ MonoBehaviour:
   EffectContext: -1
   EffectScope: 1
   Price: 25
-  PointBonus: 1
+  NewValue: 7
