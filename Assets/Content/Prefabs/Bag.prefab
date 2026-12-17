@@ -642,7 +642,9 @@ MonoBehaviour:
     Effects: []
   - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     Effects: []
-  - DieDefinition: {fileID: 11400000, guid: 5d21be8a10724464cbd5b81fcd494a5c, type: 2}
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
+    Effects: []
+  - DieDefinition: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
     Effects: []
   outline: {fileID: 3820048349324396523}
   maxSoundsPlayingPerFrame: 6

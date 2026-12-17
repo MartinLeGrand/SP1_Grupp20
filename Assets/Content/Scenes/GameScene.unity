@@ -451,13 +451,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 8369616300363473769, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
+    - target: {fileID: 8952110583641807456, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
+      propertyPath: m_Name
+      value: UpArrow
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952110583641807456, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2027531903069156427, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
@@ -2293,6 +2296,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d3fa1d9f80d0dd4e90a6ca702d5673f, type: 3}
+--- !u!114 &1021474951 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9217950257151028505, guid: a53beaba2d0b8b44d9e4137c43b3b310, type: 3}
+  m_PrefabInstance: {fileID: 85214296}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1056439029 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
@@ -2534,6 +2548,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7040330872259819149, guid: 2202f530328fd544bb47da04fc8d395c, type: 3}
+      propertyPath: upArrow
+      value: 
+      objectReference: {fileID: 1021474951}
     - target: {fileID: 7040330872259819149, guid: 2202f530328fd544bb47da04fc8d395c, type: 3}
       propertyPath: nameText
       value: 
