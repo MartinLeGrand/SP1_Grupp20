@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheHermitEffect
   ArcanaNumber: 9
   Name: The Hermit
-  MagnifyingGlassTooltip: +1 per die you ate this round.
+  MagnifyingGlassTooltip: '+1 for each die you ate this round.
+
+
+    <i>He is ready
+    to depart.
+
+
+    Thorns crowd the path.
+
+
+    Yet he strides forward.
+
+
+    Sharing
+    that which he learned in solitude. '
   CardSprite: {fileID: 2800000, guid: ceb6b1a1d0561de4fb52853d4b0e68cd, type: 3}
   EffectContext: 1
   EffectScope: 0

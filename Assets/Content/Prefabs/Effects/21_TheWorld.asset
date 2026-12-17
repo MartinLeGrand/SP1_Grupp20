@@ -14,7 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheWorldEffect
   ArcanaNumber: 21
   Name: The World
-  MagnifyingGlassTooltip: +5 to roll result.
+  MagnifyingGlassTooltip: '+5 to roll result.
+
+
+    <i>She dances against a bed of
+    flowers.
+
+
+    Her form evolved.
+
+
+    Whole.
+
+
+    Unconcerned, yet aware.
+
+
+    Fluid,
+    unending.'
   CardSprite: {fileID: 2800000, guid: d14f7901361b46545a79c4ba7bed40c5, type: 3}
   EffectContext: -1
   EffectScope: 0
