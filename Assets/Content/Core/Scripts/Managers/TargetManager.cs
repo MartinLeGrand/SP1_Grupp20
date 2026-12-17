@@ -40,6 +40,11 @@ public class TargetManager : MonoBehaviour
 
     [SerializeField]
     private int[] blind;
+    [SerializeField][Range(1,3)]
+    private float midBlindScale;
+   [SerializeField][Range(1,3)]
+    private float bossBlindScale;
+    
     private List<int> _target = new List<int>();
     private int _diceTotal = 0;
     private TargetType _targetType;
@@ -94,14 +99,14 @@ public class TargetManager : MonoBehaviour
                 target = (int)(blind[3] * Math.Pow(1.6f + Math.Pow(0.75 * (difficulty - 3), 1+0.2*(difficulty - 3)), difficulty - 3)); // the endless scalling balatro uses
             }
             
-            if (i == 2)
+            if (i == 2) // boss blind
             {
                 isBoss = true;
-                target += target;
+                target = (int)(target * bossBlindScale);
             }
-            else if (i == 1)
+            else if (i == 1) // middle blind
             {
-                target = (int)(target * 1.5f);
+                target = (int)(target * midBlindScale);
             }
             blinds.Add(new Round(target, isBoss));
             
