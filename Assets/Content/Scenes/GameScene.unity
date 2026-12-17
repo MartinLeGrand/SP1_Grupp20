@@ -6505,27 +6505,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: midBlindScale
-      value: 1
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: bossBlindScale
-      value: 1
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: 'blind.Array.data[0]'
-      value: 16
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: 'blind.Array.data[1]'
-      value: 18
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: 'blind.Array.data[2]'
-      value: 20
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: 'blind.Array.data[3]'
-      value: 24
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8505882226835676509, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: m_Name
