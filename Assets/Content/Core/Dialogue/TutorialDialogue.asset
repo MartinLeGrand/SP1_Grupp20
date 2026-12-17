@@ -13,10 +13,90 @@ MonoBehaviour:
   m_Name: TutorialDialogue
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   dialogueName: 
-  dialogueLines: []
-  autoProgressLines: 
-  endDialogueLines: 
-  autoProgressDelay: 1.5
-  typingSpeed: 0.05
+  dialogueLines:
+  - INTRO
+  - Ah...exciting.
+  - Your first time huh?
+  - Pick up one of those dice and move it around (use Left-Click to pick up).
+  - 
+  - PICK UP MULTIPLE TUTORIAL
+  - Tedious work, picking them up one by one.
+  - Try picking up multiple whilst already holding one (use Right-Click whilst already
+    holding a die).
+  - Much better.
+  - 
+  - PUT AWAY TO START
+  - Now, try putting those dice into the bag so that we may begin.
+  - 
+  - GAME EXPLANATION
+  - The rules...
+  - I will give you a target score of lets say...10.
+  - Your job is to reach the score with a total of 5 dice.
+  - No less than 5 dice can be submitted unless you own fewer than 5.
+  - Go ahead.
+  - Try reaching the target with 5 dice.
+  - 
+  - 'FAIL:'
+  - You did not hit the target...
+  - How disappointing.
+  - Try re-rolling a die or swapping it with a different one from the bag.
+  - Fair warning though...these actions involve a certain risk.
+  - 
+  - AFTER CHEATING FIRST TIME
+  - Now you know how this works.
+  - You may want to re-roll or put back more than one die at once.
+  - It does not matter how many dice you re-roll or put back at once, one action
+    still counts as one.
+  - 
+  - 'SUCCESS:'
+  - Oh...interesting.
+  - You did it with one try.
+  - However, it will not always be that easy.
+  - If you fail the first throw, you may want to re-roll a die.
+  - Or, swap one with a different die from the bag.
+  - Fair warning though...these actions involve a certain risk.
+  - However, one action is one action.
+  - No matter how many dice are re-rolled or swapped at once.
+  - Therefore it might be beneficial to re-roll/put back multiple dice at the same
+    time.
+  - 
+  - SHOP INTRO
+  - Welcome.
+  - This is my shop.
+  - Take out all of your dice and roll them to see how much money you have to spend.
+  - Options...
+  - If you want to know more about a certain object, hover over it with that magnifying
+    glass.
+  - Oh...and you can buy a maximum of 3 dice per round.
+  - Once you are done shopping, press submit and you will move on to the next round.
+  - 
+  - PLATE TUTORIAL
+  - The plate?
+  - Oh...
+  - If you do not want to deal with the risk of re-rolling/swapping dice, you can
+    always put the dice you want to get rid of on the plate.
+  - They will be gone forever then.
+  - Eaten.
+  - This is different from the "risky actions" since you lose out on the die you
+    eat forever.
+  - As such, I will not pile on by increasing the stakes.
+  - 'No, consider this process your own. '
+  - I will not interfere.
+  - 
+  - SHOP SECOND TIME
+  - Welcome back.
+  - As you can see, there have been a few additions made compared to last time.
+  - These are tarot cards.
+  - They will give your dice certain effects which might help increase your score.
+  - Hover over them with the magnifying glass to see their effects.
+  - Once purchased, drag the card onto a die to apply it.
+  - 
+  - NO TUTORIAL
+  - Let us go ahead and begin, shall we?
+  - You know how this is done by now...
+  autoProgressLines: 0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
+  endDialogueLines: 0000000100000000010000010000000000000001000000000001000000000100000000000000000000010000000000000000010000000000000000000001000000000000000100000001
+  autoProgressDelay: 1.35
+  typingSpeed: 0.03
   choices: []
   getToDialogueType: 0
