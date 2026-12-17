@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -16,8 +17,6 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         Error,
         Locked
     }
-    
-    [SerializeField] private float holdTimeToInteract = 0.5f;
     
     [SerializeField] private List<DieInstance> dice;
     
@@ -41,6 +40,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     // Other components on the dice
     private GameObject _diceSpawnPoint;
     private AudioSource _audioSource;
+    private TextMeshPro _pickupText;
     private ToggleVisibility _toggleVisibility;
     
     private int _tutorialDiceReceived = 0;
@@ -63,6 +63,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         
         _audioSource = GetComponent<AudioSource>();
         _toggleVisibility = GetComponent<ToggleVisibility>();
+        _pickupText = GetComponentInChildren<TextMeshPro>();
         
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -72,6 +73,11 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
+    }
+
+    private void Start()
+    {
+        _pickupText.SetText(DiceInBag.ToString());
     }
 
     private void LateUpdate()
@@ -173,6 +179,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         {
             dice.Add(instance);
             _diceStowedThisFrame++;
+            _pickupText.SetText(DiceInBag.ToString());
         }
     }
 
@@ -200,7 +207,6 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         dice.RemoveAt(diceToDraw);
         
         GameObject die = Instantiate(instance.DieDefinition.prefab, _diceSpawnPoint.transform.position, _diceSpawnPoint.transform.rotation);
-
         if (die.TryGetComponent<DiceBehaviour>(out var diceBehaviour))
         {
             diceBehaviour.Instance = instance;
@@ -210,6 +216,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _pickupScript.Pickup(die);
         
         // ShuffleBag();
+        _pickupText.SetText(DiceInBag.ToString());
 
         return BagDrawReturn.Drawn;
     }

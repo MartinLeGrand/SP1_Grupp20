@@ -26,6 +26,8 @@ public class TutorialManager : MonoBehaviour
         _gameStateManager = FindAnyObjectByType<GameStateManager>();
     }
 
+    #region ShowHide
+
     public void ShowBag(bool show)
     {
         _bagVisibility.SetVisibility(show);
@@ -45,6 +47,7 @@ public class TutorialManager : MonoBehaviour
     {
         _plateVisibility.SetVisibility(show);
     }
+    #endregion
 
     public void WelcomePlayer(bool tutorial)
     {

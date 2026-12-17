@@ -140,6 +140,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     private Rigidbody _rb;
     private BoxCollider _boxCollider;
     private AudioSource _audioSource;
+    private MeshRenderer _meshRenderer;
+    private ParticleSystem _particleSystem;
     
     // Private variables
     private int _topFaceValue = -1;
@@ -174,6 +176,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         _audioSource = GetComponent<AudioSource>();
         _outline = GetComponent<Outline>();
         _boxCollider = GetComponent<BoxCollider>();
+        _meshRenderer = GetComponent<MeshRenderer>();
+        _particleSystem = GetComponent<ParticleSystem>();
 
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -202,6 +206,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         
         // Add itself to the dice manager list of dice
         _diceManager.AddDice(this);
+        _particleSystem.Stop();
+        
+        if (Instance.Effects.Count > 0 && Instance.Effects[0] != null)
+        {
+            SetAffectedAppearance();
+        }
     }
 
     private void FixedUpdate()
@@ -360,6 +370,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
 
         // Create a per-die runtime copy of the effect and store it on the die's persistent data
         Instance.Effects.Add(new EffectInstance(card.Effect));
+        SetAffectedAppearance();
         
         // card is going to set itself to invisible, so it can next in the next shopping
         // spree change its card and become visible again
@@ -567,6 +578,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         float volume = Mathf.Lerp(minVolume, maxVolume, _latestCollisionSpeed);
         
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
+    }
+
+    private void SetAffectedAppearance()
+    {
+        _meshRenderer.material = definition.affectedMaterial;
+        _particleSystem.Play();
     }
     
     private void AddSpin()

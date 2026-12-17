@@ -15,3 +15,4 @@ MonoBehaviour:
   displayName: HighLow
   prefab: {fileID: 5941493795683437952, guid: d747e4a90f87a8948b0e333b06ae5a26, type: 3}
   price: 25
+  affectedMaterial: {fileID: 2100000, guid: d7961aeb931f05445ad7e4cc69c4a2a6, type: 2}
