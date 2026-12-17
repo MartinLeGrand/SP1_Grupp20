@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheEmpress
   ArcanaNumber: 3
   Name: The Empress
-  MagnifyingGlassTooltip: +2 for each unique dice type on the table.
+  MagnifyingGlassTooltip: '+2 for each unique dice type on the table.
+
+
+    <i>Empathy,
+    nature.
+
+
+    Be kind.
+
+
+    She will teach you.
+
+
+    Harmony.
+
+
+'
   CardSprite: {fileID: 2800000, guid: 26ca41d1dc4d706478574dbd2f52b43d, type: 3}
   EffectContext: -1
   EffectScope: 0

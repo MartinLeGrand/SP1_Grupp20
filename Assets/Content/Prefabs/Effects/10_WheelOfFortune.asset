@@ -14,7 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WheelOfFortuneEffect
   ArcanaNumber: 10
   Name: Wheel of Fortune
-  MagnifyingGlassTooltip: 75% chance for an eaten die to return to the bag.
+  MagnifyingGlassTooltip: '75% chance for an eaten die to return to the bag.
+
+
+    <i>Cycles,
+    unending.
+
+
+    They trade places.
+
+
+    Repeatedly.
+
+
+    Luck, chance.
+
+
+    Upwards
+    points downwards.
+
+
+    Perspective.
+
+'
   CardSprite: {fileID: 2800000, guid: 43d4c2f138d60eb47891ca2e6e823e05, type: 3}
   EffectContext: 1
   EffectScope: 0

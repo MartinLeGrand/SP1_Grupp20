@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheHangedManEffect
   ArcanaNumber: 12
   Name: The Hanged Man
-  MagnifyingGlassTooltip: +6, but the revolver always has at least 2 bullets.
+  MagnifyingGlassTooltip: '+6, but the revolver always has at least 2 bullets.
+
+
+    <i>He
+    is bound.
+
+
+    Not unwillingly.
+
+
+    Waiting, contemplating.
+
+
+    Sacrifice
+    demands recompense.'
   CardSprite: {fileID: 2800000, guid: 86826f867ee6f10438cef1dc233fd898, type: 3}
   EffectContext: -1
   EffectScope: 0

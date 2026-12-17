@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheEmperorEffect
   ArcanaNumber: 4
   Name: The Emperor
-  MagnifyingGlassTooltip: +2 for each die in the longest connecting string of values.
+  MagnifyingGlassTooltip: '+2 for each die in the longest connecting string of numbers.
+
+
+    <i>He
+    sits atop his throne.
+
+
+    Amassed great wisdom.
+
+
+    Structure, order.
+
+
+    That
+    is his rule.'
   CardSprite: {fileID: 2800000, guid: 093cfdad58a09f648a8fed6be1fb50cc, type: 3}
   EffectContext: -1
   EffectScope: 0

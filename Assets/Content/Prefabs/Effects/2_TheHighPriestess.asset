@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheHighPriestess
   ArcanaNumber: 2
   Name: The Priestess
-  MagnifyingGlassTooltip: All 0's count as 1's.
+  MagnifyingGlassTooltip: 'Changes 0 into 1 on all dice.
+
+
+    <i>She sits amidst
+    darkness and light.
+
+
+    Guiding the path through.
+
+
+    She interprets.
+
+
+    Knowledge
+    from both sides.
+
+'
   CardSprite: {fileID: 2800000, guid: c230ce8af6b3b544487ac7202208f6b7, type: 3}
   EffectContext: -1
   EffectScope: 0

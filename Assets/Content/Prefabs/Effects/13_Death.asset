@@ -14,8 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeathEffect
   ArcanaNumber: 13
   Name: Death
-  MagnifyingGlassTooltip: When you would have gotten shot, this die will instead
-    be removed and the game will continue.
+  MagnifyingGlassTooltip: 'When you would die, remove the die which this effect is
+    applied to instead.
+
+
+    <i>He wears armour.
+
+
+    Invincible.
+
+
+    Purified,'
   CardSprite: {fileID: 2800000, guid: 66db324a751405c41856a06f385ec176, type: 3}
   EffectContext: 1
   EffectScope: 0

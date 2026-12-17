@@ -14,7 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheMoonEffect
   ArcanaNumber: 18
   Name: The Moon
-  MagnifyingGlassTooltip: +1 Max Dice per 2 bullets in the revolver.
+  MagnifyingGlassTooltip: '+1 Max Dice per 2 bullets in the revolver.
+
+
+    <i>Distinguish
+    reality.
+
+
+    Suffocated by illusions.
+
+
+    Split in half.
+
+
+    One will crawl
+    forth.
+
+
+    Secret.'
   CardSprite: {fileID: 2800000, guid: 73cf014b9c819814f9521d464331a108, type: 3}
   EffectContext: 1
   EffectScope: 0

@@ -14,7 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JusticeEffect
   ArcanaNumber: 11
   Name: Justice
-  MagnifyingGlassTooltip: +2 per shot survived this round.
+  MagnifyingGlassTooltip: '+2 for each shot survived this round.
+
+
+    <i>She holds
+    fate in her hand.
+
+
+    Truth unyielding.
+
+
+    A two-sided body.
+
+
+    Signalling
+    action and consequence.
+
+'
   CardSprite: {fileID: 2800000, guid: 2c72c939e4389e544837259397913830, type: 3}
   EffectContext: 1
   EffectScope: 0

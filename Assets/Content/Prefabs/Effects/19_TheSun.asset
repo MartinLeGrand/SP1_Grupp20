@@ -14,7 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheSunEffect
   ArcanaNumber: 19
   Name: The Sun
-  MagnifyingGlassTooltip: +1 Max Dice.
+  MagnifyingGlassTooltip: '+1 Max Dice.
+
+
+    <i>Truth.
+
+
+    Pure and innocent.
+
+
+    That
+    is all.
+
+
+    It fills, replaces, overtakes.
+
+'
   CardSprite: {fileID: 2800000, guid: c0b5811c6c1a3ed4785942aa9c965771, type: 3}
   EffectContext: 1
   EffectScope: 0
