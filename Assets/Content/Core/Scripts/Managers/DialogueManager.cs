@@ -12,6 +12,7 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text dialogueText, nameText;
     public Transform choiceContainer;
     public GameObject choiceButtonPrefab;
+    [SerializeField] private TextMeshProUGUI upArrow;
 
     private DealerDialogue _DialogueData;
     private GameObject[] founds;
@@ -228,6 +229,8 @@ public class DialogueManager : MonoBehaviour
     public void SetDialogueText(string text)
     {
         dialogueText.text = text;
+        
+        upArrow.gameObject.SetActive(text != "");
     }
 
     public void ClearChoices()
