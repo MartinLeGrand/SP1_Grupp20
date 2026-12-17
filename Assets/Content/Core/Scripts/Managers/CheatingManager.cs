@@ -14,7 +14,8 @@ public class CheatingManager : MonoBehaviour
     {
         None = 0,
         Reroll = 1,
-        ReturnedToBag = 2
+        ReturnedToBag = 2,
+        SubmittedWrongValue = 3
     }
     
     // Everything the dealer will need later to react: what happened and how many dice were involved.
@@ -156,29 +157,6 @@ public class CheatingManager : MonoBehaviour
         // Apparently this is where we could hook OnCheatDetected, but maybe replace this with UnityEvents.
         OnCheatDetected?.Invoke(cheat);
         
-        switch (_revolverSystem.TotalBullets)
-        {
-            case 0:
-               DialogueManager.Instance.SetDialogueType(8);
-               break;
-            case 1:
-                DialogueManager.Instance.SetDialogueType(9);
-                break;
-            case 2:
-                DialogueManager.Instance.SetDialogueType(10);
-                break;
-            case 3:
-                DialogueManager.Instance.SetDialogueType(11);
-                break;
-            case 4:
-                DialogueManager.Instance.SetDialogueType(12);
-                break;
-            case 6:
-                DialogueManager.Instance.SetDialogueType(13);
-                break;
-            
-        }
-        
         // Code starts another Coroutine, the code after this only starts when this coroutine is finished.
         // The coroutine we are waiting for is what should play the animation of cheating in the dealer.
         yield return PlayDealerCheatReaction(cheat);
@@ -207,6 +185,28 @@ public class CheatingManager : MonoBehaviour
     // return when the animation is over, which is when we finish this coroutine.
     private IEnumerator PlayDealerCheatReaction(CheatEvent cheat)
     {
+        switch (_revolverSystem.TotalBullets)
+        {
+            case 0:
+                DialogueManager.Instance.SetDialogueType(8);
+                break;
+            case 1:
+                DialogueManager.Instance.SetDialogueType(9);
+                break;
+            case 2:
+                DialogueManager.Instance.SetDialogueType(10);
+                break;
+            case 3:
+                DialogueManager.Instance.SetDialogueType(11);
+                break;
+            case 4:
+                DialogueManager.Instance.SetDialogueType(12);
+                break;
+            case 6:
+                DialogueManager.Instance.SetDialogueType(13);
+                break;
+        }
+        
         yield return _cheatAnimReturn.ReactToCheat();
     }
 }

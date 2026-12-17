@@ -5676,12 +5676,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
-      propertyPath: midBlindScale
-      value: 1.5
+      propertyPath: 'blind.Array.data[0]'
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
-      propertyPath: bossBlindScale
-      value: 2
+      propertyPath: 'blind.Array.data[1]'
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
+      propertyPath: 'blind.Array.data[2]'
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5512526777199555229, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
+      propertyPath: 'blind.Array.data[3]'
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 8505882226835676509, guid: fc3b4682cd2672b43a4e438faac8a32d, type: 3}
       propertyPath: m_Name
