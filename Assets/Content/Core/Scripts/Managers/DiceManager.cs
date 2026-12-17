@@ -405,11 +405,13 @@ public class DiceManager : MonoBehaviour
     }
 
     #region Tutorial
+    private Coroutine _multipleDiceCountdownRoutine;
+
     private void TutorialChecks()
     {
         if (_tutorialManager.DoTutorial && !_tutorialManager.PickupTutorialDone)
             _tutorialManager.PickupTutorial();
-        
+
         if (_tutorialManager.DoTutorial && _tutorialManager.PickupTutorialDone && _heldDice.Count > 0 && !_startedMultipleDiceTutorialCountdown)
             StartMultipleDiceCountdown();
 
@@ -423,19 +425,28 @@ public class DiceManager : MonoBehaviour
     private void StartMultipleDiceCountdown()
     {
         Debug.Log("StartMultipleDiceCountdown");
-        _startedMultipleDiceTutorialCountdown =  true;
-        StartCoroutine(MultipleDiceCountdown());
+        _startedMultipleDiceTutorialCountdown = true;
+
+        if (_multipleDiceCountdownRoutine != null)
+            StopCoroutine(_multipleDiceCountdownRoutine);
+
+        _multipleDiceCountdownRoutine = StartCoroutine(MultipleDiceCountdown());
     }
 
     private void CancelMultipleDiceCountdown()
     {
         Debug.Log("CancelMultipleDiceCountdown");
-        StopCoroutine(MultipleDiceCountdown());
+        if (_multipleDiceCountdownRoutine != null)
+        {
+            StopCoroutine(_multipleDiceCountdownRoutine);
+            _multipleDiceCountdownRoutine = null;
+        }
     }
 
     private IEnumerator MultipleDiceCountdown()
     {
         yield return new WaitForSeconds(10f);
+        _multipleDiceCountdownRoutine = null;
         _tutorialManager.PickupMultipleTutorial();
     }
     #endregion
