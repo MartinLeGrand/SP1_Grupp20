@@ -9,6 +9,7 @@ public class ShopManager : MonoBehaviour
     private PickupScript _pickupScript;
     private PaperUI _paperUI;
     private RevolverSystem _revolverSystem;
+    private TutorialManager _tutorialManager;
     
     private AudioSource _audioSource;
     
@@ -46,6 +47,7 @@ public class ShopManager : MonoBehaviour
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _paperUI = FindFirstObjectByType<PaperUI>();
         _revolverSystem =  FindFirstObjectByType<RevolverSystem>();
+        _tutorialManager = FindFirstObjectByType<TutorialManager>();
         
         _audioSource = GetComponent<AudioSource>();
     }
@@ -128,8 +130,21 @@ public class ShopManager : MonoBehaviour
         
         _pickupScript.DropAll();
         _diceManager.ReturnAllDiceToBag();
-        
-        tarotShop.Restock();
+
+        if (_tutorialManager.DoTutorial && !_tutorialManager.ShopTutorialDone)
+        {
+            tarotShop.ShowShop(false);
+            _tutorialManager.ShopTutorial();
+        }
+        else
+        {
+            if (_tutorialManager.DoTutorial && !_tutorialManager.TarotTutorialDone)
+            {
+                _tutorialManager.TarotTutorial();
+            }
+            tarotShop.ShowShop(true);
+            tarotShop.Restock();
+        }
     }
     
     public void LeaveShop()

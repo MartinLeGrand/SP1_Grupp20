@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -79,6 +80,8 @@ public class DiceManager : MonoBehaviour
     private bool _rerolling;   // set by ContainsCockedDice, cleared by Finished
     private bool _allLocked;   // dealer check, etc.
     private int _returnsInFlight;
+    
+    private bool _startedMultipleDiceTutorialCountdown = false;
 
     private RollState _rollState = RollState.Finished;
     private List<DieState> _rolledDice = new List<DieState>();
@@ -392,12 +395,48 @@ public class DiceManager : MonoBehaviour
             next = _cockedDice.Count > 0 ? RollState.ContainsCockedDice : RollState.Finished;
 
         // show bag if tutorial and multiple dice held
-        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial && _heldDice.Count > 1)
-            _tutorialManager.MultipleDiceHeld();
+        if (_gameStateManager.Phase == GameStateManager.GamePhase.Tutorial)
+            TutorialChecks();
         
         SetRollState(next);
         ApplyLocks();
     }
+
+    #region Tutorial
+    private void TutorialChecks()
+    {
+        if (_tutorialManager.DoTutorial && !_tutorialManager.PickupTutorialDone)
+            _tutorialManager.PickupTutorial();
+        
+        if (_tutorialManager.DoTutorial && _tutorialManager.PickupTutorialDone && _heldDice.Count > 0 && !_startedMultipleDiceTutorialCountdown)
+            StartMultipleDiceCountdown();
+
+        if (_tutorialManager.DoTutorial && _heldDice.Count > 1 && !_tutorialManager.BagTutorialDone)
+        {
+            CancelMultipleDiceCountdown();
+            _tutorialManager.BagTutorial();
+        }
+    }
+
+    private void StartMultipleDiceCountdown()
+    {
+        Debug.Log("StartMultipleDiceCountdown");
+        _startedMultipleDiceTutorialCountdown =  true;
+        StartCoroutine(MultipleDiceCountdown());
+    }
+
+    private void CancelMultipleDiceCountdown()
+    {
+        Debug.Log("CancelMultipleDiceCountdown");
+        StopCoroutine(MultipleDiceCountdown());
+    }
+
+    private IEnumerator MultipleDiceCountdown()
+    {
+        yield return new WaitForSeconds(10f);
+        _tutorialManager.PickupMultipleTutorial();
+    }
+    #endregion
     
     private void SetRollState(RollState state)
     {

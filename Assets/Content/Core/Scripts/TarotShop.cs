@@ -19,6 +19,14 @@ public class TarotShop : MonoBehaviour
         _diceBag = FindFirstObjectByType<DiceBag>();
         _diceManager = FindFirstObjectByType<DiceManager>();
     }
+
+    public void ShowShop(bool show)
+    {
+        foreach (TarotCardObject tarotCardObject in slots)
+        {
+            tarotCardObject.TarotDock.gameObject.SetActive(show);
+        }
+    }
  
     public void Restock()
     {

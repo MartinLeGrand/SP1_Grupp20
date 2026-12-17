@@ -24,6 +24,7 @@ public class GameStateManager : MonoBehaviour
     private ShopManager _shopManager;
     private MusicManager _musicManager;
     private TutorialManager _tutorialManager;
+    private DiceManager _diceManager;
     
     
     private PaperUI _paperUI;
@@ -43,13 +44,14 @@ public class GameStateManager : MonoBehaviour
         _shopManager = FindFirstObjectByType<ShopManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
+        _diceManager = FindFirstObjectByType<DiceManager>();
         
         _paperUI = FindFirstObjectByType<PaperUI>();
     }
 
     private void Start()
     {
-        SetPhase(GamePhase.Tutorial);
+        SetPhase(GamePhase.Menu);
     }
 
     public void SetPhase(GamePhase gamePhase)
@@ -90,9 +92,30 @@ public class GameStateManager : MonoBehaviour
                 _roundManager.SetPhase(RoundManager.RoundPhase.Start);
                 _musicManager.SetState(MusicManager.MusicState.Game);
                 _paperUI.SetPaperState(PaperUI.PaperState.Game);
+                _diceManager.ReturnAllDiceToBag();
+                if (_tutorialManager.DoTutorial && _tutorialManager.TutorialPhase < 1)
+                {
+                    _tutorialManager.TutorialPhase++;
+                    _tutorialManager.ShowBag(true);
+                    _tutorialManager.ShowPaper(true);
+                    _tutorialManager.ShowSubmit(true);
+                    _tutorialManager.GameTutorial();
+                    break;
+                }
+
+                if (_tutorialManager.DoTutorial && _tutorialManager.TutorialPhase >= 1 &&
+                    !_tutorialManager.PlateTutorialDone)
+                {
+                    _tutorialManager.TutorialPhase++;
+                    _tutorialManager.ShowBag(true);
+                    _tutorialManager.ShowPaper(true);
+                    _tutorialManager.ShowSubmit(true);
+                    _tutorialManager.PlateTutorial();
+                }
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
                 _tutorialManager.ShowSubmit(true);
+                _tutorialManager.ShowPlate(true);
                 break;
             case GamePhase.Tutorial:
                 _musicManager.SetState(MusicManager.MusicState.Menu);
@@ -100,6 +123,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
                 _tutorialManager.ShowSubmit(false);
+                _tutorialManager.ShowPlate(false);
                 break;
             case GamePhase.Shop:
                 _musicManager.SetState(MusicManager.MusicState.Shop);
@@ -107,6 +131,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
                 _tutorialManager.ShowSubmit(true);
+                _tutorialManager.ShowPlate(false);
                 AnimationManager.Instance.SetTriggerAnimationState("Shop");
                 _shopManager.EnterShop();
                 //DialogueManager.Instance.SwitchDialogueData("--- Shop ---");
@@ -119,6 +144,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(true);
                 _tutorialManager.ShowPaper(true);
                 _tutorialManager.ShowSubmit(false);
+                _tutorialManager.ShowPlate(false);
                 CameraManager.Instance.SetLookDirection(CameraManager.ELookDirection.Up, true);
                 CameraManager.Instance.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.Dealer);
                 DialogueManager.Instance.SwitchDialogueData("--- Dealer ---");
@@ -130,6 +156,7 @@ public class GameStateManager : MonoBehaviour
                 _tutorialManager.ShowBag(false);
                 _tutorialManager.ShowPaper(false);
                 _tutorialManager.ShowSubmit(false);
+                _tutorialManager.ShowPlate(false);
                 break;
             case GamePhase.Win:
                 _musicManager.SetState(MusicManager.MusicState.None);

@@ -57,6 +57,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     public bool Unapplied => _bought && !_applied;
     
     public EffectDefinition Effect => _effect;
+    public GameObject TarotDock => tarotDock;
     
     private void Awake()
     {

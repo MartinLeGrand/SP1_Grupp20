@@ -26,10 +26,7 @@ public class TargetManager : MonoBehaviour
     
     private enum TargetType
     {
-        High,
-        Low,
-        Between,
-        On
+        High
     }
     private GameStateManager _gameStateManager;
     private DiceManager _diceManager;
@@ -164,12 +161,11 @@ public class TargetManager : MonoBehaviour
         }
     }
     */
-
-    private void GetOnValue(int round) // writes out the value needed
+    public bool MeetsRequirements(int rollValue)
     {
-        _paperUI.SetTarget("Exactly: " + _target[0]);
-        _targetType = TargetType.On;
+        return rollValue >= blinds[_blindVersion].Target;
     }
+
 
     private void GetAboveValue(int blindVersion) // writes out the value needed
     {
@@ -177,31 +173,12 @@ public class TargetManager : MonoBehaviour
         _targetType = TargetType.High;
     }
 
-    private void GetBetweenTargets(int round) // writes out the value needed
-    {   
-        int firstTarget = Random.Range(10, 21);
-        _target.Add(firstTarget);
-        _target.Add(Random.Range(firstTarget + 2, firstTarget + 7));
-        _paperUI.SetTarget("Between: " + _target[0] + " and " + _target[1]);
-        _targetType = TargetType.Between;
-    }
-    
-    private void GetBellowValue(int round) // writes out the value needed
-    {
-        _target.Add(Random.Range(10,21));
-        _paperUI.SetTarget("Less than: " + _target[0]);
-        _targetType = TargetType.Low;
-    }
-
     // Compares the total added by the dice, if they are the target sets round phase to
     public void CompareDiceTotalToTarget()
     {
         switch (_targetType)
         {
-            case TargetType.On when _diceTotal == _target[0]: // on target
-            case TargetType.Between when _diceTotal > _target[0] &&  _diceTotal < _target[1]: // between targets
-            case TargetType.High when _diceTotal > blinds[_blindVersion].Target: // above target
-            case TargetType.Low when _diceTotal < _target[0]: // below target
+            case TargetType.High when _diceTotal >= blinds[_blindVersion].Target: // above target
                 _roundManager.SetPhase(RoundManager.RoundPhase.Correct);
                 break;
             default: // if none happes it goes here

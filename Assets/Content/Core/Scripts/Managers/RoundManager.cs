@@ -21,6 +21,7 @@ public class RoundManager : MonoBehaviour
     private int _round;
     private int _difficulty;
     private TargetManager _targetManager;
+    private TutorialManager _tutorialManager;
     private RevolverSystem  _revolverSystem;
     private DiceManager _diceManager;
     private GameStateManager _gameStateManager;
@@ -42,6 +43,7 @@ public class RoundManager : MonoBehaviour
         _gameStateManager = FindFirstObjectByType<GameStateManager>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
         _musicManager = FindFirstObjectByType<MusicManager>();
+        _tutorialManager = FindFirstObjectByType<TutorialManager>();
     }
     
     // allows other scripts to set the state of the round
@@ -90,6 +92,10 @@ public class RoundManager : MonoBehaviour
                 break;
             case RoundPhase.Game: // enables interaction with dice and bag
                 _diceManager.SetAllLocked(false);
+                if (_round == 1 && _revolverSystem.TotalBullets > 0 && _tutorialManager.DoTutorial && !_targetManager.MeetsRequirements(_diceManager.CurrentRollResult.value))
+                {
+                    _tutorialManager.PlateTutorial();
+                }
                 // show submit button?
                 break;
             case RoundPhase.Submit: // disables interaction with dice and bag, compares dice total

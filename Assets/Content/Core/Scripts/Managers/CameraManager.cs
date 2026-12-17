@@ -19,7 +19,8 @@ public class CameraManager : MonoBehaviour
     {
         None = 0,
         DiceManager = 1,
-        Dealer = 2
+        Dealer = 2,
+        Menu = 3
     }
 
     [SerializeField] private CinemachineBrain cinemachineBrain;
