@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheChariotEffect
   ArcanaNumber: 7
   Name: The Chariot
-  MagnifyingGlassTooltip: '+5 to money in the shop.
+  MagnifyingGlassTooltip: '+10 to money in the shop.
 
 
     <i>He arrives with pure
@@ -32,4 +32,4 @@ MonoBehaviour:
   EffectContext: 2
   EffectScope: 0
   Price: 20
-  PointBonus: 5
+  PointBonus: 10

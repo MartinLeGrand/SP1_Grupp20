@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JusticeEffect
   ArcanaNumber: 11
   Name: Justice
-  MagnifyingGlassTooltip: "+1 for each shot survived this game. \n(Only counts when
+  MagnifyingGlassTooltip: "+2 for each shot survived this game. \n(Only counts when
     there was risk of death.)\n\n<i>She holds fate in her hand.\n\nTruth unyielding.\n\nA
     two-sided body.\n\nSignalling action and consequence.\n"
   CardSprite: {fileID: 2800000, guid: 2c72c939e4389e544837259397913830, type: 3}
   EffectContext: 1
   EffectScope: 0
   Price: 15
-  PointBonus: 1
+  PointBonus: 2

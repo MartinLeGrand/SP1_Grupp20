@@ -63,7 +63,7 @@ PrefabInstance:
     - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: tooltipText
       value: "This is a high numbered die.\n\nIt has only the numbers 4, 5, and 6.\n\nSlightly
-        less random.\n\n<i>Reach out\n\nYou can go higher \n\nConsistency is safe\n\n\n"
+        less random.\n\n<i>Reach out\n\nYou can go higher \n\nConsistency is safe\n"
       objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x

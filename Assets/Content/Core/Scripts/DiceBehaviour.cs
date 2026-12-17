@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
@@ -142,6 +143,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     private AudioSource _audioSource;
     private MeshRenderer _meshRenderer;
     private ParticleSystem _particleSystem;
+    private TooltipMagnifyingGlass _tooltip;
     
     // Private variables
     private int _topFaceValue = -1;
@@ -178,6 +180,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         _boxCollider = GetComponent<BoxCollider>();
         _meshRenderer = GetComponent<MeshRenderer>();
         _particleSystem = GetComponent<ParticleSystem>();
+        _tooltip =  GetComponent<TooltipMagnifyingGlass>();
 
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
@@ -211,6 +214,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         if (Instance.Effects.Count > 0 && Instance.Effects[0] != null)
         {
             SetAffectedAppearance();
+            AppendTarotListToTooltip();
         }
     }
 
@@ -322,6 +326,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         }
         return false;
     }
+    
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
 
     void IHoldTarget.OnPickup()
     {
@@ -374,7 +380,9 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
 
         // Create a per-die runtime copy of the effect and store it on the die's persistent data
         Instance.Effects.Add(new EffectInstance(card.Effect));
+        
         SetAffectedAppearance();
+        AppendTarotListToTooltip();
         
         // card is going to set itself to invisible, so it can next in the next shopping
         // spree change its card and become visible again
@@ -589,6 +597,14 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     {
         _meshRenderer.material = definition.affectedMaterial;
         _particleSystem.Play();
+    }
+    
+    private void AppendTarotListToTooltip()
+    {
+        foreach (EffectInstance instance in Instance.Effects)
+        {
+            _tooltip.tooltipText += "\n" + instance.Definition.Name;
+        }
     }
     
     private void AddSpin()

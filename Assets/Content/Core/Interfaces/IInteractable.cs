@@ -7,4 +7,6 @@ public interface IInteractable
     void OnSecondaryInteract(InputAction.CallbackContext context);
     void OnBecomeCurrentInteractable(bool isInteractable);
     bool CanInteract();
+
+    Vector3 ComparisonOffset();
 }

@@ -40,9 +40,9 @@ PrefabInstance:
       propertyPath: tooltipText
       value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
         its faces. \r\n\r\nHow many times have they rolled against this table? \r\n\r\n<i>Complete
-        chance. \r\n\r\nThat is the essence of this item. \r\n\r\nHe filled it with
-        chaos. \r\n\r\nMade for temptation. \r\n\r\nIt all has a purpose. \r\n\r\nCan
-        you see it? "
+        chance. \n\nThat is the essence of this item. \n\r\nHe filled it with chaos.
+        \n\r\nMade for temptation. \n\r\nIt all has a purpose. \n\r\nCan you see
+        it?\n "
       objectReference: {fileID: 0}
     - target: {fileID: 5298096824637984439, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: m_LocalPosition.x

@@ -152,6 +152,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         if (_outline != null)
             _outline.enabled = isInteractable;
     }
+    
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
 
     void IHoldTarget.OnPickup()
     {

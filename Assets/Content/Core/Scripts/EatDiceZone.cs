@@ -85,6 +85,8 @@ public class EatDiceZone : MonoBehaviour, IDropReceiver, IInteractable
 
         return IsDiceDropAvailable();
     }
+    
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
 
     bool IDropReceiver.WillingToReceiveDrop(GameObject droppedObject)
     {

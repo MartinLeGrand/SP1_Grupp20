@@ -14,20 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheMagicianEffect
   ArcanaNumber: 1
   Name: The Magician
-  MagnifyingGlassTooltip: '+1 for each standard die.
+  MagnifyingGlassTooltip: '+2 for each standard die on the table.
 
 
-    <i>Endless possibilities.
+    <i>Endless
+    possibilities.
 
 
-    He
-    points the way.
+    He points the way.
 
 
     Manifesting power.
 
 
-    As above, so below.
+    As above,
+    so below.
 
 '
   CardSprite: {fileID: 2800000, guid: 8f8ea020321560e42a5a2cf1b75cd0e0, type: 3}
@@ -35,4 +36,4 @@ MonoBehaviour:
   EffectScope: 0
   Price: 20
   StandardDie: {fileID: 11400000, guid: 65065ca65a1ff7a40b493a670a079b99, type: 2}
-  PointBonus: 1
+  PointBonus: 2

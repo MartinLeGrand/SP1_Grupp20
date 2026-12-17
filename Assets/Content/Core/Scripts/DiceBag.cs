@@ -139,6 +139,8 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         return true;
     }
 
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
+
     bool IDropReceiver.WillingToReceiveDrop(GameObject gameObject)
     {
         if (gameObject.TryGetComponent<DiceBehaviour>(out var die))

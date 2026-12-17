@@ -123,6 +123,8 @@ public class ShopDie : MonoBehaviour, IInteractable
         if (outline != null)
             outline.enabled = isInteractable;
     }
+    
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
 
     private void AttemptBuyDie()
     {

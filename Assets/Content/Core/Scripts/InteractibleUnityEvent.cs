@@ -49,4 +49,6 @@ public class InteractibleUnityEvent : MonoBehaviour, IInteractable
             return true;
         return false;
     }
+    
+    Vector3 IInteractable.ComparisonOffset() => new Vector3();
 }

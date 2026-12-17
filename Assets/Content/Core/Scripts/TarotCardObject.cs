@@ -140,6 +140,8 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
             AttemptBuy();
     }
     
+    Vector3 IInteractable.ComparisonOffset() => tarotCardRenderer.gameObject.transform.localPosition;
+    
     private void AttemptBuy()
     {
         if (_bought || _effect == null) return;
