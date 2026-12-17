@@ -7,6 +7,6 @@ public class JusticeEffect : EffectDefinition, IEffectFlatBonus
     public int PointBonus;
     int IEffectFlatBonus.GetBonus(List<ScoredDie> dice, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
-        return RevolverSystem.Instance.SurvivedShots * PointBonus;
+        return RevolverSystem.Instance.AllTimeSurvivedShots * PointBonus;
     }
 }

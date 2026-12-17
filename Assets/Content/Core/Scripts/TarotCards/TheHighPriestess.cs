@@ -7,7 +7,7 @@ public class TheHighPriestess : EffectDefinition, IEffectValueRemap
     public int NewValue;
     void IEffectValueRemap.RemapValue(ScoredDie target, ScoredDie carrier, EffectInstance effect, ScoringContext context)
     {
-        if (target.RawValue == 0)
+        if (target.RawValue == 0 || target.RawValue == 1)
         {
             target.Value = NewValue;
         }

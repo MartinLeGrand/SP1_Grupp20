@@ -21,6 +21,8 @@ public class ShopManager : MonoBehaviour
 
     [SerializeField] private int costToRemoveBullet = 10;
     
+    [SerializeField] private int amountOfDiceThrownInShop = 10;
+    
     [SerializeField] private TarotShop tarotShop;
     
     [SerializeField] private int cheapThreshold = 1;
@@ -35,6 +37,7 @@ public class ShopManager : MonoBehaviour
     
     private bool _startingMoneyDecided = false;
     public bool CanBuy => _startingMoneyDecided;
+    public int MaxDiceThrownInShop => amountOfDiceThrownInShop;
     
     private bool diceLimitReached => _diceBought >= dieBuyLimit;
     

@@ -56,9 +56,11 @@ public class DiceManager : MonoBehaviour
     [SerializeField] private int diceLimit = 5;
     [SerializeField] private int maxDieCollisionSoundsPlayingPerFrame = 6;
     public bool InteractionLocked => _rerolling || _allLocked || _returnsInFlight > 0;
-    public int DiceLimit => diceLimit;
     public int DiceInPlay => _allDice.Count;
-    public bool HasRoomForDie => _allDice.Count < diceLimit;
+    public int DiceLimit => _gameStateManager.Phase == GameStateManager.GamePhase.Shop
+        ? _shopManager.MaxDiceThrownInShop
+        : diceLimit;
+    public bool HasRoomForDie => _allDice.Count < DiceLimit; // capital D: uses the property above
     public RollState State => _rollState;
     public RollResult CurrentRollResult => _rollResult;
     public IReadOnlyList<DiceBehaviour> AllDice => _allDice;

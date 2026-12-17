@@ -40,4 +40,4 @@ MonoBehaviour:
   CardSprite: {fileID: 2800000, guid: 43d4c2f138d60eb47891ca2e6e823e05, type: 3}
   EffectContext: 1
   EffectScope: 0
-  Price: 25
+  Price: 20

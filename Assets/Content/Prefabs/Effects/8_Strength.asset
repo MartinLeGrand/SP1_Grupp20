@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StrengthEffect
   ArcanaNumber: 8
   Name: Strength
-  MagnifyingGlassTooltip: 'Your lowest value is counted an additional time.
+  MagnifyingGlassTooltip: 'Your lowest value is counted 4 times.
 
 
     <i>She''s
@@ -32,4 +32,4 @@ MonoBehaviour:
   EffectContext: -1
   EffectScope: 0
   Price: 25
-  WeightBonus: 2
+  WeightBonus: 4

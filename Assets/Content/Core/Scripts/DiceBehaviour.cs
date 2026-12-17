@@ -353,6 +353,10 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             if (!card.Bought)
                 return false;
             
+            // 1 effect limit until we get better way to see what effects are on a die
+            if (Instance.Effects.Count >= 1)
+                return false;
+            
             return true;
         }
         // dropped item was not a card, so we dont want it
@@ -577,7 +581,8 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         
         float volume = Mathf.Lerp(minVolume, maxVolume, _latestCollisionSpeed);
         
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
+        if (_audioSource != null)
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
     }
 
     private void SetAffectedAppearance()

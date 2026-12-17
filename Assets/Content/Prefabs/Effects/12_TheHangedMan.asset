@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheHangedManEffect
   ArcanaNumber: 12
   Name: The Hanged Man
-  MagnifyingGlassTooltip: '+6, but the revolver always has at least 2 bullets.
+  MagnifyingGlassTooltip: '+10, but the revolver always has at least 2 bullets.
 
 
     <i>He

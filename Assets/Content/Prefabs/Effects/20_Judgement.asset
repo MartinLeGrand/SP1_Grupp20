@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JudgementEffect
   ArcanaNumber: 20
   Name: Judgement
-  MagnifyingGlassTooltip: '+10 to result, but -1 per die in your deck (minimum +0).
+  MagnifyingGlassTooltip: '+15 to result, but -1 per die in your deck (minimum +0).
 
 
     <i>They
@@ -34,5 +34,5 @@ MonoBehaviour:
   CardSprite: {fileID: 2800000, guid: d922078bde0f3a94ab948c988f06d512, type: 3}
   EffectContext: -1
   EffectScope: 0
-  Price: 25
-  PointBonus: 10
+  Price: 30
+  PointBonus: 15

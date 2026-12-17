@@ -23,10 +23,12 @@ public class RevolverSystem : MonoBehaviour
     private PaperUI _paperUI;
     private bool _gotShot;
     private int _survived;
+    private int _allTimeSurvived;
     
     public bool GotShot => _gotShot;
     public int TotalBullets => _totalBullets;
     public int SurvivedShots => _survived;
+    public int AllTimeSurvivedShots => _allTimeSurvived;
 
     private ScoringContext _scoringContext;
     
@@ -97,7 +99,11 @@ public class RevolverSystem : MonoBehaviour
             return;
         }
         OnBlank.Invoke();
-        _survived++;
+        if (_totalBullets > 0)
+        {
+            _survived++;
+            _allTimeSurvived++;
+        }
         Debug.Log(_survived);
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(blankClip, _audioSource, 1,1,1);
         _musicManager.SetState(MusicManager.MusicState.Game);

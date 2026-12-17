@@ -35,6 +35,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
     private CheatingManager _cheatingManager;
     private TutorialManager _tutorialManager;
     private CameraManager _cameraManager;
+    private ShopManager _shopManager;
 
     
     // Other components on the dice
@@ -73,6 +74,7 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         _cheatingManager = FindFirstObjectByType<CheatingManager>();
         _tutorialManager = FindFirstObjectByType<TutorialManager>();
         _cameraManager = FindFirstObjectByType<CameraManager>();
+        _shopManager =  FindFirstObjectByType<ShopManager>();
     }
 
     private void Start()
@@ -232,15 +234,9 @@ public class DiceBag : MonoBehaviour, IInteractable, IDropReceiver
         switch (_gameStateManager.Phase)
         {
             case GameStateManager.GamePhase.Game:
-            DrawMaxLegalDice();
-            break;
             case GameStateManager.GamePhase.Shop:
-            while (DiceInBag > 0)
-            {
-                if (DrawDieFromBag(true) != BagDrawReturn.Drawn)
-                    break;
-            }
-            break;
+                DrawMaxLegalDice(); // DiceLimit now handles the difference between the phases
+                break;
         }
     }
     

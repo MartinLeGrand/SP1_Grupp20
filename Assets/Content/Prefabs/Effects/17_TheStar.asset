@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheStarEffect
   ArcanaNumber: 17
   Name: The Star
-  MagnifyingGlassTooltip: '+5 if the bag is empty when submitting.
+  MagnifyingGlassTooltip: '+8 if the bag is empty when submitting.
 
 
     <i>Pouring
@@ -33,5 +33,5 @@ MonoBehaviour:
   CardSprite: {fileID: 2800000, guid: 4cacd71dadd5cc6458029d72f1f7b000, type: 3}
   EffectContext: -1
   EffectScope: 0
-  Price: 25
-  PointBonus: 5
+  Price: 20
+  PointBonus: 8
