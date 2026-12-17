@@ -125,7 +125,7 @@ public class TargetManager : MonoBehaviour
                 break;
             case 0:
                 _blindVersion = 2;
-                AnimationManager.Instance.SetTriggerAnimationState("Change");
+                AnimationManager.Instance.SetTriggerAnimationState("Game");
                 break;
         }
         GetAboveValue(_blindVersion);
