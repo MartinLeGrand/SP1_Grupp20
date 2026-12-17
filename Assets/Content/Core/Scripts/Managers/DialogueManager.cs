@@ -18,6 +18,9 @@ public class DialogueManager : MonoBehaviour
     private GameObject[] founds;
 
     private Dealer retrigger = new Dealer(14);
+
+    // not happy doing this but need access to end dialogue function and only think i can think of to do at this time of the day
+    private DealerDialogue _dealerDialogue;
     
     private struct Dealer
     {
@@ -78,6 +81,7 @@ public class DialogueManager : MonoBehaviour
     {
         // such an abominaton of a fix im doing here to allow dialogue switching
         founds = GameObject.FindGameObjectsWithTag("Dialogue"); // looks for object with the tag Dialogue
+        _dealerDialogue = FindAnyObjectByType<DealerDialogue>();
         foreach (GameObject found in founds)
         {
             if (found.name == "--- Dealer ---") // checks if the name is the correct one then uses its component in a variable
@@ -167,7 +171,7 @@ public class DialogueManager : MonoBehaviour
                 
             }
         }
-        else // anything else, aka just the shopkeeper dialogue
+        else if (_DialogueData.dialogueData.name == "ShopkeeperDialogue")// anything else, aka just the shopkeeper dialogue
         {
             switch (index)
             {
@@ -213,6 +217,47 @@ public class DialogueManager : MonoBehaviour
 
             }
         }
+        else
+        {
+            switch (index)
+            {
+                case 0:
+                    _DialogueData.SetDialogueType(1,true); // intro - check
+                    break;
+                case 1:
+                    _DialogueData.SetDialogueType(6,true); // pick up multiple tutorial - check
+                    break;
+                case 2:
+                    _DialogueData.SetDialogueType(11,true); // put away to start - check
+                    break;
+                case 3:
+                    _DialogueData.SetDialogueType(14,true); // game explanation - check
+                    break;
+                case 4:
+                    _DialogueData.SetDialogueType(22,true); // fail
+                    break;
+                case 5:
+                    _DialogueData.SetDialogueType(28,true); // after cheating first time - check
+                    break;
+                case 6:
+                    _DialogueData.SetDialogueType(33,true); // success
+                    break;
+                case 7:
+                    _DialogueData.SetDialogueType(44,true); // shop intro - check
+                    break;
+                case 8:
+                    _DialogueData.SetDialogueType(53,true); // plate tutorial - check
+                    break;
+                case 9:
+                    _DialogueData.SetDialogueType(64,true); // shop second time - check
+                    break;
+                case 10:
+                    _DialogueData.SetDialogueType(72,true); // no tutorial - check
+                    break;
+                
+            }
+                
+        }
     }
     
 
@@ -253,5 +298,10 @@ public class DialogueManager : MonoBehaviour
             AnimationManager.Instance.SetTriggerAnimationState("Dialog");
             CameraManager.Instance.ReportCamSwitchUnblock(CameraManager.BlockCameraMovement.Dealer);
         }
+    }
+
+    public void EndDialogue()
+    {
+        _dealerDialogue.EndDialogue();
     }
 }

@@ -49,6 +49,10 @@ public class TargetManager : MonoBehaviour
     private int _round;
     private int _blindVersion;
     
+    // i have ascended into godhood, you mortals would never get my variable names
+    private bool _placeholderNameCuzIWantToKillMyselfRightNowHelpMeGod = false;
+    private int _AAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    
     public void Awake()
     {
         if (Instance == null) Instance = this;
@@ -62,6 +66,23 @@ public class TargetManager : MonoBehaviour
     public void SubmitDiceTotal(int total) // adds the dice total to the counter
     {
         _diceTotal = total;
+        // crash if dont do this and this should not be here but this was the only thing i though of when having one brain cell left
+        _AAAAAAAAAAAAAAAAAAAAAAAAAAAAA++;
+        if (_AAAAAAAAAAAAAAAAAAAAAAAAAAAAA == 2)
+        {
+            if (_diceTotal >= blinds[_blindVersion].Target && TutorialManager.Instance.DoTutorial)
+            {
+                if (_placeholderNameCuzIWantToKillMyselfRightNowHelpMeGod) return;
+                _placeholderNameCuzIWantToKillMyselfRightNowHelpMeGod = true;
+                TutorialManager.Instance.HitTargetTutorial();
+            }
+            else if(TutorialManager.Instance.DoTutorial)
+            {
+                if (_placeholderNameCuzIWantToKillMyselfRightNowHelpMeGod) return;
+                _placeholderNameCuzIWantToKillMyselfRightNowHelpMeGod = true;
+                TutorialManager.Instance.MissTargetTutorial();
+            }
+        }
     }
 
     public void TargetGeneration()

@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 8423706711153245030}
   - component: {fileID: 8735535098433715391}
+  - component: {fileID: 3824294360762156373}
   m_Layer: 0
   m_Name: TutorialManager
-  m_TagString: Untagged
+  m_TagString: Dialogue
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -44,3 +45,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b631db92a406327448168ef5844b678f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
+  _bagVisibility: {fileID: 0}
+  _paperVisibility: {fileID: 0}
+  _submitVisibility: {fileID: 0}
+  _plateVisibility: {fileID: 0}
+  DoTutorial: 0
+  TutorialPhase: 0
+  PickupTutorialDone: 0
+  PickupMultipleTutorialDone: 0
+  BagTutorialDone: 0
+  GameTutorialDone: 0
+  PlateTutorialDone: 0
+  TarotTutorialDone: 0
+  ShopTutorialDone: 0
+--- !u!114 &3824294360762156373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1044479295275686505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b90e410696165641b5c4344da7f1a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DealerDialogue
+  dialogueData: {fileID: 11400000, guid: 65f4a13c49a67324492fb7c26fa423f0, type: 2}
+  talkSound:
+  - {fileID: 8300000, guid: a52d74926eee49d449949c86f2d0c57b, type: 3}
+  - {fileID: 8300000, guid: 78734ac589053924e9a7f649f642029d, type: 3}
+  - {fileID: 8300000, guid: 6e3823e352f798d4081475abfdfc222b, type: 3}
+  - {fileID: 8300000, guid: 177be38485d1cce458eb0e72024178a0, type: 3}
+  - {fileID: 8300000, guid: b9791b1bec9c6a5458b2ac73e85b8300, type: 3}
+  - {fileID: 8300000, guid: ffb7342c3b1a6834db00dfc5d0316963, type: 3}
+  - {fileID: 8300000, guid: 73e6c77a8ff8405469826bda78015367, type: 3}
+  - {fileID: 8300000, guid: 65a8da0ed455bd4428bdf93ce8e6a870, type: 3}
+  - {fileID: 8300000, guid: d741bcb9ed98907409472adffabafdd5, type: 3}
+  - {fileID: 8300000, guid: 0b105282cbb056d4a9542b0199fb2c6e, type: 3}
+  - {fileID: 8300000, guid: 62c01877fa25f8a4195ecffdb32cc1c8, type: 3}
+  - {fileID: 8300000, guid: b06318b1dc403ce49b737dc21e4f01de, type: 3}

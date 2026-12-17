@@ -62,6 +62,7 @@ public class CheatingManager : MonoBehaviour
     private int _pendingDiceCount;
     private bool _resolving;
     private bool _cheatingPausedDebug = false;
+    private int _tutorialCheat = 0;
  
     public bool IsResolving => _resolving;
  
@@ -99,9 +100,18 @@ public class CheatingManager : MonoBehaviour
     {
         if (type == CheatType.None || !CheatingPossible)
             return;
- 
-        _pendingTypes |= type;
-        _pendingDiceCount++;
+        
+        Debug.Log(TutorialManager.Instance.DoTutorial);
+        if (_tutorialCheat < 1 && TutorialManager.Instance.DoTutorial)
+        {
+            DialogueManager.Instance.SetDialogueType(5);
+            _tutorialCheat++;
+        }
+        else
+        {
+            _pendingTypes |= type;
+            _pendingDiceCount++;
+        }
     }
  
     // Waiting until LateUpdate is what turns "5 dice dropped in the same frame" into one cheat.
@@ -159,6 +169,8 @@ public class CheatingManager : MonoBehaviour
         
         // Code starts another Coroutine, the code after this only starts when this coroutine is finished.
         // The coroutine we are waiting for is what should play the animation of cheating in the dealer.
+        
+        
         yield return PlayDealerCheatReaction(cheat);
         
         // Shoots, then adds a bullet. This should be moved to the animations and seperated so
@@ -185,27 +197,28 @@ public class CheatingManager : MonoBehaviour
     // return when the animation is over, which is when we finish this coroutine.
     private IEnumerator PlayDealerCheatReaction(CheatEvent cheat)
     {
-        switch (_revolverSystem.TotalBullets)
-        {
-            case 0:
-                DialogueManager.Instance.SetDialogueType(8);
-                break;
-            case 1:
-                DialogueManager.Instance.SetDialogueType(9);
-                break;
-            case 2:
-                DialogueManager.Instance.SetDialogueType(10);
-                break;
-            case 3:
-                DialogueManager.Instance.SetDialogueType(11);
-                break;
-            case 4:
-                DialogueManager.Instance.SetDialogueType(12);
-                break;
-            case 6:
-                DialogueManager.Instance.SetDialogueType(13);
-                break;
-        }
+        DialogueManager.Instance.SwitchDialogueData("--- Dealer ---");
+            switch (_revolverSystem.TotalBullets)
+            {
+                case 0:
+                    DialogueManager.Instance.SetDialogueType(8);
+                    break;
+                case 1:
+                    DialogueManager.Instance.SetDialogueType(9);
+                    break;
+                case 2:
+                    DialogueManager.Instance.SetDialogueType(10);
+                    break;
+                case 3:
+                    DialogueManager.Instance.SetDialogueType(11);
+                    break;
+                case 4:
+                    DialogueManager.Instance.SetDialogueType(12);
+                    break;
+                case 6:
+                    DialogueManager.Instance.SetDialogueType(13);
+                    break;
+            }
         
         yield return _cheatAnimReturn.ReactToCheat();
     }

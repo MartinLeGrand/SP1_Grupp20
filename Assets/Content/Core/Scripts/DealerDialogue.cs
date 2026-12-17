@@ -91,7 +91,7 @@ public class DealerDialogue : MonoBehaviour
         _isDialogueActive = true;
         _dialogueIndex = dialogueData.getToDialogueType;
         
-        _dialogueUI.SetDealerInfo(dialogueData.dialogueName);
+        // _dialogueUI.SetDealerInfo(dialogueData.dialogueName);
         _dialogueUI.ShowDialogue(true);
         
         // Type dialogue line
@@ -288,6 +288,7 @@ public class DealerDialogue : MonoBehaviour
     {
         StopAllCoroutines();
         _isDialogueActive = false;
+        _isTyping = false;
         _dialogueUI.ClearChoices();
         _dialogueUI.SetDialogueText("");
         _dialogueUI.ShowDialogue(false);
@@ -295,8 +296,7 @@ public class DealerDialogue : MonoBehaviour
         {
             _dialogueUI.FinishedDialogue();
         }
-
-        dialogueData.getToDialogueType = 0;
+        
     }
 
     #if UNITY_EDITOR
