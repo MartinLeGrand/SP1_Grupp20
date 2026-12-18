@@ -157,11 +157,12 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
     void IHoldTarget.OnPickup()
     {
+        float volume = UnityEngine.Random.Range(minVolume, maxVolume);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(pickupMagnifyingGlassSounds, audioSource, volume, minPitch, maxPitch);
         _outline.enabled = false;
         _lookForTooltips = true;
         _mouseInteractor.FreezeHoldTargetHeight(true);
         _mouseInteractor.SuspendInteraction(gameObject);
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(pickupMagnifyingGlassSounds, audioSource, 1, minPitch, maxPitch);
     }
 
     void IHoldTarget.OnDrop()
@@ -172,7 +173,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _mouseInteractor.ResumeInteraction(gameObject);
         RemoveCurrentTooltip();
         ReturnToDock();
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(dropMagnifyingGlassSounds, audioSource, 1, minPitch, maxPitch);
+        float volume = UnityEngine.Random.Range(minVolume, maxVolume);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(dropMagnifyingGlassSounds, audioSource, volume, minPitch, maxPitch);
     }
 
 
@@ -207,7 +209,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         }
 
         // Different target (or first target)
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptMagnifyingGlassSounds, audioSource, 1, minPitch, maxPitch);
+        float volume = UnityEngine.Random.Range(minVolume, maxVolume);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptMagnifyingGlassSounds, audioSource, volume, minPitch, maxPitch);
         ShowNewTooltip(found);
     }
 

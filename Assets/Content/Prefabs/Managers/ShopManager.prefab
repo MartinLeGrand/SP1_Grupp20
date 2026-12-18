@@ -45,9 +45,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 303470e63c49f0441a9107734ca9eaf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  _shopDice:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   shop: {fileID: 0}
   dieBuyLimit: 3
   costToRemoveBullet: 10
+  amountOfDiceThrownInShop: 10
+  tarotShop: {fileID: 0}
   cheapThreshold: 1
   cheapBuySounds:
   - {fileID: 8300000, guid: 31184977200ea63488846e5c4c8c305e, type: 3}
@@ -63,6 +72,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ebaf0b74a0eb332478548ada5f6efd13, type: 3}
   - {fileID: 8300000, guid: 56f8ec86a2392d64d81b22c659766777, type: 3}
   - {fileID: 8300000, guid: 52f5087a38f727a46a6b459eb0918cd8, type: 3}
+  minPitch: 0.8
+  maxPitch: 1.2
+  minVolume: 0.8
+  maxVolume: 1
 --- !u!82 &844742339085107481
 AudioSource:
   m_ObjectHideFlags: 0

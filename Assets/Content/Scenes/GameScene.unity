@@ -6752,10 +6752,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 61398544115901787}
     - target: {fileID: 5414751753678484013, guid: bc48bdac71767b74cbac9eba9c00c7d3, type: 3}
-      propertyPath: _shopDice.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 5414751753678484013, guid: bc48bdac71767b74cbac9eba9c00c7d3, type: 3}
       propertyPath: '_shopDice.Array.data[0]'
       value: 
       objectReference: {fileID: 1754215935}

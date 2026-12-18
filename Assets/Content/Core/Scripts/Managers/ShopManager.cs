@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class ShopManager : MonoBehaviour
 {
@@ -31,8 +32,20 @@ public class ShopManager : MonoBehaviour
     [SerializeField] AudioClip[] normalBuySounds;
     [SerializeField] private int expensiveThreshold = 30;
     [SerializeField] AudioClip[] expensiveBuySounds;
-    
-    
+
+    [Header("Random Pitch")]
+    [Range(0f, 3f)]
+    [SerializeField] private float minPitch = 0.8f;
+    [Range(0f, 3f)]
+    [SerializeField] private float maxPitch = 1.2f;
+
+    [Header("Random Volume")]
+    [Range(0f, 3f)]
+    [SerializeField] private float minVolume = 0.8f;
+    [Range(0f, 3f)]
+    [SerializeField] private float maxVolume = 1f;
+
+
     private int _diceBought = 0;
     
     private bool _startingMoneyDecided = false;
@@ -100,16 +113,16 @@ public class ShopManager : MonoBehaviour
 
     private void SpendSFX(int cost)
     {
-
+        float volume = UnityEngine.Random.Range(minVolume, maxVolume);
         if (cost >= cheapThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(cheapBuySounds, _audioSource, 1, 1, 1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(cheapBuySounds, _audioSource, volume, minPitch, maxPitch);
         
         if (cost >= normalThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(normalBuySounds, _audioSource, 1, 1, 1);
-            
-        
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(normalBuySounds, _audioSource, volume, minPitch, maxPitch);
+
+
         if (cost >= expensiveThreshold)
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(expensiveBuySounds, _audioSource, 1, 1, 1);
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(expensiveBuySounds, _audioSource, volume, minPitch, maxPitch);
     }
     
     private void SetMoney(int money)

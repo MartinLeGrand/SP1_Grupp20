@@ -171,7 +171,8 @@ public class DealerDialogue : MonoBehaviour
             {
                 if (sound % 3 == 0)
                 {
-                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, 1,minPitch,maxPitch);
+                    float volume = Random.Range(minVolume, maxVolume);
+                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, volume,minPitch,maxPitch);
                 }
                 sound++;
                 

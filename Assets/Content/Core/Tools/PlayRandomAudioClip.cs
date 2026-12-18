@@ -9,7 +9,9 @@ public static class IPlayRandomAudioClip
             return;
             
         audioSource.pitch = Random.Range(minPitch, maxPitch);
-            
+
+        audioSource.volume = volume;
+
         audioSource.PlayOneShot(clips[Random.Range(0, clips.Length)], Mathf.Clamp01(volume));
     }
     public static void PlayRandomAudioClip(AudioClip[] clips,AudioSource audioSource , float volume, float minPitch, float maxPitch)
