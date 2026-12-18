@@ -395,7 +395,7 @@ AudioMixerSnapshotController:
     c18830251bac0c3458e33b133fb8e775: 0
     bd81d2176a85468429b93bdf5be558b4: 12.774612
     a4cbad29a59f27f4eb6ca27f8149e58a: 7.987113
-    d0dfd59a9942f4d49b6fb2a2600ee7db: -6
+    d0dfd59a9942f4d49b6fb2a2600ee7db: -8
   m_TransitionOverrides: {}
 --- !u!243 &203012941055655409
 AudioMixerGroupController:
