@@ -25,9 +25,9 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     
     [Header("Random Pitch (for pickup, drop, and accept)")]
     [Range(0f, 3f)]
-    [SerializeField] private float minPitch =  0.8f;
+    [SerializeField] private float minPitch =  0.9f;
     [Range(0f, 3f)]
-    [SerializeField] private float maxPitch = 1.2f;
+    [SerializeField] private float maxPitch = 1.1f;
     
     [Header("Random Volume (for pickup, drop, and accept)")]
     [Range(0f, 3f)]
@@ -167,15 +167,15 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     {
         _outline.enabled = false;
         _mouseInteractor.FreezeHoldTargetHeight(true);
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(pickupCardSounds, audioSource, 1, 1, 1);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(pickupCardSounds, audioSource, 1, minPitch, maxPitch);
     }
  
     void IHoldTarget.OnDrop()
     {
         _outline.enabled = false;
         _mouseInteractor.FreezeHoldTargetHeight(false);
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(dropCardSounds, audioSource, 1, 1, 1);
- 
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(dropCardSounds, audioSource, 1, minPitch, maxPitch);
+
         // If something under the mouse accepted us, we're done (the die destroys the card).
         if (TryDropOnReceiver())
             return;
@@ -189,8 +189,8 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
  
         if (target.dropTargetWilling)
         {
-            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptCardSounds, audioSource, 1, 1, 1);
-            
+            IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptCardSounds, audioSource, 1, minPitch, maxPitch);
+
             _toggleVisibility.SetVisibility(false);
 
             _applied = true;
