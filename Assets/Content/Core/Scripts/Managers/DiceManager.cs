@@ -496,6 +496,7 @@ public class DiceManager : MonoBehaviour
                 _cameraManager.ReportCamSwitchBlock(CameraManager.BlockCameraMovement.DiceManager);
                 if (GameStateManager.Instance.Phase == GameStateManager.GamePhase.Game)
                 {
+                    DialogueManager.Instance.SwitchDialogueData("--- Dealer ---");
                     DialogueManager.Instance.SetDialogueType(1);
                 }
                 foreach (DiceBehaviour die in _cockedDice)

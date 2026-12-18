@@ -79,6 +79,7 @@ public class DealerDialogue : MonoBehaviour
     // maybe better to make this a switch statement and use an enum but that is for later
     public void SetDialogueType(int index, bool write)
     {
+        Debug.Log("set the type and write is: " + write);
         if (write)
         {
             dialogueData.getToDialogueType = index;
@@ -283,10 +284,18 @@ public class DealerDialogue : MonoBehaviour
         StopAllCoroutines();
         StartCoroutine(TypeLine());
     }
+
+    private bool cooldownPassed = true;
     
     public void EndDialogue()
     {
-        StopAllCoroutines();
+        StartCoroutine(Cooldown());
+        if (cooldownPassed)
+        {
+            Debug.Log("stopped type ling coroutine");
+            StopAllCoroutines(); 
+            cooldownPassed = false;
+        }
         _isDialogueActive = false;
         _isTyping = false;
         _dialogueUI.ClearChoices();
@@ -299,6 +308,15 @@ public class DealerDialogue : MonoBehaviour
         
     }
 
+    IEnumerator Cooldown()
+    {
+        yield return new WaitForSeconds(0.1f);
+        Debug.Log("cooldown passed");
+        cooldownPassed = true;
+        yield return true;
+
+    }
+    
     #if UNITY_EDITOR
     private void OnDisable()
     {

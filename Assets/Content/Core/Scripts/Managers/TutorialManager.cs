@@ -67,7 +67,6 @@ public class TutorialManager : MonoBehaviour
         else
         {
             // generic welcome dialogue.
-            DialogueManager.Instance.EndDialogue();
             DialogueManager.Instance.SwitchDialogueData("TutorialManager");
             DialogueManager.Instance.SetDialogueType(10);
         }
@@ -79,7 +78,6 @@ public class TutorialManager : MonoBehaviour
         PickupTutorialDone = true;
         Debug.Log("PickupTutorial");
         // pickup tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
         DialogueManager.Instance.SetDialogueType(0);
     }
@@ -90,9 +88,8 @@ public class TutorialManager : MonoBehaviour
         PickupMultipleTutorialDone = true;
         Debug.Log("PickupMultipleTutorial");
         // pickup multiple tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(1));
+        DialogueManager.Instance.SetDialogueType(1);
     }
 
     public void BagTutorial()
@@ -102,9 +99,8 @@ public class TutorialManager : MonoBehaviour
         Debug.Log("BagTutorial");
         _bagVisibility.SetVisibility(true);
         // bag tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(2));
+        DialogueManager.Instance.SetDialogueType(2);
     }
 
     public void GameTutorial()
@@ -113,9 +109,8 @@ public class TutorialManager : MonoBehaviour
         GameTutorialDone = true;
         Debug.Log("GameTutorial");
         // game tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(3));
+        DialogueManager.Instance.SetDialogueType(3);
     }
     
     public void PlateTutorial()
@@ -125,9 +120,8 @@ public class TutorialManager : MonoBehaviour
         Debug.Log("DoPlateTutorial");
         _plateVisibility.SetVisibility(true);
         // plate tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(8));
+        DialogueManager.Instance.SetDialogueType(8);
     }
 
     public void ShopTutorial()
@@ -136,9 +130,8 @@ public class TutorialManager : MonoBehaviour
         ShopTutorialDone = true;
         Debug.Log("ShopTutorial");
         // shop tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(7));
+        DialogueManager.Instance.SetDialogueType(7);
     }
 
     public void TarotTutorial()
@@ -147,9 +140,8 @@ public class TutorialManager : MonoBehaviour
         TarotTutorialDone = true;
         Debug.Log("TarotTutorial");
         // tarot tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(9));
+        DialogueManager.Instance.SetDialogueType(9);
     }
 
     public void HitTargetTutorial()
@@ -158,9 +150,8 @@ public class TutorialManager : MonoBehaviour
         HitTargetAtFirstTutorialDone = true;
         Debug.Log("HitTargetTutorial");
         // hit target tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(6));
+        DialogueManager.Instance.SetDialogueType(6);
     }
 
     public void MissTargetTutorial()
@@ -169,9 +160,8 @@ public class TutorialManager : MonoBehaviour
         HitTargetAtFirstTutorialDone = true;
         Debug.Log("MissTargetTutorial");
         // hit target tutorial dialogue
-        DialogueManager.Instance.EndDialogue();
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
-        StartCoroutine(Wait(4));
+        DialogueManager.Instance.SetDialogueType(4);
     }
     
     public void LeaveTutorial()
@@ -179,13 +169,4 @@ public class TutorialManager : MonoBehaviour
         _gameStateManager.SetPhase(GameStateManager.GamePhase.Game);
     }
     
-    // this was ment to hopefully fix that some tutorial dialog for some reason does not show if stuff goes a bit to fast
-    // could probably fix it by looking dice interactions (and submit) when the tutorial dialog is showing but i am not about to spend 2 hours due to my not being able to think
-    // also not removing for it to come back to haunt me in 5-10 years when i check back on the god awful shit code i have done around 00.00 in university
-    // if you read this. check up on your poor programmer that is being kept in the basement.
-    private IEnumerator Wait(int index)
-    {
-        yield return new WaitForSeconds(0.3f);
-        DialogueManager.Instance.SetDialogueType(index);
-    }
 }

@@ -98,8 +98,8 @@ public class DialogueManager : MonoBehaviour
         {
             if (found.name == name)
             {   
-                Debug.Log("active: " + found.name);
                 _DialogueData = found.GetComponent<DealerDialogue>();
+                Debug.Log("active: " + _DialogueData.dialogueData.name);
             }
         }
     }
@@ -107,6 +107,7 @@ public class DialogueManager : MonoBehaviour
     // to sue for dialogue reactions
     public void SetDialogueType(int index)
     {   
+        Debug.Log("active: " + _DialogueData.dialogueData.name);
         // if the dialogueData is the dealer dialogue
         if (_DialogueData.dialogueData.name == "DealerDialogue")
         {   
@@ -219,6 +220,7 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
+            EndDialogue();
             switch (index)
             {
                 case 0:
