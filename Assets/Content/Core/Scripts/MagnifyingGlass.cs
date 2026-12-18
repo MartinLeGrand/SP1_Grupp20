@@ -38,19 +38,31 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     [Header("Audio Settings")]
     [SerializeField] private AudioClip[] pickupMagnifyingGlassSounds;
     [SerializeField] private AudioClip[] dropMagnifyingGlassSounds;
-    [SerializeField] private AudioClip[] acceptMagnifyingGlassSounds;
+    [SerializeField] private AudioClip[] MagicSFXMagnifyingGlassSounds;
 
-    [Header("Random Pitch (for pickup, drop, and accept)")]
+    [Header("Random Pitch For Pickup, Drop")]
     [Range(0f, 3f)]
     [SerializeField] private float minPitch = 0.9f;
     [Range(0f, 3f)]
     [SerializeField] private float maxPitch = 1.1f;
 
-    [Header("Random Volume (for pickup, drop, and accept)")]
+    [Header("Random Volume For Pickup, Drop")]
     [Range(0f, 3f)]
     [SerializeField] private float minVolume = 0.8f;
     [Range(0f, 3f)]
     [SerializeField] private float maxVolume = 1f;
+
+    [Header("Magic SFX Random Pitch")]
+    [Range(0f, 3f)]
+    [SerializeField] private float SFXminPitch = 0.95f;
+    [Range(0f, 3f)]
+    [SerializeField] private float SFXmaxPitch = 1.05f;
+
+    [Header("Magic SFX Random Volume")]
+    [Range(0f, 3f)]
+    [SerializeField] private float SFXminVolume = 0.90f;
+    [Range(0f, 3f)]
+    [SerializeField] private float SFXmaxVolume = 1f;
 
     private bool _hasTarget;
     private bool _tooltipVisible;
@@ -209,8 +221,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         }
 
         // Different target (or first target)
-        float volume = UnityEngine.Random.Range(minVolume, maxVolume);
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptMagnifyingGlassSounds, audioSource, volume, minPitch, maxPitch);
+        float SFXvolume = UnityEngine.Random.Range(SFXminVolume, SFXmaxVolume);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(MagicSFXMagnifyingGlassSounds, audioSource, SFXvolume, SFXminPitch, SFXmaxPitch);
         ShowNewTooltip(found);
     }
 

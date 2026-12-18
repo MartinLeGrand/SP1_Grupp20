@@ -6664,14 +6664,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 1572055807}
     m_Modifications:
     - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
-      propertyPath: returnSpeed
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
-      propertyPath: tooltipShowDelay
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
       propertyPath: magnifyingGlassDock
       value: 
       objectReference: {fileID: 895809967}

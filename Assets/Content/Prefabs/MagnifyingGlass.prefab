@@ -508,10 +508,10 @@ MonoBehaviour:
   magnifyingGlassRadialProgress: {fileID: 0}
   raycastOrigin: {fileID: 3622493119608284095}
   textMesh: {fileID: 3822361810272804998}
-  returnSpeed: 6
+  returnSpeed: 12
   snapDistance: 0.0025
   lookTargetRange: 0.15
-  tooltipShowDelay: 0.75
+  tooltipShowDelay: 0.6
   lensRayMask:
     serializedVersion: 2
     m_Bits: 2039
@@ -529,12 +529,16 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 384170b69f26aa6419c98e27736eb65a, type: 3}
   - {fileID: 8300000, guid: 23bf72036c332a14ea63808b38875c9d, type: 3}
   - {fileID: 8300000, guid: 9e2fab0b4ff5fe54ab4750d76f0abf20, type: 3}
-  acceptMagnifyingGlassSounds:
+  MagicSFXMagnifyingGlassSounds:
   - {fileID: 8300000, guid: 481564b0f18c86e43aeeadb604480c4b, type: 3}
   minPitch: 0.9
   maxPitch: 1.1
   minVolume: 0.8
   maxVolume: 1
+  SFXminPitch: 0.95
+  SFXmaxPitch: 1.05
+  SFXminVolume: 0.9
+  SFXmaxVolume: 1
 --- !u!114 &545016437297913209
 MonoBehaviour:
   m_ObjectHideFlags: 0
