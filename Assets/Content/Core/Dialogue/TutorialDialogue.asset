@@ -99,4 +99,4 @@ MonoBehaviour:
   autoProgressDelay: 1.35
   typingSpeed: 0.03
   choices: []
-  getToDialogueType: 44
+  getToDialogueType: 33

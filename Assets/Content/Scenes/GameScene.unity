@@ -4160,6 +4160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Shop ---
       objectReference: {fileID: 0}
+    - target: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 1772190598690066620, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
       value: 0
@@ -4240,7 +4244,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 4081238979722908564, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4507123461124382690, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4081238979722908564, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+    - {fileID: 4507123461124382690, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

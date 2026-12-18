@@ -15,13 +15,25 @@ public class DealerDialogue : MonoBehaviour
     private DialogueManager _dialogueUI;
     private int _dialogueIndex;
     private bool _isTyping, _isDialogueActive;
+    public bool dialogActive => _isDialogueActive;
 
     private List<string> newChoices;
     private List<int> newDialogueIndex;
     private List<bool> newSkipChoiceIndex;
-    [SerializeField]
-    private AudioClip[] talkSound;
+    [SerializeField] private AudioClip[] talkSound;
+    
+    [Header("Random Pitch")]
+    [Range(0f, 3f)]
+    [SerializeField] private float minPitch = 0.8f;
+    [Range(0f, 3f)]
+    [SerializeField] private float maxPitch = 1.2f;
 
+    [Header("Random Volume")]
+    [Range(0f, 3f)]
+    [SerializeField] private float minVolume = 0.8f;
+    [Range(0f, 3f)]
+    [SerializeField] private float maxVolume = 1f;
+    
     private AudioSource _audioSource;
     
     // currently just to check if the scene is the game scene so writer can still test
@@ -159,7 +171,7 @@ public class DealerDialogue : MonoBehaviour
             {
                 if (sound % 3 == 0)
                 {
-                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, 1,1,1);
+                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, 1,minPitch,maxPitch);
                 }
                 sound++;
                 
@@ -290,10 +302,10 @@ public class DealerDialogue : MonoBehaviour
     public void EndDialogue()
     {
         StartCoroutine(Cooldown());
-        if (cooldownPassed)
+        if (!_isTyping)
         {
             Debug.Log("stopped type ling coroutine");
-            StopAllCoroutines(); 
+            StopAllCoroutines();
             cooldownPassed = false;
         }
         _isDialogueActive = false;
@@ -310,11 +322,9 @@ public class DealerDialogue : MonoBehaviour
 
     IEnumerator Cooldown()
     {
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.2f);
         Debug.Log("cooldown passed");
         cooldownPassed = true;
-        yield return true;
-
     }
     
     #if UNITY_EDITOR

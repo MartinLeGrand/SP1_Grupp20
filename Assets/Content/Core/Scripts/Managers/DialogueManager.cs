@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -221,6 +222,7 @@ public class DialogueManager : MonoBehaviour
         else
         {
             EndDialogue();
+            StartCoroutine(Cooldown());
             switch (index)
             {
                 case 0:
@@ -258,10 +260,16 @@ public class DialogueManager : MonoBehaviour
                     break;
                 
             }
-                
+            
+
         }
     }
-    
+
+    IEnumerator Cooldown()
+    {
+        yield return new WaitForSeconds(0.5f);
+    }
+
 
     public void ShowDialogue(bool active)
     {
