@@ -75,21 +75,23 @@ public class TutorialManager : MonoBehaviour
     public void PickupTutorial()
     {
         if (PickupTutorialDone) return;
-        PickupTutorialDone = true;
         Debug.Log("PickupTutorial");
         // pickup tutorial dialogue
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
         DialogueManager.Instance.SetDialogueType(0);
+        PickupTutorialDone = true;
+        Debug.Log("PickupTutorial DONE");
     }
 
     public void PickupMultipleTutorial()
     {
         if (PickupMultipleTutorialDone) return;
-        PickupMultipleTutorialDone = true;
         Debug.Log("PickupMultipleTutorial");
         // pickup multiple tutorial dialogue
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
         DialogueManager.Instance.SetDialogueType(1);
+        PickupMultipleTutorialDone = true;
+        Debug.Log("PickupMultipleTutorial DONE");
     }
 
     public void BagTutorial()
@@ -127,11 +129,12 @@ public class TutorialManager : MonoBehaviour
     public void ShopTutorial()
     {
         if (ShopTutorialDone) return;
-        ShopTutorialDone = true;
         Debug.Log("ShopTutorial");
         // shop tutorial dialogue
         DialogueManager.Instance.SwitchDialogueData("TutorialManager");
         DialogueManager.Instance.SetDialogueType(7);
+        ShopTutorialDone = true;
+        Debug.Log("ShopTutorial DONE");
     }
 
     public void TarotTutorial()

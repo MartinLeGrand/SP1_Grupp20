@@ -221,8 +221,9 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
-            EndDialogue();
+            
             StartCoroutine(Cooldown());
+            EndDialogue();
             switch (index)
             {
                 case 0:
