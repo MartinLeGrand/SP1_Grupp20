@@ -33,7 +33,11 @@ public class DealerDialogue : MonoBehaviour
     [SerializeField] private float minVolume = 0.8f;
     [Range(0f, 3f)]
     [SerializeField] private float maxVolume = 1f;
-    
+
+    [Header("Punctuation Pauses")]
+    [SerializeField] private float commaPause = 0.15f;
+    [SerializeField] private float periodPause = 0.3f;
+
     private AudioSource _audioSource;
     
     // currently just to check if the scene is the game scene so writer can still test
@@ -163,22 +167,36 @@ public class DealerDialogue : MonoBehaviour
         
         
         int sound = 0;
+        bool insideParanthesis = false;
+
         // types out one letter at the time fron the dialogueIndex
         foreach (char letter in dialogueData.dialogueLines[_dialogueIndex])
         {
             _dialogueUI.SetDialogueText(_dialogueUI.dialogueText.text += letter);
-            if (isGameScene)
+
+            if (letter == '(')
+                insideParanthesis = true;
+            else if (letter == ')')
+                insideParanthesis = false;
+
+            if (isGameScene && !insideParanthesis && char.IsLetterOrDigit(letter))
             {
                 if (sound % 3 == 0)
                 {
                     float volume = Random.Range(minVolume, maxVolume);
-                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, volume,minPitch,maxPitch);
+                    IPlayRandomAudioClip.PlayRandomAudioClipOneShot(talkSound, _audioSource, volume, minPitch, maxPitch);
                 }
                 sound++;
-                
+
             }
             // waits a little before typing the next letter
-            yield return new WaitForSeconds(dialogueData.typingSpeed);
+            float waitTime = dialogueData.typingSpeed;
+            if (letter == ',' || letter == '/' || letter == '=')
+                waitTime += commaPause;
+            else if (letter == '.' || letter == '!' || letter == '?')
+                waitTime += periodPause;
+
+            yield return new WaitForSeconds(waitTime);
         }
         _isTyping = false;
         if (isGameScene)
