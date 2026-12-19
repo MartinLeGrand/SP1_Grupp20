@@ -87,6 +87,11 @@ public class TarotShop : MonoBehaviour
         foreach (TarotCardObject cardObject in slots)
         {
             if (cardObject.Unapplied) return true;
+            Debug.Log("Forgotten Tarot Card");
+
+            //temporary fix for softlock if no tarot cards can be applied becuase all die have a tarot card effect
+            Debug.Log("Temporary Softlock Prevention");
+            return false;
         }
         return false;
     }
