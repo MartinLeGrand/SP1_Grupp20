@@ -82,16 +82,27 @@ public class TarotShop : MonoBehaviour
             owned.Add(effect.Definition);
     }
 
+    public bool HasEmptyDie()
+    {
+        foreach (DiceBehaviour die in _diceManager.AllDice)
+        {
+            if (die.Instance.Effects.Count == 0)
+                return true;
+        }
+        return false;
+    }
+
     public bool CheckForForgottenCards()
     {
+        if (!HasEmptyDie()) return false;
+
         foreach (TarotCardObject cardObject in slots)
         {
-            if (cardObject.Unapplied) return true;
-            Debug.Log("Forgotten Tarot Card");
-
-            //temporary fix for softlock if no tarot cards can be applied becuase all die have a tarot card effect
-            Debug.Log("Temporary Softlock Prevention");
-            return false;
+            if (cardObject.Unapplied)
+            {
+                Debug.Log("Forgotten Tarot Card");
+                return true;
+            }
         }
         return false;
     }

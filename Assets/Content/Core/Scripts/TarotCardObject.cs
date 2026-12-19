@@ -41,6 +41,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     private Rigidbody _rigidbody;
     private ToggleVisibility _toggleVisibility;
     private ShopManager _shopManager;
+    private TarotShop _tarotShop;
  
     // Set by Stock() every time the shop is restocked
     private EffectDefinition _effect;
@@ -64,6 +65,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _pickupScript = FindFirstObjectByType<PickupScript>();
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
         _shopManager = FindFirstObjectByType<ShopManager>();
+        _tarotShop = FindFirstObjectByType<TarotShop>();
         
         _rigidbody = GetComponent<Rigidbody>();
         _toggleVisibility = GetComponent<ToggleVisibility>();
@@ -146,6 +148,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
     {
         if (_bought || _effect == null) return;
         if (!_shopManager.CanBuy) return;   // starting money not rolled yet
+        if (!_tarotShop.HasEmptyDie()) return;
         if (!_shopManager.TrySpend(_effect.Price, false)) return;   // false = not a die
         
         _bought = true;
