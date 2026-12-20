@@ -14,6 +14,9 @@ public class DialogueManager : MonoBehaviour
     public Transform choiceContainer;
     public GameObject choiceButtonPrefab;
     [SerializeField] private TextMeshProUGUI upArrow;
+    [SerializeField] private float arrowBlinkSpeed = 0.5f;
+
+    private Coroutine _arrowBlinkCoroutine;
 
     private DealerDialogue _DialogueData;
     private GameObject[] founds;
@@ -104,7 +107,20 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
-    
+
+    public void StopOtherDialogues(DealerDialogue activeDialogue)
+    {
+        foreach (GameObject found in founds)
+        {
+            if (found == null) continue;
+
+            if (found.TryGetComponent<DealerDialogue>(out var dialogue) && dialogue != activeDialogue)
+            {
+                dialogue.CancelDialogue();
+            }
+        }
+    }
+
     // to sue for dialogue reactions
     public void SetDialogueType(int index)
     {   
@@ -223,7 +239,6 @@ public class DialogueManager : MonoBehaviour
         {
             
             StartCoroutine(Cooldown());
-            EndDialogue();
             switch (index)
             {
                 case 0:
@@ -285,8 +300,42 @@ public class DialogueManager : MonoBehaviour
     public void SetDialogueText(string text)
     {
         dialogueText.text = text;
-        
-        upArrow.gameObject.SetActive(text != "");
+
+        bool hasText = text != "";
+        upArrow.gameObject.SetActive(hasText);
+        if (!hasText)
+            SetUpArrowBlinking(false);
+    }
+
+    public void SetUpArrowBlinking(bool blink)
+    {
+        if (_arrowBlinkCoroutine != null)
+        {
+            StopCoroutine(_arrowBlinkCoroutine);
+            _arrowBlinkCoroutine = null;
+        }
+
+        if (upArrow == null) 
+            return;
+
+        if (blink)
+        {
+            _arrowBlinkCoroutine = StartCoroutine(BlinkUpArrow());
+        }
+        else
+        {
+            upArrow.enabled = true;
+        }
+    }
+
+    private IEnumerator BlinkUpArrow()
+    {
+        upArrow.enabled = true;
+        while (true)
+        {
+            yield return new WaitForSeconds(arrowBlinkSpeed);
+            upArrow.enabled = !upArrow.enabled;
+        }
     }
 
     public void ClearChoices()
@@ -313,6 +362,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EndDialogue()
     {
-        _dealerDialogue.EndDialogue();
+        if (_DialogueData != null)
+            _dealerDialogue.EndDialogue();
     }
 }

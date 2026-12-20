@@ -22,6 +22,7 @@ public class MouseInteractor : MonoBehaviour
     
     private readonly List<GameObject> _interactionSuspenders = new List<GameObject>();
     public bool IsInteractionSuspended => _interactionSuspenders.Count > 0;
+    public bool IsInteracting => (!IsInteractionSuspended && currentInteractable != null) || _activeLeftInteractable != null;
 
     private bool _freezeHeight;
 

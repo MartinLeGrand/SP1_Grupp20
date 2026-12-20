@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class DealerDialogue : MonoBehaviour
@@ -14,6 +15,7 @@ public class DealerDialogue : MonoBehaviour
     
     private DialogueManager _dialogueUI;
     private int _dialogueIndex;
+    private int _lineStartFrame;
     private bool _isTyping, _isDialogueActive;
     public bool dialogActive => _isDialogueActive;
 
@@ -39,6 +41,9 @@ public class DealerDialogue : MonoBehaviour
     [SerializeField] private float periodPause = 0.3f;
 
     private AudioSource _audioSource;
+
+    private MouseInteractor _mouseInteractor;
+    
     
     // currently just to check if the scene is the game scene so writer can still test
     // remove all if statements and this line when we dont need it anymore
@@ -50,6 +55,7 @@ public class DealerDialogue : MonoBehaviour
         newDialogueIndex = new List<int>();
         newSkipChoiceIndex = new List<bool>();
         _audioSource = GetComponent<AudioSource>();
+        _mouseInteractor = FindAnyObjectByType<MouseInteractor>();
         if (SceneManager.GetActiveScene().name == "GameScene")
         {
             Debug.Log("is Game scene");
@@ -99,14 +105,29 @@ public class DealerDialogue : MonoBehaviour
         if (write)
         {
             dialogueData.getToDialogueType = index;
-            DialogActive();
+            StartDialogue();
         }
     }
     
+    public void CancelDialogue()
+    {
+        StopAllCoroutines();
+        _isDialogueActive = false;
+        _isTyping = false;
+        _dialogueUI.SetUpArrowBlinking(false);
+        if (isGameScene)
+        {
+            AnimationManager.Instance.SetBoolAnimationState("Talking", false);
+        }
+    }
+
     void StartDialogue()
     {
+        _dialogueUI.StopOtherDialogues(this); //stops any other speaker still typing
+
         _isDialogueActive = true;
         _dialogueIndex = dialogueData.getToDialogueType;
+        _dialogueUI.ClearChoices();
         
         // _dialogueUI.SetDealerInfo(dialogueData.dialogueName);
         _dialogueUI.ShowDialogue(true);
@@ -118,13 +139,24 @@ public class DealerDialogue : MonoBehaviour
     void NextLine()
     {
         if (_isTyping)
-        {   
+        {
             // skips typing animations and just shows the full line
             StopAllCoroutines();
             _dialogueUI.SetDialogueText(dialogueData.dialogueLines[_dialogueIndex]);
             _isTyping = false;
+            if (isGameScene)
+            {
+                AnimationManager.Instance.SetBoolAnimationState("Talking", false);
+            }
+            if (!TryDisplayChoices() && !ShouldAutoProgress())
+            {
+                _dialogueUI.SetUpArrowBlinking(true);
+            }
+            return;
         }
-        
+
+        _dialogueUI.SetUpArrowBlinking(false);
+
         // clear all choices
         _dialogueUI.ClearChoices();
         
@@ -134,16 +166,10 @@ public class DealerDialogue : MonoBehaviour
             EndDialogue();
             return;
         }
-        
+
         // check if choice and display
-        foreach (DialogueChoice dialogueChoice in dialogueData.choices)
-        {
-            if (dialogueChoice.dialogueIndex == _dialogueIndex)
-            {
-                DisplayChoices(dialogueChoice);
-                return;
-            }
-        }
+        if (TryDisplayChoices())
+            return;
         
         if (++_dialogueIndex < dialogueData.dialogueLines.Length)
         {   
@@ -168,11 +194,13 @@ public class DealerDialogue : MonoBehaviour
         
         int sound = 0;
         bool insideParanthesis = false;
+        string currentText = "";
 
         // types out one letter at the time fron the dialogueIndex
         foreach (char letter in dialogueData.dialogueLines[_dialogueIndex])
         {
-            _dialogueUI.SetDialogueText(_dialogueUI.dialogueText.text += letter);
+            currentText += letter;
+            _dialogueUI.SetDialogueText(currentText);
 
             if (letter == '(')
                 insideParanthesis = true;
@@ -203,13 +231,20 @@ public class DealerDialogue : MonoBehaviour
         {
             AnimationManager.Instance.SetBoolAnimationState("Talking", _isTyping);
         }
-        
+
+        if (TryDisplayChoices())
+            yield break;
+
         // if autoProgresslines length is bigger than dialogueIndex and if the index is ticked as autoProgress
-        if (dialogueData.autoProgressLines.Count > _dialogueIndex && dialogueData.autoProgressLines[_dialogueIndex])
+        if (ShouldAutoProgress())
         {   
             // waits a bit before auto progressing
             yield return new WaitForSeconds(dialogueData.autoProgressDelay);
             NextLine();
+        }
+        else
+        {
+            _dialogueUI.SetUpArrowBlinking(true);
         }
     }
     
@@ -309,9 +344,51 @@ public class DealerDialogue : MonoBehaviour
 
         return total;
     }
-    
+
+    private bool ShouldAutoProgress()
+    {
+        bool inDialoguePhase = isGameScene && GameStateManager.Instance != null && GameStateManager.Instance.Phase == GameStateManager.GamePhase.Dialogue;
+
+        //never auto-skip during dialogue phase
+        if (inDialoguePhase) return false;
+
+        return dialogueData.autoProgressLines.Count > _dialogueIndex && dialogueData.autoProgressLines[_dialogueIndex];
+    }
+
+    private bool TryDisplayChoices()
+    {
+        foreach (DialogueChoice dialogueChoice in dialogueData.choices)
+        {
+            if (dialogueChoice.dialogueIndex == _dialogueIndex)
+            {
+                _dialogueUI.ClearChoices();
+                DisplayChoices(dialogueChoice);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void Update()
+    {
+        if (!_isDialogueActive) return;
+        if (ShouldAutoProgress()) return;
+        if (Time.frameCount == _lineStartFrame) return;
+        if (_dialogueUI.choiceContainer.childCount > 0) return;
+
+        bool inDialoguePhase = isGameScene && GameStateManager.Instance.Phase == GameStateManager.GamePhase.Dialogue;
+        if (!inDialoguePhase && _mouseInteractor != null && _mouseInteractor.IsInteracting) return;
+
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            NextLine();
+        }
+    }
+
     void DisplayCurrentLine()
     {
+        _lineStartFrame = Time.frameCount;
+        _dialogueUI.SetUpArrowBlinking(false);
         StopAllCoroutines();
         StartCoroutine(TypeLine());
     }
@@ -320,15 +397,17 @@ public class DealerDialogue : MonoBehaviour
     
     public void EndDialogue()
     {
+        StopAllCoroutines();
         StartCoroutine(Cooldown());
-        if (!_isTyping)
-        {
-            Debug.Log("stopped type ling coroutine");
-            StopAllCoroutines();
-            cooldownPassed = false;
-        }
+        cooldownPassed = false;
+
         _isDialogueActive = false;
         _isTyping = false;
+
+        if (isGameScene)
+        {
+            AnimationManager.Instance.SetBoolAnimationState("Talking", false);
+        }
         _dialogueUI.ClearChoices();
         _dialogueUI.SetDialogueText("");
         _dialogueUI.ShowDialogue(false);
