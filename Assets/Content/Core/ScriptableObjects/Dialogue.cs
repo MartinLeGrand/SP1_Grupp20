@@ -9,7 +9,7 @@ public class Dialogue : ScriptableObject
     public string[] dialogueLines;
     public List<bool> autoProgressLines;
     public List<bool> endDialogueLines; // mark where it ends
-    public float autoProgressDelay = 1.5f;
+    public float autoProgressDelay = 3f;
     public float typingSpeed = 0.05f;
 
     public List<DialogueChoice> choices;

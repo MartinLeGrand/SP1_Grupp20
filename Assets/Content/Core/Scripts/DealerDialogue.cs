@@ -348,9 +348,9 @@ public class DealerDialogue : MonoBehaviour
     private bool ShouldAutoProgress()
     {
         bool inDialoguePhase = isGameScene && GameStateManager.Instance != null && GameStateManager.Instance.Phase == GameStateManager.GamePhase.Dialogue;
-
+        bool inShopPhase = isGameScene && GameStateManager.Instance != null && GameStateManager.Instance.Phase == GameStateManager.GamePhase.Shop;
         //never auto-skip during dialogue phase
-        if (inDialoguePhase) return false;
+        if (inDialoguePhase || inShopPhase) return false;
 
         return dialogueData.autoProgressLines.Count > _dialogueIndex && dialogueData.autoProgressLines[_dialogueIndex];
     }
