@@ -14,26 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheTowerEffect
   ArcanaNumber: 16
   Name: The Tower
-  MagnifyingGlassTooltip: 'All other dice ignored, but the highest counts 3 times.
-
-
-    <i>It
-    overrides the foundation.
+  MagnifyingGlassTooltip: All other dice ignored, but the highest counts 3 times.
+  LoreTooltip: '<i>It overrides the foundation.
 
 
     Destruction, necessary.
 
 
-    Clearing for the
-    peak.
+    Clearing
+    for the peak.
 
 
     So that it might stand tall.
 
 
-    Reaching into the spiralling expanse
-    above.'
-  CardSprite: {fileID: 2800000, guid: f7ea761ce22c6404888d54801efc1676, type: 3}
+    Reaching into the spiralling
+    expanse above.'
+  CardSprite: {fileID: 21300000, guid: f7ea761ce22c6404888d54801efc1676, type: 3}
   EffectContext: 1
   EffectScope: 0
   Price: 40

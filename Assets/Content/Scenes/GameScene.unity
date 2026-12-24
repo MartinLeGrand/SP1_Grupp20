@@ -1916,6 +1916,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Die_Standard (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7292132950756573505, guid: 09cbe9302f31311479310b345264fa93, type: 3}
+      propertyPath: infoText
+      value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
+        its faces. \r\n\r\nHow many times have they rolled against this table?  "
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292132950756573505, guid: 09cbe9302f31311479310b345264fa93, type: 3}
+      propertyPath: loreText
+      value: "<i>Complete chance. \n\nThat is the essence of this item. \n\r\nHe
+        filled it with chaos. \n\r\nMade for temptation. \n\r\nIt all has a purpose.\n\r\nCan
+        you see it? "
+      objectReference: {fileID: 0}
     - target: {fileID: 7320940617192733056, guid: 09cbe9302f31311479310b345264fa93, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.016
@@ -2139,6 +2150,7 @@ Transform:
   - {fileID: 296782595}
   - {fileID: 1315591791}
   - {fileID: 1091038007}
+  - {fileID: 3943662608609549100}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1003329683
@@ -3383,7 +3395,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 0
+  m_Antialiasing: 2
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
@@ -3597,6 +3609,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1226402966}
     m_Modifications:
+    - target: {fileID: 3740395998064200190, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
+      propertyPath: inverseCurveSteepness
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3740395998064200190, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
+      propertyPath: _shotProbabilityPreview
+      value: "Shot Probabilities (k = 3.00):\r\n  0/6 bullets -> 0.00 %\r\n  1/6
+        bullets -> 8.66 %\r\n  2/6 bullets -> 19.58 %\r\n  3/6 bullets -> 33.33 %\r\n 
+        4/6 bullets -> 50.66 %\r\n  5/6 bullets -> 72.49 %\r\n  6/6 bullets -> 100.00
+        %"
+      objectReference: {fileID: 0}
     - target: {fileID: 6860465632796743049, guid: 87ab52531295b754c95b336ca123b4bb, type: 3}
       propertyPath: m_Name
       value: RevolverSystem
@@ -4104,6 +4127,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 355319826}
     m_Modifications:
+    - target: {fileID: 1283686540971941621, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
+        its faces. \r\n\r\nHow many times have they rolled against this table?  "
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283686540971941621, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: "<i>Complete chance. \r\n\r\nThat is the essence of this item. \r\n\r\nHe
+        filled it with chaos. \r\n\r\nMade for temptation. \r\n\r\nIt all has a purpose.
+        \r\n\r\nCan you see it?"
+      objectReference: {fileID: 0}
     - target: {fileID: 1602980694854784546, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_Name
       value: --- Shop ---
@@ -4192,13 +4226,98 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3354094557494341397, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: 'This is an extreme die.
+
+
+        It has only the numbers 0 and 7.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3354094557494341397, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: '<i>50/50
+
+
+        Scary?
+
+
+        Thrilling
+
+
+        Rewarding,
+        devestating'
+      objectReference: {fileID: 0}
     - target: {fileID: 4081238979722908564, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4490304395218839407, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: 'This is a high numbered die.
+
+
+        It has only the numbers 4, 5,
+        and 6.
+
+
+        Slightly less random.
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490304395218839407, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: "<i>Reach out\n\nYou can go higher \n\nConsistency is safe"
+      objectReference: {fileID: 0}
     - target: {fileID: 4507123461124382690, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733898381043596376, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: 'This is an extreme die.
+
+
+        It has the number 21 once and 0 five
+        times.
+
+
+        Very risky.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4733898381043596376, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: '<i>Only one side of value.
+
+
+        Great reward.
+
+
+        Although
+        punishing.
+
+
+        Is it worth the risk?'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700500852939517986, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
+        its faces. \r\n\r\nHow many times have they rolled against this table?  "
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700500852939517986, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: "<i>Complete chance. \r\n\r\nThat is the essence of this item. \r\n\r\nHe
+        filled it with chaos. \r\n\r\nMade for temptation. \r\n\r\nIt all has a purpose.
+        \r\n\r\nCan you see it?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885800398874331703, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: infoText
+      value: "This is a normal six-sided die. \r\n\r\nSigns of wear apparent across
+        its faces. \r\n\r\nHow many times have they rolled against this table?  "
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885800398874331703, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
+      propertyPath: loreText
+      value: "<i>Complete chance. \r\n\r\nThat is the essence of this item. \r\n\r\nHe
+        filled it with chaos. \r\n\r\nMade for temptation. \r\n\r\nIt all has a purpose.
+        \r\n\r\nCan you see it?"
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4081238979722908564, guid: 6a5ab042afa5382468dd1acb8ab04932, type: 3}
@@ -4359,6 +4478,21 @@ PrefabInstance:
     - target: {fileID: 3739199016887298741, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6791336336543561393, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
+      propertyPath: infoText
+      value: 'A dinner plate. Nothing is served upon it.
+
+        Place dice on it
+        to have a snack.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6791336336543561393, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
+      propertyPath: loreText
+      value: '<i>They might hurt to swallow.
+
+
+        Atleast he won''t notice you
+        eating them though.'
       objectReference: {fileID: 0}
     - target: {fileID: 7231144293133948154, guid: c170c68280c3f8f47912da71315ebc16, type: 3}
       propertyPath: m_Name
@@ -4528,6 +4662,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1572055807}
     m_Modifications:
+    - target: {fileID: 1226213058700994181, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: infoText
+      value: "This is your dice bag.\n\nYou must have 5 dice on the table to submit.\n\nUnless
+        you own certain upgrades, or own less than 5 dice.\r "
+      objectReference: {fileID: 0}
+    - target: {fileID: 1226213058700994181, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
+      propertyPath: loreText
+      value: "<i>Your gift from him. \r\n\r\nA place for keeping. \r\n\r\nFilled
+        only with that which you own. \r\n\r\nHow much can it really hold? "
+      objectReference: {fileID: 0}
     - target: {fileID: 5207035089365905444, guid: d8fbdba5708893e4cb5efd49bfc8248f, type: 3}
       propertyPath: m_Name
       value: Bag
@@ -4654,6 +4798,127 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6615739203867394606, guid: 53ca29836e934f048a0dfeb7092bcdd1, type: 3}
   m_PrefabInstance: {fileID: 3864703302924531625}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3943662608609549099
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 969600647}
+    m_Modifications:
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4103971203105968126, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_Name
+      value: MagnifyingGlass (Canvas)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4351283446988687939, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8348973303870905542, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1462761228}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+--- !u!224 &3943662608609549100 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2515261214017201930, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+  m_PrefabInstance: {fileID: 3943662608609549099}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3943662608609549101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4334500081687114048, guid: 4a9159ff258fbe54589a686ee4232fe3, type: 3}
+  m_PrefabInstance: {fileID: 3943662608609549099}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d2bd0a8eb4d03d47a0cb8a2de8c0fc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagnifyingGlassUI
 --- !u!1001 &3946226175896545062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5943,9 +6208,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b57eadb0c1b8004fa0d94a742a7bc5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TooltipMagnifyingGlass
-  tooltipText: "This is the game notes. \r\n\r\n<i>He is in control of the notes.
-    \r\n\r\nCoal upon bleak paper. \r\n\r\n-Rising numbers, threatening. \r\n\r\n-Symbols,
-    a warning. \r\n\r\n-Chamber, deciding."
+  infoText: This is the game notes.
+  loreText: "<i>He is in control of the notes. \r\n\r\nCoal upon bleak paper. \r\n\r\n-Rising
+    numbers, threatening. \r\n\r\n-Symbols, a warning. \r\n\r\n-Chamber, deciding."
 --- !u!1001 &5946885521382536409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6510,6 +6775,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1572055807}
     m_Modifications:
     - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
+      propertyPath: ui
+      value: 
+      objectReference: {fileID: 3943662608609549101}
+    - target: {fileID: 1052546200069009632, guid: 49218160979d1a94085b45766aaf5686, type: 3}
       propertyPath: magnifyingGlassDock
       value: 
       objectReference: {fileID: 895809967}
@@ -6562,12 +6831,10 @@ PrefabInstance:
       value: MagnifyingGlass
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6458676098281274199, guid: 49218160979d1a94085b45766aaf5686, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6458676098281274199, guid: 49218160979d1a94085b45766aaf5686, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 49218160979d1a94085b45766aaf5686, type: 3}
 --- !u!1001 &8769709399716143055
 PrefabInstance:

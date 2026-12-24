@@ -86,8 +86,13 @@ public class MouseInteractor : MonoBehaviour
         {
             _activeRightInteractable = null;
 
-            if (!IsInteractionSuspended && currentInteractable != null &&
-                currentInteractable.TryGetComponent<IInteractable>(out var interactable))
+            // While something (the magnifying glass) suspends interaction,
+            // right clicks go to that object instead of what is under the mouse
+            GameObject target = IsInteractionSuspended
+                ? _interactionSuspenders[_interactionSuspenders.Count - 1]
+                : currentInteractable;
+
+            if (target != null && target.TryGetComponent<IInteractable>(out var interactable))
             {
                 _activeRightInteractable = interactable;
                 _activeRightInteractable.OnSecondaryInteract(context);

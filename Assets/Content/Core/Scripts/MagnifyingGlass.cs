@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,10 +10,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
     [SerializeField] private RadialProgress magnifyingGlassRadialProgress;
     [SerializeField] private GameObject raycastOrigin;
-    [SerializeField] private TextMeshPro textMesh;
-
-  
-
+    [SerializeField] private MagnifyingGlassUI ui;
+    
     [Header("Return Settings")]
     [Tooltip("Higher = snappier return")]
     [SerializeField] private float returnSpeed = 30f;
@@ -25,13 +24,12 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     [Tooltip("Layers the lens ray can hit")]
     [SerializeField] private LayerMask lensRayMask = ~0;
 
-    [Header("Tooltip Placement")]
-    [Tooltip("World-space distance from the glass centre to the text edge")]
-    [SerializeField] private float textSideOffset = 1.5f;
-    [Tooltip("Viewport fraction (0-1) kept free at each screen edge")]
-    [SerializeField] private float screenMargin = 0.03f;
-
-
+    [Header("Target Stability")]
+    [Tooltip("A different target must be this much closer before we switch to it")]
+    [SerializeField] private float switchMargin = 0.03f;
+    [Tooltip("Seconds the target may be lost before the tooltip closes")]
+    [SerializeField] private float loseTargetGrace = 0.1f;
+    
     //Audio for Magnifying Glass
     [SerializeField] private AudioSource audioSource;
 
@@ -67,6 +65,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private bool _hasTarget;
     private bool _tooltipVisible;
     private float _tooltipTimer;
+    private float _lostTimer;
+    private readonly List<TooltipPage> _pages = new List<TooltipPage>();
 
     private Outline _outline;
     private Rigidbody _rigidbody;
@@ -76,10 +76,8 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private CameraManager _cameraManager;
     private Camera _cam;
     
-    
     private bool _returningToDock = false;
     private bool _lookForTooltips = false;
-    private bool _textOnLeft = true;
 
     private TooltipMagnifyingGlass _currentTooltip;
 
@@ -101,7 +99,7 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
 
         _startPosition = transform.position;
         
-        textMesh.SetText(string.Empty);
+        ui.Hide();
     }
     private void OnDisable()
     {
@@ -114,11 +112,14 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         if (!_lookForTooltips) return;
 
         SetTooltipFrame();
-
-        if (_tooltipVisible)
-            UpdateTextPlacement();
     }
 
+    private void LateUpdate()
+    {
+        if (_tooltipVisible)
+            ui.Follow(raycastOrigin.transform.position, _cam);
+    }
+    
     private void FixedUpdate()
     {
         if (!_returningToDock) return;
@@ -146,7 +147,14 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         }
     }
 
-    void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context) { return; }
+    void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
+    {
+        // performed = once per click. Only does something while the glass is held.
+        if (!context.performed || !_lookForTooltips || !_tooltipVisible) return;
+ 
+        if (ui.NextPage())
+            PlayMagicSound();
+    }
 
     bool IInteractable.CanInteract()
     {
@@ -199,30 +207,34 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         // Kill leftover momentum from being held so it doesn't fight the return
         _rigidbody.linearVelocity = Vector3.zero;
     }
-    
 
     private void SetTooltipFrame()
     {
         TooltipMagnifyingGlass found = GetTargetTooltip();
-
-        // Nothing in range
+ 
+        // Nothing in range. Wait a moment before closing, so a single missed
+        // frame doesn't restart the loading bar and throw you back to page 1
         if (found == null)
         {
-            if (_hasTarget)
+            if (!_hasTarget) return;
+ 
+            _lostTimer += Time.deltaTime;
+            if (_lostTimer >= loseTargetGrace)
                 RemoveCurrentTooltip();
             return;
         }
-
+ 
+        _lostTimer = 0f;
+ 
         // Same target as last frame
         if (_hasTarget && found == _currentTooltip)
         {
             ShowSameTooltip();
             return;
         }
-
+ 
         // Different target (or first target)
-        float SFXvolume = UnityEngine.Random.Range(SFXminVolume, SFXmaxVolume);
-        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(MagicSFXMagnifyingGlassSounds, audioSource, SFXvolume, SFXminPitch, SFXmaxPitch);
+        PlayMagicSound();
         ShowNewTooltip(found);
     }
 
@@ -232,8 +244,9 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _hasTarget = false;
         _tooltipVisible = false;
         _tooltipTimer = 0f;
-
-        textMesh.SetText(string.Empty);
+        _lostTimer = 0f;
+ 
+        ui.Hide();
         SetRadialFill(0f);
     }
     
@@ -243,9 +256,9 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _hasTarget = true;
         _tooltipVisible = false;
         _tooltipTimer = 0f;
-
-        // Hide any old text and restart the loading indicator
-        textMesh.SetText(string.Empty);
+ 
+        // Hide the old pages and restart the loading indicator
+        ui.Hide();
         SetRadialFill(0f);
     }
 
@@ -253,17 +266,23 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     {
         // Already shown, nothing left to do
         if (_tooltipVisible) return;
-
+ 
         _tooltipTimer += Time.deltaTime;
         SetRadialFill(Mathf.Clamp01(_tooltipTimer / tooltipShowDelay));
-
+ 
         if (_tooltipTimer >= tooltipShowDelay)
         {
             _tooltipVisible = true;
-            textMesh.SetText(_currentTooltip.GetHoverText());
-            textMesh.ForceMeshUpdate();
+            _currentTooltip.BuildPages(_pages, ui.InfoIcon, ui.LoreIcon);
+            ui.Show(_pages);
             SetRadialFill(1f);
         }
+    }
+    
+    private void PlayMagicSound()
+    {
+        float volume = UnityEngine.Random.Range(SFXminVolume, SFXmaxVolume);
+        IPlayRandomAudioClip.PlayRandomAudioClipOneShot(MagicSFXMagnifyingGlassSounds, audioSource, volume, SFXminPitch, SFXmaxPitch);
     }
     
     private void SetRadialFill(float fill)
@@ -297,11 +316,12 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
     private TooltipMagnifyingGlass GetTargetTooltip()
     {
         float closestDistance = float.MaxValue;
+        float currentDistance = float.MaxValue;
         TooltipMagnifyingGlass tooltip = null;
-
+ 
         if (!TryGetSphereCastCentre(out Vector3 centre))
             return null;
-
+ 
         Collider[] hits = Physics.OverlapSphere(
             centre, lookTargetRange, ~0, QueryTriggerInteraction.Collide);
     
@@ -309,17 +329,26 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         {
             var component = col.GetComponentInParent<TooltipMagnifyingGlass>();
             if (component == null) continue;
-
+ 
             // Ask the tooltip for permission before it can become a target
             if (!component.ShowHover()) continue;
-
+ 
             float testDistance = Vector3.Distance(centre, component.transform.position);
             if (testDistance < closestDistance)
             {
                 closestDistance = testDistance;
                 tooltip = component;
             }
+ 
+            // Remember how far away the target we already have is
+            if (component == _currentTooltip)
+                currentDistance = Mathf.Min(currentDistance, testDistance);
         }
+ 
+        // Stick with the current target unless the new one is clearly closer
+        if (currentDistance <= closestDistance + switchMargin && currentDistance < float.MaxValue)
+            return _currentTooltip;
+ 
         return tooltip;
     }
 
@@ -331,46 +360,5 @@ public class MagnifyingGlass : MonoBehaviour, IInteractable, IHoldTarget
         _rigidbody.linearVelocity = Vector3.zero;
 
         _returningToDock = false;
-    }
-    
-    private void UpdateTextPlacement()
-    {
-        if (_cam == null || raycastOrigin == null) return;
-
-        Vector3 lensCentre = raycastOrigin.transform.position;
-        Vector3 right = _cam.transform.right;
-
-        // Text width in world units
-        float textWidth = textMesh.textBounds.size.x * textMesh.transform.lossyScale.x;
-        float reach = textSideOffset + textWidth;
-
-        // How far past the screen edge the text would stick out on each side (0 = fits)
-        float leftOverflow = Mathf.Max(0f,
-            screenMargin - _cam.WorldToViewportPoint(lensCentre - right * reach).x);
-        float rightOverflow = Mathf.Max(0f,
-            _cam.WorldToViewportPoint(lensCentre + right * reach).x - (1f - screenMargin));
-
-        // Only switch when the other side is clearly better (stops flicker)
-        const float hysteresis = 0.01f;
-        if (_textOnLeft && leftOverflow > rightOverflow + hysteresis) _textOnLeft = false;
-        else if (!_textOnLeft && rightOverflow > leftOverflow + hysteresis) _textOnLeft = true;
-        
-        ApplyTextSide(lensCentre);
-    }
-
-    private void ApplyTextSide(Vector3 lensCentre)
-    {
-        // Text on the left -> right-aligned, text on the right -> left-aligned,
-        // so the text always hugs the lens
-        RectTransform rt = textMesh.rectTransform;
-        rt.pivot = new Vector2(_textOnLeft ? 1f : 0f, rt.pivot.y);
-        textMesh.horizontalAlignment = _textOnLeft
-            ? HorizontalAlignmentOptions.Right
-            : HorizontalAlignmentOptions.Left;
-
-        Vector3 dir = _textOnLeft ? -_cam.transform.right : _cam.transform.right;
-        Vector3 pos = lensCentre + dir * textSideOffset;
-        pos.y = textMesh.transform.position.y; // keep the text's current height
-        textMesh.transform.position = pos;
     }
 }

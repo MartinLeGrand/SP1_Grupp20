@@ -24,7 +24,9 @@ public abstract class EffectDefinition : ScriptableObject
     public string Name;
     [FormerlySerializedAs("Description")] [TextArea(5, 8)]
     public string MagnifyingGlassTooltip;
-    public Texture CardSprite;
+    [TextArea(5, 8)]
+    public string LoreTooltip;
+    public Sprite CardSprite;
     public EffectContext EffectContext;
     public EffectScope EffectScope;
     public int Price;

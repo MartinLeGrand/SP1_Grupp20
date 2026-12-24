@@ -65,6 +65,33 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 4acca519809cffb42a726277896ec01f, type: 2}
     - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: infoText
+      value: 'This is an extreme die.
+
+
+        It has the number 21 once and 0 five
+        times.
+
+
+        Very risky.
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
+      propertyPath: loreText
+      value: '<i>Only one side of value.
+
+
+        Great reward.
+
+
+        Although
+        punishing.
+
+
+        Is it worth the risk?'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5273000486854211190, guid: b1a15bbeae1abfa5ebbb6ea047e84c8d, type: 3}
       propertyPath: tooltipText
       value: 'This is an extreme die.
 

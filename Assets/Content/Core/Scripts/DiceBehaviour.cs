@@ -5,10 +5,10 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
-
+ 
 [RequireComponent(typeof(Rigidbody))]
-
-public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropReceiver
+ 
+public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropReceiver, ITooltipPageProvider
 {
     [Serializable]
     public struct DieFaces
@@ -16,7 +16,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         public int value;
         public Vector3 localNormal;
     }
-
+ 
     [Serializable]
     public struct DieResult
     {
@@ -39,18 +39,18 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         Locked,
         Returning
     }
-
+ 
     public enum OutlineSetting
     {
         None,
         Interact,
         Cocked
     }
-
+ 
     [Header("THIS DIE")] 
     [Tooltip("This is the die that gets put in the bag when this die is dropped on top of it.")]
     [NonSerialized] public DieInstance Instance;
-
+ 
     [Tooltip("This definition is only used for when this die is manually placed into the world. It has no other uses.")]
     [SerializeField] private DieDefinition definition;
     
@@ -69,14 +69,14 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         new DieFaces {value = 3, localNormal = Vector3.forward},
         new DieFaces {value = 4, localNormal = Vector3.back}
     };
-
+ 
     [Header("Dice Behaviour")] 
     [Tooltip("The tolerance for when a die counts as cocked. Measured in degrees that the top face is away from facing straight up.")]
     [SerializeField] private float maxTiltDegrees = 5f;
     
     [Tooltip("If the die settles above this world height, it will count as cocked. Useful for dice that land on top of each other.")]
     [SerializeField] private float heightSettleLimit = 0.07f;
-
+ 
     [SerializeField] private Color interactOutlineColor = Color.deepSkyBlue;
     [SerializeField] private Color errorOutlineColor = Color.darkRed;
     
@@ -118,7 +118,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     [SerializeField] private float maxVolume = 1f;
     
     [SerializeField] private float minSoundInterval = 0.05f;
-
+ 
     [Header("Interaction rotation settings")]
     [SerializeField] private float torqueOnMove = 0.25f;
     [SerializeField] private float maxAngularSpeed = 12f;
@@ -126,7 +126,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     [Header("Layers")]
     [SerializeField] private string heldLayerName = "HeldDice";
     [SerializeField] private string lockedLayerName = "LockedDice";
-
+ 
     // Other GameObjects in the scene
     private MouseInteractor _mouseInteractor;
     private PickupScript _pickupScript;
@@ -143,7 +143,6 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     private AudioSource _audioSource;
     private MeshRenderer _meshRenderer;
     private ParticleSystem _particleSystem;
-    private TooltipMagnifyingGlass _tooltip;
     
     // Private variables
     private int _topFaceValue = -1;
@@ -155,9 +154,9 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     
     private PhysicsMaterial _latestCollisionMaterial;
     private float _latestCollisionSpeed;
-
+ 
     private DieState _dieState = DieState.Rolling;
-
+ 
     // ReadOnly DieState for reading outside of this script
     public DieState State => _dieState;
     
@@ -169,7 +168,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     public bool IsFresh { get; private set; }
     // True from the moment the die lands cocked until it lands settled or starts a new roll
     public bool IsCocked { get; private set; }
-
+ 
     
     
     private void Awake()
@@ -180,8 +179,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         _boxCollider = GetComponent<BoxCollider>();
         _meshRenderer = GetComponent<MeshRenderer>();
         _particleSystem = GetComponent<ParticleSystem>();
-        _tooltip =  GetComponent<TooltipMagnifyingGlass>();
-
+ 
         
         //Make DAMN sure there is never another one of these fuckass scripts in the world or ill bite your face off
         _mouseInteractor = FindFirstObjectByType<MouseInteractor>();
@@ -197,7 +195,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         _heldLayer = LayerMask.NameToLayer(heldLayerName);
         _lockedLayer = LayerMask.NameToLayer(lockedLayerName);
     }
-
+ 
     private void Start()
     {
         // if instance is null, set it with a new instance.
@@ -214,10 +212,9 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         if (Instance.Effects.Count > 0 && Instance.Effects[0] != null)
         {
             SetAffectedAppearance();
-            AppendTarotListToTooltip();
         }
     }
-
+ 
     private void FixedUpdate()
     {
         if (_dieState == DieState.Held)
@@ -231,12 +228,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         float impactSpeed = collision.relativeVelocity.magnitude;
         if (impactSpeed < minImpactSpeed)
             return;
-
+ 
         if (Time.time - _lastDieSoundTime < minSoundInterval)
             return;
-
+ 
         PhysicsMaterial hitMaterial = collision.collider.sharedMaterial;
-
+ 
         if (hitMaterial == diceMaterial)
         {
             // Only the die with the higher instance ID plays the shared sound
@@ -252,7 +249,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         _lastDieSoundTime = Time.time;
         _latestCollisionMaterial = hitMaterial;
         _latestCollisionSpeed = Mathf.InverseLerp(minImpactSpeed, maxImpactSpeed, impactSpeed);
-
+ 
         _diceManager.ReportDiceCollision(this);
     }
     private void OnDestroy()
@@ -279,13 +276,13 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
                     break;
             }
         }
-
+ 
         if (context.canceled)
         {
             _pickupScript.DropAll();
         }
     }
-
+ 
     void IInteractable.OnSecondaryInteract(InputAction.CallbackContext context)
     {
         if (_dieState == DieState.Locked) return;
@@ -300,12 +297,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             _pickupScript.Pickup(gameObject);
         }
     }
-
+ 
     void IInteractable.OnBecomeCurrentInteractable(bool isNewInteractable)
     {
         SetOutline(isNewInteractable ? OutlineSetting.Interact : OutlineSetting.None);
     }
-
+ 
     bool IInteractable.CanInteract()
     {
         if (_cameraManager.LookDirection == CameraManager.ELookDirection.Up) return false;
@@ -328,19 +325,19 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     }
     
     Vector3 IInteractable.ComparisonOffset() => new Vector3();
-
+ 
     void IHoldTarget.OnPickup()
     {
         _countsAsReroll = _dieState == DieState.Settled;
         _diceManager.AddHeldDie(this);
         SetDieState(DieState.Held);
     }
-
+ 
     void IHoldTarget.OnDrop()
     {
         if (TryDropOnReceiver())
             return;
-
+ 
         if (_countsAsReroll)
             _cheatingManager.ReportCheat(CheatingManager.CheatType.Reroll);
         _countsAsReroll = false;
@@ -373,24 +370,23 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     {
         if (!droppedObject.TryGetComponent<TarotCardObject>(out var card))
             return false;
-
+ 
         // Instance can be null for a die placed in the world without a definition (see Start)
         if (Instance == null)
             return false;
-
+ 
         // Create a per-die runtime copy of the effect and store it on the die's persistent data
         Instance.Effects.Add(new EffectInstance(card.Effect));
         
         SetAffectedAppearance();
-        AppendTarotListToTooltip();
         
         // card is going to set itself to invisible, so it can next in the next shopping
         // spree change its card and become visible again
         // Destroy(card.gameObject);
-
+ 
         return true;
     }
-
+ 
     
     public DieResult ReadTopFace()
     {
@@ -406,16 +402,16 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
                 currentTopFaceValue = face.value;
             }
         }
-
+ 
         return new DieResult(currentTopFaceValue, maxDot);
     }
-
+ 
     // Om tärningen är fresh när den landar så är det inte heller fusk
     public void SetDieFresh(bool fresh)
     {
         IsFresh = fresh;
     }
-
+ 
     public void SetLocked(bool locked)
     {
         if (locked && _dieState == DieState.Settled)
@@ -423,7 +419,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         else if (!locked && _dieState == DieState.Locked)
             SetDieState(DieState.Settled);
     }
-
+ 
     public void SetOutline(OutlineSetting outline)
     {
         if (_outline == null)
@@ -454,30 +450,30 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     public void PlayReturnToBag(bool quick, Vector3 bagTarget, Action onFinished = null)
     {
         if (_dieState == DieState.Returning) return;
-
+ 
         _countsAsReroll = false;
         SetDieState(DieState.Returning);
-
+ 
         // zero velocities BEFORE going kinematic (Unity warns otherwise)
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
         _rb.isKinematic = true;
-
+ 
         // Nothing can hit, raycast or knock into it anymore
         _boxCollider.enabled = false;
-
+ 
         StartCoroutine(quick
             ? ReturnQuickRoutine(bagTarget, onFinished)
             : ReturnLongRoutine(bagTarget, onFinished));
     }
-
+ 
     private IEnumerator ReturnQuickRoutine(Vector3 bagTarget, Action onFinished)
     {
         Vector3 startPos = transform.position;
         Vector3 endPos = bagTarget + Vector3.down * quickReturnDepth;
         Vector3 startScale = transform.localScale;
         Vector3 endScale = startScale * returnEndScale;
-
+ 
         for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(quickReturnDuration, 0.01f))
         {
             float e = Mathf.SmoothStep(0f, 1f, t);
@@ -485,44 +481,44 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             transform.localScale = Vector3.Lerp(startScale, endScale, e);
             yield return null;
         }
-
+ 
         FinishReturn(onFinished);
     }
-
+ 
     private IEnumerator ReturnLongRoutine(Vector3 bagTarget, Action onFinished)
     {
         Vector3 startPos = transform.position;
         Vector3 startScale = transform.localScale;
         Vector3 endScale = startScale * returnEndScale;
-
+ 
         for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(longReturnDuration, 0.01f))
         {
             float xz = EvalCurve(xzPositionCurve, t);
             float y  = EvalCurve(yPositionCurve, t);
-
+ 
             // Unclamped so animation curves can overshoot
             transform.position = new Vector3(
                 Mathf.LerpUnclamped(startPos.x, bagTarget.x, xz),
                 Mathf.LerpUnclamped(startPos.y, bagTarget.y, y),
                 Mathf.LerpUnclamped(startPos.z, bagTarget.z, xz));
             transform.localScale = Vector3.LerpUnclamped(startScale, endScale, EvalCurve(scaleCurve, t));
-
+ 
             yield return null;
         }
-
+ 
         FinishReturn(onFinished);
     }
-
+ 
     // Curves are treated as 0 -> 1 progress over normalized time. Falls back to linear if unset.
     private static float EvalCurve(AnimationCurve curve, float t)
         => curve == null || curve.length == 0 ? t : curve.Evaluate(t);
-
+ 
     private void FinishReturn(Action onFinished)
     {
         onFinished?.Invoke();
         Destroy(gameObject);
     }
-
+ 
     // sätt alltid _dieState igenom den här funktionen, aldrig direkt
     private void SetDieState(DieState state)
     {
@@ -575,7 +571,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
                 break;
         }
     }
-
+ 
     private bool IsCardDropAvailable()
     {
         return _gameStateManager.Phase == GameStateManager.GamePhase.Shop &&
@@ -592,18 +588,22 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         if (_audioSource != null)
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(clips, _audioSource, volume, minPitch, maxPitch);
     }
-
+ 
     private void SetAffectedAppearance()
     {
-        _meshRenderer.material = definition.affectedMaterial;
+        _meshRenderer.material = Instance.DieDefinition.affectedMaterial;
         _particleSystem.Play();
     }
     
-    private void AppendTarotListToTooltip()
+    // Called by TooltipMagnifyingGlass: one page for every card effect on this die
+    void ITooltipPageProvider.AddTooltipPages(List<TooltipPage> pages)
     {
-        foreach (EffectInstance instance in Instance.Effects)
+        if (Instance == null) return;
+ 
+        foreach (EffectInstance effect in Instance.Effects)
         {
-            _tooltip.tooltipText += "\n" + instance.Definition.Name;
+            EffectDefinition card = effect.Definition;
+            pages.Add(new TooltipPage(card.CardSprite, card.MagnifyingGlassTooltip, isCard: true));
         }
     }
     
@@ -611,18 +611,18 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
     {
         if (_dieState != DieState.Held || _rb.IsSleeping())
             return;
-
+ 
         Vector3 flatVelocity = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
         float speed = flatVelocity.magnitude;
-
+ 
         if (speed < 0.01f)
             return;
-
+ 
         Vector3 velocityRight = Vector3.Cross(Vector3.up, flatVelocity / speed).normalized;
-
+ 
         // Scales linearly with horizontal speed (m/s)
         _rb.AddTorque(velocityRight * (speed * torqueOnMove), ForceMode.Force);
-
+ 
         // Cap maximum angular speed (rad/s)
         if (_rb.angularVelocity.sqrMagnitude > maxAngularSpeed * maxAngularSpeed)
         {
@@ -639,16 +639,16 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             return potentialDropTarget.dropReceiver.ReceiveDrop(gameObject);
         
         // Vector3 origin = _mouseInteractor.transform.position + Vector3.up * 10f;
-
+ 
         // if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, Mathf.Infinity, LayerMask.GetMask("DropReceiver"), QueryTriggerInteraction.Collide))
         // {
         //     var receiver = hit.collider.GetComponentInParent<IDropReceiver>();
         //     return receiver != null && receiver.OnDropReceived(this);
         // }
-
+ 
         return false;
     }
-
+ 
     private void CheckIfLanded()
     {
         switch (_dieState)
@@ -676,7 +676,7 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
                 break;
         }
     }
-
+ 
     private bool CheckIfCocked(float chosenFaceDot)
     {
         if (chosenFaceDot < Mathf.Cos(maxTiltDegrees * Mathf.Deg2Rad))
@@ -686,12 +686,12 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
         
         return false;
     }
-
+ 
     private bool EvaluateLanding()
     {
         DieResult result = ReadTopFace();
         _topFaceValue = result.value;
-
+ 
         if (CheckIfCocked(result.dot))
         {   
             SetDieState(DieState.NeedsReroll);
@@ -709,5 +709,5 @@ public class DiceBehaviour : MonoBehaviour, IInteractable, IHoldTarget, IDropRec
             SetLayerRecursive(child.gameObject, layer);
     }
 }
-
+ 
 // welcome to the end of my pièce de résistance

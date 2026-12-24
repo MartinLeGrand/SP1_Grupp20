@@ -80,8 +80,8 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _bought = false;
         _applied = false;
         
-        tooltip.tooltipText = effect.MagnifyingGlassTooltip;
-        tarotCardRenderer.material.mainTexture = effect.CardSprite;
+        tooltip.SetTexts(effect.MagnifyingGlassTooltip, effect.LoreTooltip);
+        tarotCardRenderer.material.mainTexture = effect.CardSprite.texture;
         
         // The card may still have been flying home when the shop was closed
         _returningToDock = false;
@@ -180,7 +180,7 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _mouseInteractor.FreezeHoldTargetHeight(false);
         float volume = UnityEngine.Random.Range(minVolume, maxVolume);
         IPlayRandomAudioClip.PlayRandomAudioClipOneShot(dropCardSounds, audioSource, volume, minPitch, maxPitch);
-
+ 
         // If something under the mouse accepted us, we're done (the die destroys the card).
         if (TryDropOnReceiver())
             return;
@@ -196,9 +196,9 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         {
             float volume = UnityEngine.Random.Range(minVolume, maxVolume);
             IPlayRandomAudioClip.PlayRandomAudioClipOneShot(acceptCardSounds, audioSource, volume, minPitch, maxPitch);
-
+ 
             _toggleVisibility.SetVisibility(false);
-
+ 
             _applied = true;
             
             ReturnToDock();
@@ -229,4 +229,3 @@ public class TarotCardObject : MonoBehaviour, IInteractable, IHoldTarget
         _returningToDock = false;
     }
 }
- 
